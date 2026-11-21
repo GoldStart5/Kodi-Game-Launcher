@@ -63,9 +63,6 @@ msgctxt "#30021"
 msgid "Cubes"
 msgstr ""
 
-msgctxt "#30022"
-msgid "Rings"
-msgstr ""
 
 msgctxt "#30023"
 msgid "Light sweep"
@@ -148,7 +145,7 @@ msgid "Dark navy tint over the screen"
 msgstr ""
 
 msgctxt "#30070"
-msgid "Background strength (how much of the screen the gradient covers)"
+msgid "Background opacity"
 msgstr ""
 
 msgctxt "#30071"
@@ -166,6 +163,7 @@ msgstr ""
 msgctxt "#30100"
 msgid "PS2 original (purple to cyan)"
 msgstr ""
+
 
 msgctxt "#30101"
 msgid "PlayStation blue"
@@ -419,109 +417,40 @@ msgctxt "#30517"
 msgid "Multi: Rainbow"
 msgstr ""
 
-msgctxt "#30600"
-msgid "Automatic (by month)"
-msgstr ""
 
-msgctxt "#30601"
-msgid "PSP blue"
-msgstr ""
 
-msgctxt "#30602"
-msgid "Cyan"
-msgstr ""
 
-msgctxt "#30603"
-msgid "Teal"
-msgstr ""
 
-msgctxt "#30604"
-msgid "Green"
-msgstr ""
 
-msgctxt "#30605"
-msgid "Lime"
-msgstr ""
 
-msgctxt "#30606"
-msgid "Gold"
-msgstr ""
 
-msgctxt "#30607"
-msgid "Orange"
-msgstr ""
 
-msgctxt "#30608"
-msgid "Red"
-msgstr ""
 
-msgctxt "#30609"
-msgid "Pink"
-msgstr ""
 
-msgctxt "#30610"
-msgid "Magenta"
-msgstr ""
 
-msgctxt "#30611"
-msgid "Purple"
-msgstr ""
 
-msgctxt "#30612"
-msgid "Violet"
-msgstr ""
 
-msgctxt "#30613"
-msgid "Silver"
-msgstr ""
 
-msgctxt "#30614"
-msgid "Graphite"
-msgstr ""
 
 msgctxt "#30027"
 msgid "Crystal emblem"
 msgstr ""
 
-msgctxt "#30089"
-msgid "Animation"
-msgstr ""
 
 msgctxt "#30090"
 msgid "Enable crystal emblem"
 msgstr ""
 
-msgctxt "#30092"
-msgid "Light colour"
-msgstr ""
 
 msgctxt "#30093"
 msgid "Crystal size"
 msgstr ""
 
-msgctxt "#30094"
-msgid "Halo glow around the crystal (0 = off)"
-msgstr ""
 
-msgctxt "#30095"
-msgid "Shine (light streaks running through the crystal and a star flare)"
-msgstr ""
 
-msgctxt "#30096"
-msgid "Zoom in and out"
-msgstr ""
 
-msgctxt "#30097"
-msgid "Zoom amount"
-msgstr ""
 
-msgctxt "#30098"
-msgid "Bounce"
-msgstr ""
 
-msgctxt "#30099"
-msgid "Bounce height"
-msgstr ""
 
 msgctxt "#30700"
 msgid "Sapphire blue"
@@ -579,46 +508,85 @@ msgctxt "#30713"
 msgid "Diamond white"
 msgstr ""
 
-msgctxt "#30750"
-msgid "Automatic (matches the crystal)"
+
+
+
+
+
+
+
+
+
+
+
+msgctxt "#30600"
+msgid "Automatic (by month)"
 msgstr ""
 
-msgctxt "#30751"
-msgid "White"
+msgctxt "#30601"
+msgid "Classic blue"
 msgstr ""
 
-msgctxt "#30752"
-msgid "Warm gold"
+msgctxt "#30602"
+msgid "Midnight ocean"
 msgstr ""
 
-msgctxt "#30753"
-msgid "Ice blue"
+msgctxt "#30603"
+msgid "Ocean aqua"
 msgstr ""
 
-msgctxt "#30754"
-msgid "Cyan"
+msgctxt "#30604"
+msgid "Deep teal"
 msgstr ""
 
-msgctxt "#30755"
-msgid "Mint"
+msgctxt "#30605"
+msgid "Emerald night"
 msgstr ""
 
-msgctxt "#30756"
-msgid "Lime"
+msgctxt "#30606"
+msgid "Forest mist"
 msgstr ""
 
-msgctxt "#30757"
-msgid "Orange"
+msgctxt "#30607"
+msgid "Arctic ice"
 msgstr ""
 
-msgctxt "#30758"
-msgid "Red"
+msgctxt "#30608"
+msgid "Lavender dusk"
 msgstr ""
 
-msgctxt "#30759"
-msgid "Pink"
+msgctxt "#30609"
+msgid "Rose quartz"
 msgstr ""
 
-msgctxt "#30760"
-msgid "Purple"
+msgctxt "#30610"
+msgid "Sunset calm"
+msgstr ""
+
+msgctxt "#30611"
+msgid "Golden hour"
+msgstr ""
+
+msgctxt "#30612"
+msgid "Slate graphite"
+msgstr ""
+
+msgctxt "#30095"
+msgid "Shining light intensity"
+msgstr ""
+
+msgctxt "#30800"
+msgid "Background colour"
+msgstr ""
+
+msgctxt "#30801"
+msgid "Wave colour"
+msgstr ""
+
+msgctxt "#30802"
+msgid "Wave opacity"
+msgstr ""
+
+msgctxt "#30810"
+msgid "Same as background"
 msgstr ""

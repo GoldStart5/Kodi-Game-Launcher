@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""PS2 Overlays - PlayStation 2 style clock, cubes and rings in one service.
+"""PS2 Overlays - PlayStation 2 style clock, cubes and crystal emblem in one service.
 
 Independent transparent overlays are drawn on the Kodi Home window
 (Window 10000) as non-focusable image controls, so input is never affected:
@@ -8,7 +8,6 @@ Independent transparent overlays are drawn on the Kodi Home window
             purple to cyan (23 s loop).
   * Cubes - translucent glass cubes crossing the whole screen from random
             directions.
-  * Rings - glowing dots circling in orbiting rings.
   * Light sweep - two slow anamorphic light streaks (top / bottom, opposite
             directions) drifting behind the others.
   * Backdrop - the dark shade behind the clock; its own layer.
@@ -24,12 +23,12 @@ Two ways of drawing (setting "skin_patch"):
     skin's widgets, menus and text, in every window that uses its background.
   * on top of the skin: live controls on the Home window (the original method).
 
-Layer order (bottom to top): waves, sparkles, backdrop, light sweep, clock, rings, cubes. When an
+Layer order (bottom to top): waves, sparkles, backdrop, light sweep, clock, crystal, cubes. When an
 overlay is rebuilt, everything above it is rebuilt too, so the order holds.
 The clock lights the bar of the current hour (12 o'clock = top bar).
 
 Every overlay has its own on/off switch and its own settings (setting ids are
-prefixed clock_ / cubes_ / rings_). Fade in / out times are global. There is no
+prefixed clock_ / cubes_ / crystal_). Fade in / out times are global. There is no
 3D movement: nothing rotates in 3D. Changing one overlay's settings rebuilds
 only that overlay. All overlays are rebuilt after skin / theme / resolution
 changes.
@@ -110,7 +109,7 @@ def skin_signature():
 class Overlay(object):
     """Base class: control life-cycle, fading and settings handling."""
 
-    PREFIX = ''          # 'clock', 'cubes', 'rings', ...
+    PREFIX = ''          # 'clock', 'cubes', 'crystal', ...
     READ_OPACITY = True  # False: overlay has no opacity setting
     # (key, default, min, max) integer settings, read as <PREFIX>_<key>
     INTS = []
@@ -228,6 +227,11 @@ class Overlay(object):
             self.mon.waitForAbort(self.cfg['fade_out'] / 1000.0 + 0.15)
         self.clear_now()
 
+    @staticmethod
+    def cond_fades(ms):
+        return [('Visible', 'effect=fade start=0 end=100 time=%d tween=sine easing=inout' % ms),
+                ('Hidden', 'effect=fade start=100 end=0 time=%d tween=sine easing=inout' % ms)]
+
     def fade_anims(self):
         a = []
         fin, fout = self.cfg['fade_in'], self.cfg['fade_out']
@@ -242,7 +246,7 @@ class Overlay(object):
                       % min(fout, CLOSE_FADE_CAP_MS)))
         return a
 
-    def add(self, image, x, y, w, h, alpha_pct, colour, anims, extra_cond=None):
+    def add(self, image, x, y, w, h, alpha_pct, colour, anims, extra_cond=None, cond_ms=None):
         if self.rec is not None:
             # skin mode: only record; the skin draws it (always behind its widgets).
             # Window change: the overlay fades out with the old window, then fades
@@ -257,7 +261,9 @@ class Overlay(object):
             if fin > 0:
                 fades.append(('WindowOpen', 'effect=fade start=0 end=100 time=%d '
                               'tween=sine easing=inout' % fin))
-            if extra_cond:
+            if extra_cond and cond_ms:
+                fades += self.cond_fades(cond_ms)
+            elif extra_cond:
                 fades += [a for a in self.fade_anims() if a[0] in ('Visible', 'Hidden')]
             self.rec.append(dict(image=image, x=x, y=y, w=w, h=h,
                                  colour=argb(clamp(alpha_pct, 0, 100), colour),
@@ -273,8 +279,10 @@ class Overlay(object):
         self.win.addControl(ctrl)
         ctrl.setVisibleCondition(
             self.visible_cond + (' + ' + extra_cond if extra_cond else ''))
-        ctrl.setAnimations(self.fade_anims() +
-                           [('conditional', a) for a in anims])
+        base = self.fade_anims()
+        if cond_ms:
+            base = [a for a in base if a[0] not in ('Visible', 'Hidden')] + self.cond_fades(cond_ms)
+        ctrl.setAnimations(base + [('conditional', a) for a in anims])
         self.controls.append(ctrl)
         return ctrl
 
@@ -425,40 +433,41 @@ class Clock(Overlay):
 
 # ----------------------------------------------------------------------
 class Waves(Overlay):
-    """PSP / XMB style background: a blue gradient with soft translucent waves
-    rolling across it. Gradient, wave shapes, speeds and colours were measured
-    from a reference loop (about one wavelength per screen width, the main wave
-    travelling left in ~14 s, the whole group swaying every ~10 s). Colours are
-    the reference's own hue-rotated, so every theme keeps the same contrast."""
+    """PSP / XMB style background: a calm gradient with soft translucent waves
+    rolling across it. Wave shapes and speeds were measured from a reference
+    loop (about one wavelength per screen width, the main wave travelling left
+    in ~14 s, the whole group swaying every ~10 s). The waves are drawn at full
+    screen resolution (crisp crests with a thin highlight) and the colour themes
+    are hand-picked palettes, not hue-shifted copies of the blue."""
     PREFIX = 'waves'
     READ_OPACITY = False
-    INTS = [('strength', 60, 0, 100), ('height', 50, 0, 100)]
+    # strength = background opacity; wavecolor 0 = same as background, else a palette;
+    # waveopacity = opacity of the wave layers
+    INTS = [('strength', 100, 0, 100), ('height', 50, 0, 100),
+            ('wavecolor', 0, 0, 12), ('waveopacity', 100, 0, 100)]
 
-    # reference colours: dark sky, mid sky, light sky, left ground, wave tint
-    BASE = [(0, 2, 75), (0, 98, 186), (6, 176, 221), (54, 151, 212), (48, 182, 229)]
-    # (label, hue shift in degrees, saturation x, value x); None = by month
+    # Designed palettes (label, dark sky, mid sky, light sky, left glow, wave tint):
+    # deep, slightly muted gradients with a soft light horizon, easy on the eyes.
     PALETTES = [
-        ('Automatic (by month)', None, None, None),
-        ('PSP blue', 0, 1.0, 1.0),
-        ('Cyan', -22, 0.95, 1.0),
-        ('Teal', -48, 0.85, 0.95),
-        ('Green', -68, 0.78, 0.9),
-        ('Lime', -108, 0.72, 0.92),
-        ('Gold', -165, 0.82, 0.95),
-        ('Orange', -180, 0.88, 0.97),
-        ('Red', -205, 0.88, 0.92),
-        ('Pink', 140, 0.72, 1.0),
-        ('Magenta', 112, 0.82, 0.92),
-        ('Purple', 80, 0.82, 0.92),
-        ('Violet', 52, 0.9, 0.98),
-        ('Silver', 0, 0.08, 1.0),
-        ('Graphite', 0, 0.15, 0.6),
+        ('Automatic (by month)', None, None, None, None, None),
+        ('Classic blue', '00024B', '0062BA', '06B0DD', '3697D4', '30B6E5'),
+        ('Midnight ocean', '06142B', '134A7C', '4FA3C7', '2B7BA8', '7FB8D4'),
+        ('Ocean aqua', '04233A', '0A6C8F', '3CC4D6', '1C9AB5', '8EDDE6'),
+        ('Deep teal', '051F24', '0E5A5F', '3FA7A0', '1F8A86', '86CDC2'),
+        ('Emerald night', '04201A', '0B5F4A', '2FB594', '18876B', '7FE0C0'),
+        ('Forest mist', '0B1F18', '1F5C45', '6FB08F', '3E8A68', '9CCBAF'),
+        ('Arctic ice', '0A1E33', '2C6E96', '9BD0E6', '5BA3C4', 'BFE0EE'),
+        ('Lavender dusk', '150F33', '4B3A8C', '9E8AD8', '6E5BB5', 'B7A8EE'),
+        ('Rose quartz', '2B1020', '8C3E5E', 'E49AAE', 'B5557A', 'F0AFC0'),
+        ('Sunset calm', '1E1033', '7A3B69', 'F0966F', 'C5587A', 'F5B596'),
+        ('Golden hour', '241608', '8A5A1E', 'E8B96A', 'B8782B', 'EFCB86'),
+        ('Slate graphite', '0E1116', '2B3440', '6A7A8C', '465566', '98A8B8'),
     ]
     # theme for each month (index into PALETTES), January first
-    MONTHS = [13, 9, 5, 4, 3, 2, 1, 12, 11, 7, 8, 6]
+    MONTHS = [7, 8, 6, 9, 5, 3, 2, 11, 10, 4, 12, 2]
     # (image, direction: -1 = moves left, +1 = moves right, seconds per screen width)
     LAYERS = [('wave_layer_0.png', -1, 14.0), ('wave_layer_1.png', -1, 19.0),
-              ('wave_layer_2.png', 1, 44.0)]
+              ('wave_layer_2.png', 1, 44.0), ('wave_layer_3.png', 1, 31.0)]
 
     def read(self):
         cfg = super(Waves, self).read()
@@ -466,37 +475,29 @@ class Waves(Overlay):
         if self.PALETTES[theme][1] is None:
             theme = self.MONTHS[time.localtime().tm_mon - 1]
         cfg['theme'] = theme
+        wc = cfg['wavecolor']
+        cfg['wtheme'] = wc if wc >= 1 else theme
         return cfg
 
     def colours(self, theme):
-        """The reference colours moved to the theme's hue. The original blue
-        keeps the reference's exact hue spread (navy -> blue -> cyan); other
-        themes keep only 30% of it so the gradient stays one clean colour."""
-        _, hue, sat, val = self.PALETTES[theme]
-        spread = 1.0 if hue == 0 and sat == 1.0 else 0.3
-        mid_h = colorsys.rgb_to_hsv(*[x / 255.0 for x in self.BASE[1]])[0]
-        out = []
-        for r, g, b in self.BASE:
-            h, sv, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
-            d = ((h - mid_h + 0.5) % 1.0) - 0.5                 # offset from the mid colour
-            h = (mid_h + hue / 360.0 + d * spread) % 1.0
-            sv = clamp(sv * sat, 0.0, 1.0)
-            v = clamp(v * val, 0.0, 1.0)
-            out.append('%02X%02X%02X' % tuple(int(round(x * 255)) for x in colorsys.hsv_to_rgb(h, sv, v)))
-        return out
+        """(dark, mid, light, accent, tint) of a palette."""
+        return self.PALETTES[theme][1:]
 
     def build_content(self, W, H):
         c = self.cfg
         st = c['strength']
-        if st <= 0:
-            return
-        dark, mid, light, accent, tint = self.colours(c['theme'])
+        wo = c['waveopacity']
+        dark, mid, light, accent, _ = self.colours(c['theme'])
+        tint = self.colours(c['wtheme'])[4]
         off = int((c['height'] - 50) / 100.0 * 0.5 * H)     # +-25 % of the screen
         # three-stop sky gradient, then the lighter ground on the left
-        self.add('solid.png', 0, 0, W, H, st, dark, [])
-        self.add('wave_sky1.png', 0, 0, W, H, st, mid, [])
-        self.add('wave_sky2.png', 0, 0, W, H, st, light, [])
-        self.add('wave_ground.png', 0, 0, W, H, st, accent, [])
+        if st > 0:
+            self.add('solid.png', 0, 0, W, H, st, dark, [])
+            self.add('wave_sky1.png', 0, 0, W, H, st, mid, [])
+            self.add('wave_sky2.png', 0, 0, W, H, st, light, [])
+            self.add('wave_ground.png', 0, 0, W, H, st, accent, [])
+        if wo <= 0:
+            return
         # translucent waves: each image is two screen widths of a seamless wave,
         # slid by exactly one screen width per loop, plus a slow vertical sway
         for i, (img, direction, period) in enumerate(self.LAYERS):
@@ -507,9 +508,10 @@ class Waves(Overlay):
             sway = ('effect=slide start=0,0 end=0,%d time=%d delay=%d tween=sine '
                     'easing=inout pulse=true condition=true'
                     % (int(0.025 * H), self.dur(5.0 + 1.3 * i), self.dur(1.7 * i)))
-            self.add(img, x0, off, 2 * W, int(1.5 * H), st, tint, [slide, sway])
+            self.add(img, x0, off, 2 * W, int(1.5 * H), wo, tint, [slide, sway])
 
 
+# ----------------------------------------------------------------------
 # ----------------------------------------------------------------------
 class Sparkles(Overlay):
     """PS5-style background, rebuilt from a reference recording: a warm light
@@ -769,73 +771,17 @@ class Cubes(Overlay):
 
 
 # ----------------------------------------------------------------------
-class Rings(Overlay):
-    PREFIX = 'rings'
-    INTS = [('size', 90, 30, 150), ('pos_x', 50, 0, 100), ('pos_y', 50, 0, 100)]
-
-    PALETTES = [
-        ('PlayStation blue', ['4FA3FF']),
-        ('White', ['FFFFFF']),
-        ('Purple', ['B07CFF']),
-        ('Teal', ['3FE0C8']),
-        ('Gold', ['FFC24A']),
-        ('Pink', ['FF6B8A']),
-        ('Green', ['5CE05C']),
-        ('Orange', ['FF8A3D']),
-        ('Red', ['FF4D4D']),
-        ('Ice', ['D6F2FF']),
-        ('Multi: PS2 blue + white', ['4FA3FF', '8CCDFF', 'FFFFFF', 'B07CFF']),
-        ('Multi: Aurora', ['3FE0C8', '4FA3FF', 'B07CFF']),
-        ('Multi: Sunset', ['FFB04A', 'FF5F8A', 'B07CFF']),
-        ('Multi: Neon', ['FF4FD8', '4FD8FF', 'C6F135']),
-    ]
-
-    def a_zoom(self, lo, hi, seconds):
-        return ('effect=zoom start=%d end=%d center=auto time=%d tween=sine '
-                'easing=inout pulse=true condition=true'
-                % (lo, hi, self.dur(seconds)))
-
-    def build_content(self, W, H):
-        c = self.cfg
-        op = c['opacity']
-        pal = self.PALETTES[c['color']][1]
-        layer = [0]
-
-        def colour():
-            col = pal[layer[0] % len(pal)]
-            layer[0] += 1
-            return col
-
-        d = int(min(W, H) * c['size'] / 100.0)      # square ring canvas
-        cx = int(W * c['pos_x'] / 100.0)
-        cy = int(H * c['pos_y'] / 100.0)
-        x = cx - d // 2
-        y = cy - d // 2
-        # soft centre glow
-        g = int(d * 0.7)
-        self.add('glow.png', cx - g // 2, cy - g // 2, g, g, op * 0.35, colour(),
-                 [self.a_fade(50, 100, 5), self.a_zoom(92, 108, 7)])
-        # comet-tail rings, each turning at its own speed / direction
-        self.add('ring_outer.png', x, y, d, d, op, colour(),
-                 [self.a_spin(9, True), self.a_fade(80, 100, 6)])
-        self.add('ring_mid.png', x, y, d, d, op * 0.9, colour(),
-                 [self.a_spin(6.5, False)])
-        self.add('ring_dots.png', x, y, d, d, op * 0.8, colour(),
-                 [self.a_spin(18, True), self.a_fade(60, 100, 4)])
-        self.add('ring_inner.png', x, y, d, d, op * 0.9, colour(),
-                 [self.a_spin(3.8, True)])
 
 
+# ----------------------------------------------------------------------
 class Crystal(Overlay):
-    """Faceted glass emblem (four diamond tiles) with light shining inside: crystal body, inner
-    light (the whole glass glows, as on the clock bars), bright facet edges,
-    slanted gleams running through the crystal and a star flare, with an
-    optional halo. Optional bounce and zoom."""
+    """Flat glass emblem (four diamond tiles). The emblem keeps its colour.
+    Light inside: a soft glow in the crystal's own, lighter hue that breathes
+    (two groups of tiles in turn). Light on the glass edge: a thin white
+    highlight that travels around the outline of the emblem. Only light moves."""
     PREFIX = 'crystal'
     INTS = [('size', 22, 5, 100), ('pos_x', 82, 0, 100), ('pos_y', 22, 0, 100),
-            ('light_color', 0, 0, 10), ('glow', 55, 0, 100),
-            ('bounce_h', 16, 1, 40), ('zoom_amt', 10, 1, 30)]
-    BOOLS = [('bounce', True), ('zoom', True), ('shine', True)]
+            ('light', 70, 0, 100)]
     PALETTES = [
         ('Sapphire blue', '4F8FFF'),
         ('Ice blue', '8CCDFF'),
@@ -852,20 +798,7 @@ class Crystal(Overlay):
         ('Violet', '7C7FF0'),
         ('Diamond white', 'FFFFFF'),
     ]
-    LIGHTS = [
-        ('Automatic (matches the crystal)', None),
-        ('White', 'FFFFFF'),
-        ('Warm gold', 'FFD98A'),
-        ('Ice blue', 'BFE3FF'),
-        ('Cyan', '9FF4FF'),
-        ('Mint', 'A8FFD8'),
-        ('Lime', 'E4FF8A'),
-        ('Orange', 'FFB070'),
-        ('Red', 'FF8A8A'),
-        ('Pink', 'FFA8DC'),
-        ('Purple', 'D2A8FF'),
-    ]
-    SPOT = (216 / 512.0, 82 / 512.0)       # where the star flare sits on the artwork
+    RIMS = 8                # edge-light segments around the outline
 
     @staticmethod
     def mix(a, b, t):
@@ -876,64 +809,30 @@ class Crystal(Overlay):
     def build_content(self, W, H):
         c = self.cfg
         op = c['opacity']
+        li = c['light'] / 100.0
         crystal = self.PALETTES[c['color']][1]
-        light = self.LIGHTS[c['light_color']][1] or self.mix(crystal, 'FFFFFF', 0.55)
         edge = self.mix(crystal, 'FFFFFF', 0.75)
-        glint = self.mix(light, 'FFFFFF', 0.5)
+        glow = self.mix(crystal, 'FFFFFF', 0.30)          # lighter shade of its own colour
         d = int(min(W, H) * c['size'] / 100.0)
         cx = int(W * c['pos_x'] / 100.0)
         cy = int(H * c['pos_y'] / 100.0)
         x, y = cx - d // 2, cy - d // 2
-        motion = []
-        # Kodi snaps unrotated images to whole pixels, so a slow, small move or zoom
-        # advances one pixel at a time and looks like skipped frames. Motions here
-        # are bigger and quicker, and a tiny sway (rotation) is added: rotated
-        # images are not pixel-snapped, which keeps the move smooth.
-        if c['zoom']:
-            motion.append('effect=zoom start=%d end=%d center=%d,%d time=%d tween=sine '
-                          'easing=inout pulse=true condition=true'
-                          % (100 - c['zoom_amt'], 100 + c['zoom_amt'], cx, cy, self.dur(2.4)))
-        if c['bounce']:
-            motion.append('effect=slide start=0,0 end=0,%d time=%d tween=sine '
-                          'easing=inout pulse=true condition=true'
-                          % (-int(d * c['bounce_h'] / 100.0), self.dur(1.2)))
-        if c['zoom'] or c['bounce']:
-            motion.append('effect=rotate start=-1 end=1 center=%d,%d time=%d tween=sine '
-                          'easing=inout pulse=true condition=true' % (cx, cy, self.dur(2.4)))
-        if self.rec is not None:
-            # skin mode: one animated group, so every layer moves rigidly together
-            self._grp = ('crystal', motion)
-            motion = []
-        else:
-            self._grp = None
-        # halo
-        if c['glow'] > 0:
-            g = int(d * 1.9)
-            self.add('glow.png', cx - g // 2, cy - g // 2, g, g, op * c['glow'] / 100.0 * 0.6,
-                     light, [self.a_fade(50, 100, 4.0)] + motion)
-        self.add('crystal_body.png', x, y, d, d, op, crystal, list(motion))
-        self.add('crystal_light.png', x, y, d, d, op * 0.95, light,
-                 [self.a_fade(55, 100, 2.0)] + motion)
-        self.add('crystal_edges.png', x, y, d, d, op, edge, list(motion))
-        if c['shine']:
-            # sharp slanted gleams running through the glass, one band after
-            # another (staggered delays), like the shine on the clock bars
-            for k in range(5):
-                glint_a = ('effect=fade start=0 end=100 time=%d tween=cubic easing=in '
-                           'pulse=true condition=true delay=%d'
-                           % (self.dur(2.0), self.dur(0.28 * k)))
-                self.add('crystal_gleam_%d.png' % k, x, y, d, d, op, glint,
-                         [glint_a] + motion)
-            f = int(d * 0.5)
-            fx = x + int(d * self.SPOT[0]) - f // 2
-            fy = y + int(d * self.SPOT[1]) - f // 2
-            flare = ('effect=fade start=0 end=100 time=%d tween=cubic easing=in pulse=true '
-                     'condition=true delay=%d' % (self.dur(1.8), self.dur(0.5)))
-            self.add('crystal_flare.png', fx, fy, f, f, op, 'FFFFFF', [flare] + motion)
-        self._grp = None
+        self.add('crystal_body.png', x, y, d, d, op, crystal, [])
+        if li > 0:
+            # soft inner glow, the two tile groups breathing in turn
+            self.add('crystal_glow_0.png', x, y, d, d, op * li * 0.9, glow, [self.a_fade(30, 100, 3.0)])
+            self.add('crystal_glow_1.png', x, y, d, d, op * li * 0.9, glow, [self.a_fade(100, 30, 3.0)])
+        self.add('crystal_edges.png', x, y, d, d, op, edge, [])
+        if li > 0:
+            # edge light: segment k fades up and down in turn, so the highlight
+            # runs round the outline (cycle = 2 x 1.4 s, one segment every 0.35 s)
+            for k in range(self.RIMS):
+                rim = ('effect=fade start=0 end=100 time=%d tween=sine easing=inout '
+                       'pulse=true condition=true delay=%d'
+                       % (self.dur(1.4), self.dur(0.35 * k)))
+                self.add('crystal_rim_%d.png' % k, x, y, d, d, op * li, 'FFFFFF', [rim])
 
 
-# ----------------------------------------------------------------------
 # ----------------------------------------------------------------------
 def collect_specs(overlays):
     """What every enabled overlay would draw, bottom to top, as plain data."""
@@ -979,7 +878,7 @@ class Watcher(xbmc.Monitor):
 def main():
     mon = Watcher()
     # bottom -> top; in python mode a rebuilt overlay also rebuilds those above it
-    overlays = [Waves(mon), Sparkles(mon), Backdrop(mon), Sweep(mon), Clock(mon), Rings(mon), Crystal(mon), Cubes(mon)]
+    overlays = [Waves(mon), Sparkles(mon), Backdrop(mon), Sweep(mon), Clock(mon), Crystal(mon), Cubes(mon)]
     if mon.waitForAbort(3):
         return
     for ov in overlays:
@@ -998,9 +897,9 @@ def main():
     applied_focus = None        # focus-fade config the include was written with
     last_focus = None           # last value published to the skin
     last_slow = 0.0
-
     while not mon.abortRequested():
         now = time.time()
+        wait = 0.25
         # Behind the skin, most ticks only look at window focus (a plain Windows
         # call, no Kodi API) and publish it when it changes. Every Kodi API call
         # takes the GUI/Python locks and can make animations stutter, so the rest
@@ -1010,7 +909,7 @@ def main():
             if f != last_focus:
                 last_focus = f
                 set_focus_property(home, f)
-            if mon.waitForAbort(0.25):
+            if mon.waitForAbort(wait):
                 break
             continue
         last_slow = now
@@ -1090,7 +989,7 @@ def main():
                     log('skin patched (%d controls), reloading skin' % len(specs))
                     xbmc.executebuiltin('ReloadSkin()')
                     settle_until = time.time() + 4.0
-            if mon.waitForAbort(0.25):
+            if mon.waitForAbort(wait):
                 break
             continue
 
@@ -1142,7 +1041,7 @@ def main():
                         settle_until = time.time() + 2.0
                     ov.last_build = time.time()
 
-        if mon.waitForAbort(0.25 if active else 1.0):
+        if mon.waitForAbort(wait if active else 1.0):
             break
 
     for ov in overlays:

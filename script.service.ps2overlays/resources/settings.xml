@@ -39,6 +39,7 @@
                             <option label="30108">8</option>
                             <option label="30109">9</option>
                             <option label="30110">10</option>
+                            <option label="30900">11</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -151,6 +152,7 @@
                             <option label="30210">10</option>
                             <option label="30211">11</option>
                             <option label="30212">12</option>
+                            <option label="30900">13</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -233,6 +235,7 @@
                             <option label="30711">11</option>
                             <option label="30712">12</option>
                             <option label="30713">13</option>
+                            <option label="30900">14</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -335,6 +338,7 @@
                             <option label="30405">5</option>
                             <option label="30406">6</option>
                             <option label="30407">7</option>
+                            <option label="30900">8</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -447,6 +451,7 @@
                             <option label="30515">15</option>
                             <option label="30516">16</option>
                             <option label="30517">17</option>
+                            <option label="30900">18</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -552,6 +557,7 @@
                             <option label="30610">10</option>
                             <option label="30611">11</option>
                             <option label="30612">12</option>
+                            <option label="30900">13</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -588,6 +594,7 @@
                             <option label="30610">10</option>
                             <option label="30611">11</option>
                             <option label="30612">12</option>
+                            <option label="30900">13</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -632,27 +639,15 @@
                 </setting>
             </group>
         </category>
-                <category id="fading" label="30006" help="">
+        <category id="adaptive" label="30901" help="">
             <group id="1">
-                <setting id="fade_in" type="integer" label="30007" help="">
-                    <level>0</level>
-                    <default>1000</default>
-                    <constraints>
-                        <minimum>0</minimum>
-                        <step>250</step>
-                        <maximum>10000</maximum>
-                    </constraints>
-                    <control type="slider" format="integer">
-                        <popup>false</popup>
-                    </control>
-                </setting>
-                <setting id="fade_out" type="integer" label="30008" help="">
+                <setting id="adaptive_delay" type="integer" label="30902" help="">
                     <level>0</level>
                     <default>500</default>
                     <constraints>
                         <minimum>0</minimum>
-                        <step>250</step>
-                        <maximum>10000</maximum>
+                        <step>50</step>
+                        <maximum>1000</maximum>
                     </constraints>
                     <control type="slider" format="integer">
                         <popup>false</popup>

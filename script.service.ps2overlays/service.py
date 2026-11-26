@@ -34,17 +34,21 @@ only that overlay. All overlays are rebuilt after skin / theme / resolution
 changes.
 """
 import colorsys
+import io
 import json
 import math
 import os
 import random
+import threading
 import time
+from urllib.parse import unquote
 
 import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+import adapt
 import skinpatch
 from focus import FocusWatcher
 
@@ -54,6 +58,38 @@ MEDIA = os.path.join(ADDON_PATH, 'resources', 'media')
 HOME_WINDOW_ID = 10000
 CLOSE_FADE_CAP_MS = 400
 PROP_HOUR = 'ps2overlays.hour'      # 0-11, 0 = 12 o'clock = top bar
+ADAPT = 'ADAPT'                     # palette entry: colour follows the artwork
+ADAPT_LABEL = 'Adaptive (from artwork)'
+PROP_ADAPT = 'ps2overlays.ad.%s.%s.%d'  # colour of adaptive layer n of an overlay in slot a/b
+PROP_SLOT = 'ps2overlays.adslot'          # which slot (a/b) is showing
+ADSLOTS = ('a', 'b')
+ADSLOT = {'cur': 'a'}
+FADE_MS = 500                             # window fade in / out (fixed)
+
+
+def adapt_fade_ms():
+    """Cross-fade time of adaptive colours (fixed)."""
+    return 1000
+
+
+def adapt_delay_ms():
+    """Switch threshold: how long focus must rest on an item before the colour
+    follows it (setting, 0 = off: follow at once)."""
+    try:
+        return clamp(xbmcaddon.Addon().getSettingInt('adaptive_delay'), 0, 1000)
+    except Exception:
+        return 500
+
+
+def slot_cond(slot):
+    return 'String.IsEqual(Window(Home).Property(%s),%s)' % (PROP_SLOT, slot)
+
+
+def set_slot(slot):
+    try:
+        xbmcgui.Window(HOME_WINDOW_ID).setProperty(PROP_SLOT, slot)
+    except Exception:
+        pass
 
 
 def log(msg):
@@ -89,12 +125,8 @@ def set_focus_property(win, focused):
 
 
 def focus_fade_cfg():
-    """(fade_in_ms, fade_out_ms) of the focus fade (always on, uses the Fading sliders)."""
-    a = xbmcaddon.Addon()
-    try:
-        return (clamp(a.getSettingInt('fade_in'), 0, 10000), clamp(a.getSettingInt('fade_out'), 0, 10000))
-    except Exception:
-        return (1000, 500)
+    """(fade_in_ms, fade_out_ms) of the focus fade (always on, fixed)."""
+    return (FADE_MS, FADE_MS)
 
 
 def skin_signature():
@@ -106,6 +138,139 @@ def skin_signature():
 
 
 # ----------------------------------------------------------------------
+class AdaptiveColour(object):
+    """Follows the artwork of the focused item and keeps one vivid base colour for
+    the overlays that use the 'Adaptive (from artwork)' option. Reading and
+    analysing the picture runs in a helper thread. step() looks at the focused
+    item (call it about twice a second); a new colour is only accepted when it
+    differs enough from the current one. It returns True when `base` changed."""
+
+    THRESHOLD = 38.0            # minimum colour difference before switching (fixed)
+
+    def __init__(self):
+        self.base = adapt.FALLBACK      # colour the overlays use right now
+        self.target = None              # last accepted colour
+        self._last = None           # artwork the colour was made from
+        self._seen = None           # artwork seen on the last poll
+        self._seen_since = 0.0
+        self._job = None
+        self._result = None
+        self._cache = {}            # artwork -> colour (instant when seen again)
+        self._lock = threading.Lock()
+        self._evt = threading.Event()
+        self._thread = None
+        self._warned = False
+
+    @staticmethod
+    def artwork_path():
+        for label in ('ListItem.Art(fanart)', 'ListItem.Art(tvshow.fanart)', 'ListItem.Art(thumb)'):
+            v = xbmc.getInfoLabel(label)
+            if v:
+                return v
+        return ''
+
+    def _accept(self, new):
+        """Switch to a new colour, but only when it clearly differs from the current one."""
+        new = new or adapt.FALLBACK
+        if self.target is not None and adapt.distance(new, self.target) < self.THRESHOLD:
+            return False
+        self.target = self.base = new
+        return True
+
+    def step(self):
+        """Look at the focused item; True when the colour in use changed."""
+        changed = False
+        with self._lock:
+            res, self._result = self._result, None
+        if res is not None:
+            self._cache[res[0]] = res[1]
+            changed = self._accept(res[1])
+        path = self.artwork_path()
+        if not path:
+            self._seen = None           # nothing focused: keep the current colour
+            return changed
+        now = time.time()
+        if path != self._seen:
+            self._seen, self._seen_since = path, now
+        # react once focus has rested on the same item for the switch threshold
+        if path != self._last and now - self._seen_since >= adapt_delay_ms() / 1000.0:
+            self._last = path
+            if path in self._cache:
+                changed = self._accept(self._cache[path]) or changed
+            else:
+                self._submit(path)
+        return changed
+
+    def _submit(self, path):
+        with self._lock:
+            self._job = path
+        if self._thread is None:
+            self._thread = threading.Thread(target=self._run, name='ps2overlays-adapt')
+            self._thread.daemon = True
+            self._thread.start()
+        self._evt.set()
+
+    def _run(self):
+        while True:
+            self._evt.wait()
+            self._evt.clear()
+            with self._lock:
+                path, self._job = self._job, None
+            if not path:
+                continue
+            t0 = time.time()
+            try:
+                col = self._compute(path)
+            except Exception as e:
+                log('artwork colour failed: %r' % e)
+                col = None
+            log('artwork colour %s in %.2fs' % (col, time.time() - t0))
+            with self._lock:
+                self._result = (path, col)
+
+    @staticmethod
+    def _source(p):
+        """Prefer Kodi's own small cached copy of the picture (local and quick)."""
+        try:
+            name = xbmc.getCacheThumbName(p)
+            base = name.rsplit('.', 1)[0]
+            for ext in ('jpg', 'png'):
+                cand = 'special://thumbnails/%s/%s.%s' % (base[0], base, ext)
+                if xbmcvfs.exists(cand):
+                    return cand
+        except Exception:
+            pass
+        if p.startswith('image://'):
+            p = unquote(p[8:]).rstrip('/')
+        return p
+
+    def _compute(self, path):
+        try:
+            from PIL import Image
+        except Exception:
+            if not self._warned:
+                self._warned = True
+                log('adaptive colour needs the Pillow add-on (script.module.pil); using the default colour')
+            return None
+        f = xbmcvfs.File(self._source(path))
+        try:
+            data = bytes(f.readBytes())
+        finally:
+            f.close()
+        if not data or len(data) > 30 * 1024 * 1024:
+            return None
+        im = Image.open(io.BytesIO(data))
+        try:
+            im.draft('RGB', (240, 240))
+        except Exception:
+            pass
+        im = im.convert('RGB').resize((64, 36))
+        return adapt.dominant_colour(list(im.getdata()))
+
+
+ADAPTIVE = AdaptiveColour()
+
+
 class Overlay(object):
     """Base class: control life-cycle, fading and settings handling."""
 
@@ -128,6 +293,11 @@ class Overlay(object):
         self.last_build = 0.0
         self.sig = None
         self.rec = None             # list = record specs for the skin include
+        self._avals = []            # colours of the layers that follow the artwork
+        self._actrl = []            # (python mode) their controls
+        self._recolouring = False
+        self._rstate = None
+        self._wh = (1920, 1080)
         self.cfg = self.read()
         self.prop_on = 'ps2overlays.%s.on' % self.PREFIX
         self.prop_ids = 'ps2overlays.%s.ids' % self.PREFIX
@@ -144,20 +314,19 @@ class Overlay(object):
             cfg['enabled'] = True
         for key, default, lo, hi in ([('color', 0, 0, len(self.PALETTES) - 1)] +
                                      ([('opacity', 100, 5, 100)] if self.READ_OPACITY else []) +
-                                     [('speed', 100, 10, 1000),
-                                      ('fade_in', 1000, 0, 10000),
-                                      ('fade_out', 500, 0, 10000)] + self.INTS):
+                                     [('speed', 100, 10, 1000)] + self.INTS):
             try:
-                # fade times are global (no prefix); everything else per overlay
-                v = a.getSettingInt(key if key.startswith('fade_') else p + key)
+                v = a.getSettingInt(p + key)
             except Exception:
                 v = default
             cfg[key] = clamp(v, lo, hi)
+        cfg['fade_in'] = cfg['fade_out'] = FADE_MS
         for key, default in self.BOOLS:
             try:
                 cfg[key] = a.getSettingBool(p + key)
             except Exception:
                 cfg[key] = default
+        cfg['adapt'] = bool(self.PALETTES) and self.PALETTES[cfg['color']][1] == ADAPT
         return cfg
 
     def settings_differ(self):
@@ -229,6 +398,8 @@ class Overlay(object):
 
     @staticmethod
     def cond_fades(ms):
+        if ms <= 0:
+            return []
         return [('Visible', 'effect=fade start=0 end=100 time=%d tween=sine easing=inout' % ms),
                 ('Hidden', 'effect=fade start=100 end=0 time=%d tween=sine easing=inout' % ms)]
 
@@ -247,44 +418,67 @@ class Overlay(object):
         return a
 
     def add(self, image, x, y, w, h, alpha_pct, colour, anims, extra_cond=None, cond_ms=None):
+        argb_col = argb(clamp(alpha_pct, 0, 100), colour)
+        follow = self.cfg.get('adapt') and getattr(self, '_follow', True)
+        n = 0
+        if follow:
+            n = len(self._avals)
+            self._avals.append(argb_col)
+        if self._recolouring:
+            return None
+        # a layer that follows the artwork is drawn twice (slots a and b); the
+        # skin / Kodi cross-fades between them when the colour changes
+        slots = ADSLOTS if follow else (None,)
         if self.rec is not None:
             # skin mode: only record; the skin draws it (always behind its widgets).
             # Window change: the overlay fades out with the old window, then fades
             # in with the new one (Kodi runs the two one after the other, and
             # skin animations restart in each window, so this hides the restart).
             # The hour-shine layers also cross-fade when the hour changes.
-            fin, fout = self.cfg['fade_in'], self.cfg['fade_out']
-            fades = []
-            if fout > 0:
-                fades.append(('WindowClose', 'effect=fade start=100 end=0 time=%d '
-                              'tween=sine easing=inout' % min(fout, 2000)))
-            if fin > 0:
-                fades.append(('WindowOpen', 'effect=fade start=0 end=100 time=%d '
-                              'tween=sine easing=inout' % fin))
-            if extra_cond and cond_ms:
-                fades += self.cond_fades(cond_ms)
-            elif extra_cond:
-                fades += [a for a in self.fade_anims() if a[0] in ('Visible', 'Hidden')]
-            self.rec.append(dict(image=image, x=x, y=y, w=w, h=h,
-                                 colour=argb(clamp(alpha_pct, 0, 100), colour),
-                                 cond=extra_cond,
-                                 anims=fades + [('Conditional', a) for a in anims],
-                                 **(dict(group=self._grp[0], group_anims=[('Conditional', a) for a in self._grp[1]])
-                                    if getattr(self, '_grp', None) else {})))
+            for slot in slots:
+                fin, fout = self.cfg['fade_in'], self.cfg['fade_out']
+                fades = []
+                if fout > 0:
+                    fades.append(('WindowClose', 'effect=fade start=100 end=0 time=%d '
+                                  'tween=sine easing=inout' % min(fout, 2000)))
+                if fin > 0:
+                    fades.append(('WindowOpen', 'effect=fade start=0 end=100 time=%d '
+                                  'tween=sine easing=inout' % fin))
+                cond = extra_cond
+                if slot:
+                    cond = slot_cond(slot) + (' + ' + extra_cond if extra_cond else '')
+                if cond and (cond_ms or slot):
+                    fades += self.cond_fades(cond_ms or adapt_fade_ms())
+                elif cond:
+                    fades += [a for a in self.fade_anims() if a[0] in ('Visible', 'Hidden')]
+                self.rec.append(dict(image=image, x=x, y=y, w=w, h=h,
+                                     colour=('$INFO[Window(Home).Property(%s)]' % (PROP_ADAPT % (self.PREFIX, slot, n))
+                                             if slot else argb_col),
+                                     cond=cond,
+                                     anims=fades + [('Conditional', a) for a in anims],
+                                     **(dict(group=self._grp[0], group_anims=[('Conditional', a) for a in self._grp[1]])
+                                        if getattr(self, '_grp', None) else {})))
             return None
-        ctrl = xbmcgui.ControlImage(
-            int(x), int(y), max(1, int(w)), max(1, int(h)),
-            os.path.join(MEDIA, image), 0,
-            argb(clamp(alpha_pct, 0, 100), colour))
-        self.win.addControl(ctrl)
-        ctrl.setVisibleCondition(
-            self.visible_cond + (' + ' + extra_cond if extra_cond else ''))
-        base = self.fade_anims()
-        if cond_ms:
-            base = [a for a in base if a[0] not in ('Visible', 'Hidden')] + self.cond_fades(cond_ms)
-        ctrl.setAnimations(base + [('conditional', a) for a in anims])
-        self.controls.append(ctrl)
-        return ctrl
+        made = {}
+        for slot in slots:
+            ctrl = xbmcgui.ControlImage(
+                int(x), int(y), max(1, int(w)), max(1, int(h)),
+                os.path.join(MEDIA, image), 0, argb_col)
+            self.win.addControl(ctrl)
+            made[slot] = ctrl
+            cond = extra_cond
+            if slot:
+                cond = slot_cond(slot) + (' + ' + extra_cond if extra_cond else '')
+            ctrl.setVisibleCondition(self.visible_cond + (' + ' + cond if cond else ''))
+            base = self.fade_anims()
+            if cond_ms or slot:
+                base = [a for a in base if a[0] not in ('Visible', 'Hidden')] + \
+                    self.cond_fades(cond_ms or adapt_fade_ms())
+            ctrl.setAnimations(base + [('conditional', a) for a in anims])
+            self.controls.append(ctrl)
+        if follow:
+            self._actrl.append(made)
+        return made[None] if None in made else made[ADSLOTS[0]]
 
     # -- animation strings ------------------------------------------------
     def a_fade(self, lo, hi, seconds):
@@ -303,15 +497,23 @@ class Overlay(object):
         self.clear_now()
         self.cfg = self.read()
         self.sig = skin_signature()
+        self._avals = []
+        self._actrl = []
+        self._rstate = random.getstate()
         if not self.cfg['enabled']:
             return
         if self.rec is not None:
+            self._wh = (1920, 1080)
             self.build_content(1920, 1080)      # skin layout is 1920x1080
+            self.publish_all()
             return
         self.win = xbmcgui.Window(HOME_WINDOW_ID)
         self.win.setProperty(self.prop_on, '0')
+        if self.cfg.get('adapt'):
+            set_slot(ADSLOT['cur'])
         W = self.win.getWidth() or 1920
         H = self.win.getHeight() or 1080
+        self._wh = (W, H)
         try:
             self.build_content(W, H)
         except Exception as e:
@@ -334,6 +536,64 @@ class Overlay(object):
 
     def build_content(self, W, H):
         raise NotImplementedError
+
+    # -- colours that follow the artwork ------------------------------------
+    def palette(self, idx):
+        """Palette entry; the 'Adaptive' entry is made from the current artwork colour."""
+        e = self.PALETTES[idx]
+        if e[1] == ADAPT:
+            return (e[0],) + tuple(self.adaptive_value(ADAPTIVE.base))
+        return e
+
+    def adaptive_value(self, base):
+        raise NotImplementedError
+
+    def publish_all(self):
+        if self.cfg.get('adapt') and self.cfg.get('enabled') and not self._actrl:
+            try:
+                win = xbmcgui.Window(HOME_WINDOW_ID)
+                for slot in ADSLOTS:
+                    for i, v in enumerate(self._avals):
+                        win.setProperty(PROP_ADAPT % (self.PREFIX, slot, i), v)
+                win.setProperty(PROP_SLOT, ADSLOT['cur'])
+            except Exception:
+                pass
+
+    def recolour(self, slot):
+        """The artwork colour changed: recompute the colours only (same layers) and
+        write them to the hidden slot (the caller then flips to it)."""
+        if not self.cfg.get('adapt') or not self.cfg.get('enabled') or not self._avals:
+            return False
+        old = self._avals
+        self._avals = []
+        self._recolouring = True
+        state = random.getstate()
+        if self._rstate is not None:
+            random.setstate(self._rstate)
+        try:
+            self.build_content(*self._wh)
+        except Exception as e:
+            log('%s recolour failed: %r' % (self.PREFIX, e))
+            self._avals = old
+            return False
+        finally:
+            self._recolouring = False
+            random.setstate(state)
+        new = self._avals
+        if len(new) != len(old):
+            log('%s recolour: layer count changed, skipped' % self.PREFIX)
+            self._avals = old
+            return False
+        try:
+            win = xbmcgui.Window(HOME_WINDOW_ID)
+            for i, n in enumerate(new):
+                if self._actrl:
+                    self._actrl[i][slot].setColorDiffuse(n)               # python mode
+                else:
+                    win.setProperty(PROP_ADAPT % (self.PREFIX, slot, i), n)  # skin mode
+        except Exception as e:
+            log('%s recolour publish failed: %r' % (self.PREFIX, e))
+        return new != old
 
 
 # ----------------------------------------------------------------------
@@ -363,7 +623,11 @@ class Clock(Overlay):
         ('Orange', 'FF8A3D'),
         ('Red', 'FF4D4D'),
         ('Ice', 'D6F2FF'),
+        (ADAPT_LABEL, ADAPT),
     ]
+
+    def adaptive_value(self, base):
+        return (base,)
 
     def __init__(self, mon):
         super(Clock, self).__init__(mon)
@@ -386,7 +650,7 @@ class Clock(Overlay):
         cy = int(H * c['pos_y'] / 100.0)
 
         # crystal bars (two colour sets crossfade for the original palette)
-        colour = self.PALETTES[c['color']][1]
+        colour = self.palette(c['color'])[1]
         sets = ([(self.PURPLE, 100, 0), (self.CYAN, 0, 100)] if colour is None
                 else [(colour, None, None)])
         zooms = {}
@@ -444,7 +708,7 @@ class Waves(Overlay):
     # strength = background opacity; wavecolor 0 = same as background, else a palette;
     # waveopacity = opacity of the wave layers
     INTS = [('strength', 100, 0, 100), ('height', 50, 0, 100),
-            ('wavecolor', 0, 0, 12), ('waveopacity', 100, 0, 100)]
+            ('wavecolor', 0, 0, 13), ('waveopacity', 100, 0, 100)]
 
     # Designed palettes (label, dark sky, mid sky, light sky, left glow, wave tint):
     # deep, slightly muted gradients with a soft light horizon, easy on the eyes.
@@ -462,6 +726,7 @@ class Waves(Overlay):
         ('Sunset calm', '1E1033', '7A3B69', 'F0966F', 'C5587A', 'F5B596'),
         ('Golden hour', '241608', '8A5A1E', 'E8B96A', 'B8782B', 'EFCB86'),
         ('Slate graphite', '0E1116', '2B3440', '6A7A8C', '465566', '98A8B8'),
+        (ADAPT_LABEL, ADAPT, None, None, None, None),
     ]
     # theme for each month (index into PALETTES), January first
     MONTHS = [7, 8, 6, 9, 5, 3, 2, 11, 10, 4, 12, 2]
@@ -477,10 +742,13 @@ class Waves(Overlay):
         cfg['theme'] = theme
         wc = cfg['wavecolor']
         cfg['wtheme'] = wc if wc >= 1 else theme
+        cfg['adapt'] = ADAPT in (self.PALETTES[theme][1], self.PALETTES[cfg['wtheme']][1])
         return cfg
 
     def colours(self, theme):
         """(dark, mid, light, accent, tint) of a palette."""
+        if self.PALETTES[theme][1] == ADAPT:
+            return adapt.wave_palette(ADAPTIVE.base)
         return self.PALETTES[theme][1:]
 
     def build_content(self, W, H):
@@ -545,7 +813,11 @@ class Sparkles(Overlay):
         ('Multi: Neon', 'D8C8FF', ['FF4FD8', '4FD8FF', 'C6F135', 'FFFFFF']),
         ('Multi: Candy', 'FFD8EC', ['FF8AD8', '8AE0FF', 'FFE08A', 'C8A0FF']),
         ('Multi: Rainbow', 'FFFFFF', ['FF5A5A', 'FFB04A', 'FFE45A', '5AE07A', '4FA3FF', 'B07CFF']),
+        (ADAPT_LABEL, ADAPT, None),
     ]
+
+    def adaptive_value(self, base):
+        return (adapt.mix(base, 'FFFFFF', 0.55), None)
 
     def __init__(self, mon):
         super(Sparkles, self).__init__(mon)
@@ -562,7 +834,7 @@ class Sparkles(Overlay):
             with open(os.path.join(MEDIA, 'sparks.json'), 'r') as f:
                 self.sparks = json.load(f)
         c = self.cfg
-        _, tint, multi = self.PALETTES[c['color']]
+        _, tint, multi = self.palette(c['color'])
         # dark navy tint (the reference is near-black; the skin behind is not)
         if c['dim'] > 0:
             self.add('solid.png', 0, 0, W, H, c['dim'], self.NAVY, [])
@@ -635,8 +907,8 @@ class Backdrop(Overlay):
                'size': gi('clock_size', 80, 30, 150),
                'pos_x': gi('clock_pos_x', 50, 0, 100),
                'pos_y': gi('clock_pos_y', 50, 0, 100),
-               'fade_in': gi('fade_in', 1000, 0, 10000),
-               'fade_out': gi('fade_out', 500, 0, 10000),
+               'fade_in': FADE_MS,
+               'fade_out': FADE_MS,
                'speed': 100}
         cfg['enabled'] = on and cfg['shade'] > 0
         return cfg
@@ -668,12 +940,16 @@ class Sweep(Overlay):
         ('Pink', 'FF6B8A'),
         ('Orange', 'FF8A3D'),
         ('Green', '5CE05C'),
+        (ADAPT_LABEL, ADAPT),
     ]
+
+    def adaptive_value(self, base):
+        return (adapt.mix(base, 'FFFFFF', 0.45),)
 
     def build_content(self, W, H):
         c = self.cfg
         op = c['opacity']
-        colour = self.PALETTES[c['color']][1]
+        colour = self.palette(c['color'])[1]
         sw = int(W * 0.9 * c['size'] / 100.0)        # streak width
         sh = max(8, int(sw * 112 / 1600.0))          # keeps the artwork's ratio
         g = int(sw * 0.16)                           # hot core of the flare
@@ -715,14 +991,18 @@ class Cubes(Overlay):
         ('Multi: Aurora', ['3FE0C8', '4FA3FF', 'B07CFF']),
         ('Multi: Sunset', ['FFB04A', 'FF5F8A', 'B07CFF']),
         ('Multi: Neon', ['FF4FD8', '4FD8FF', 'C6F135']),
+        (ADAPT_LABEL, ADAPT),
     ]
+
+    def adaptive_value(self, base):
+        return ([base, adapt.mix(base, 'FFFFFF', 0.45), 'FFFFFF'],)
 
     def build_content(self, W, H):
         """Every cube enters from beyond one screen edge, crosses the whole
         screen in a straight line and leaves beyond another edge, so the loop
         restart is never seen and no fading is needed."""
         c = self.cfg
-        pal = self.PALETTES[c['color']][1]
+        pal = self.palette(c['color'])[1]
         rnd = random.Random(2000)           # fixed seed = stable layout
         for i in range(c['count']):
             size = H * rnd.uniform(0.07, 0.20) * c['size'] / 100.0
@@ -797,7 +1077,12 @@ class Crystal(Overlay):
         ('Amethyst purple', 'B07CFF'),
         ('Violet', '7C7FF0'),
         ('Diamond white', 'FFFFFF'),
+        (ADAPT_LABEL, ADAPT),
     ]
+
+    def adaptive_value(self, base):
+        return (base,)
+
     RIMS = 8                # edge-light segments around the outline
 
     @staticmethod
@@ -810,7 +1095,7 @@ class Crystal(Overlay):
         c = self.cfg
         op = c['opacity']
         li = c['light'] / 100.0
-        crystal = self.PALETTES[c['color']][1]
+        crystal = self.palette(c['color'])[1]
         edge = self.mix(crystal, 'FFFFFF', 0.75)
         glow = self.mix(crystal, 'FFFFFF', 0.30)          # lighter shade of its own colour
         d = int(min(W, H) * c['size'] / 100.0)
@@ -897,9 +1182,35 @@ def main():
     applied_focus = None        # focus-fade config the include was written with
     last_focus = None           # last value published to the skin
     last_slow = 0.0
+    last_adapt = 0.0
+    last_repub = 0.0
+    last_flip = 0.0
+    adapt_pending = False
     while not mon.abortRequested():
         now = time.time()
         wait = 0.25
+        # colours that follow the artwork: look twice a second
+        if any(o.cfg.get('adapt') and o.cfg.get('enabled') for o in overlays):
+            if now - last_adapt >= 0.5:
+                last_adapt = now
+                if ADAPTIVE.step():
+                    adapt_pending = True
+            if adapt_pending and now - last_flip >= adapt_fade_ms() / 1000.0 + 0.2:
+                # colours go to the hidden slot, then the two slots cross-fade
+                adapt_pending = False
+                last_flip = now
+                nxt = 'b' if ADSLOT['cur'] == 'a' else 'a'
+                moved = False
+                for o in overlays:
+                    moved = o.recolour(nxt) or moved
+                if moved:
+                    ADSLOT['cur'] = nxt
+                    set_slot(nxt)
+            if mode == 'skin' and now - last_repub >= 6.0 and now - last_flip >= 2.0:
+                # a skin reload may clear Home properties: keep them published
+                last_repub = now
+                for o in overlays:
+                    o.publish_all()
         # Behind the skin, most ticks only look at window focus (a plain Windows
         # call, no Kodi API) and publish it when it changes. Every Kodi API call
         # takes the GUI/Python locks and can make animations stutter, so the rest

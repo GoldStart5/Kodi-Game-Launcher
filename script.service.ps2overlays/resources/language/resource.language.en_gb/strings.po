@@ -590,3 +590,15 @@ msgstr ""
 msgctxt "#30810"
 msgid "Same as background"
 msgstr ""
+
+msgctxt "#30900"
+msgid "Adaptive (from artwork)"
+msgstr ""
+
+msgctxt "#30901"
+msgid "Adaptive colours"
+msgstr ""
+
+msgctxt "#30902"
+msgid "Switch threshold: wait before changing colour (milliseconds, 0 = off)"
+msgstr ""

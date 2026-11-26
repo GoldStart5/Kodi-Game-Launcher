@@ -35,10 +35,6 @@ msgctxt "#30010"
 msgid "Enable clock animation"
 msgstr ""
 
-msgctxt "#30011"
-msgid "Enable cubes animation"
-msgstr ""
-
 msgctxt "#30012"
 msgid "Enable rings animation"
 msgstr ""
@@ -58,11 +54,6 @@ msgstr ""
 msgctxt "#30020"
 msgid "Clock"
 msgstr ""
-
-msgctxt "#30021"
-msgid "Cubes"
-msgstr ""
-
 
 msgctxt "#30023"
 msgid "Light sweep"
@@ -98,14 +89,6 @@ msgstr ""
 
 msgctxt "#30035"
 msgid "Shine the bar of the current hour"
-msgstr ""
-
-msgctxt "#30040"
-msgid "Number of cubes"
-msgstr ""
-
-msgctxt "#30041"
-msgid "Cube size"
 msgstr ""
 
 msgctxt "#30050"
@@ -164,7 +147,6 @@ msgctxt "#30100"
 msgid "PS2 original (purple to cyan)"
 msgstr ""
 
-
 msgctxt "#30101"
 msgid "PlayStation blue"
 msgstr ""
@@ -203,58 +185,6 @@ msgstr ""
 
 msgctxt "#30110"
 msgid "Ice"
-msgstr ""
-
-msgctxt "#30200"
-msgid "PS2 blue + white"
-msgstr ""
-
-msgctxt "#30201"
-msgid "PlayStation blue"
-msgstr ""
-
-msgctxt "#30202"
-msgid "White"
-msgstr ""
-
-msgctxt "#30203"
-msgid "Purple"
-msgstr ""
-
-msgctxt "#30204"
-msgid "Teal"
-msgstr ""
-
-msgctxt "#30205"
-msgid "Gold"
-msgstr ""
-
-msgctxt "#30206"
-msgid "Pink"
-msgstr ""
-
-msgctxt "#30207"
-msgid "Green"
-msgstr ""
-
-msgctxt "#30208"
-msgid "Orange"
-msgstr ""
-
-msgctxt "#30209"
-msgid "Red"
-msgstr ""
-
-msgctxt "#30210"
-msgid "Multi: Aurora"
-msgstr ""
-
-msgctxt "#30211"
-msgid "Multi: Sunset"
-msgstr ""
-
-msgctxt "#30212"
-msgid "Multi: Neon"
 msgstr ""
 
 msgctxt "#30300"
@@ -417,40 +347,17 @@ msgctxt "#30517"
 msgid "Multi: Rainbow"
 msgstr ""
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 msgctxt "#30027"
 msgid "Crystal emblem"
 msgstr ""
-
 
 msgctxt "#30090"
 msgid "Enable crystal emblem"
 msgstr ""
 
-
 msgctxt "#30093"
 msgid "Crystal size"
 msgstr ""
-
-
-
-
-
-
 
 msgctxt "#30700"
 msgid "Sapphire blue"
@@ -507,17 +414,6 @@ msgstr ""
 msgctxt "#30713"
 msgid "Diamond white"
 msgstr ""
-
-
-
-
-
-
-
-
-
-
-
 
 msgctxt "#30600"
 msgid "Automatic (by month)"
@@ -601,4 +497,28 @@ msgstr ""
 
 msgctxt "#30902"
 msgid "Switch threshold: wait before changing colour (milliseconds, 0 = off)"
+msgstr ""
+
+msgctxt "#30950"
+msgid "3D depth"
+msgstr ""
+
+msgctxt "#30951"
+msgid "Enable 3D depth (glossy curved floor, greys only)"
+msgstr ""
+
+msgctxt "#30953"
+msgid "Floor height (top of the floor, % of screen height)"
+msgstr ""
+
+msgctxt "#30957"
+msgid "Vignette (darker screen edges)"
+msgstr ""
+
+msgctxt "#30958"
+msgid "Floor light (pool of light)"
+msgstr ""
+
+msgctxt "#30960"
+msgid "Adaptive colour (follow the artwork; the colour below is used when none is showing)"
 msgstr ""

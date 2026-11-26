@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.service.ps2overlays" name="PS2 Overlays" version="2.2.0" provider-name="GoldStart5">
+<addon id="script.service.ps2overlays" name="PS2 Overlays" version="2.3.0" provider-name="GoldStart5">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" optional="true"/>
     </requires>
     <extension point="xbmc.service" library="service.py" start="login"/>
     <extension point="xbmc.addon.metadata">
-        <summary lang="en_GB">PlayStation 2 style clock, cubes and crystal emblem overlays for the Kodi home screen</summary>
-        <description lang="en_GB">Transparent PlayStation 2 style animations: the crystal clock (the current hour bar shines), floating glass cubes, a 3D glass crystal emblem and a cinematic double light sweep and a PS5-style sparkles background (top light, haze, twinkling specks) and a PSP-style wave background in many colours. Each animation with its own on/off switch and settings (clock with hour shine, cubes, crystal emblem, light sweep). Fade in/out times are global. Every colour list has an Adaptive option that follows the artwork of the focused item (needs the Pillow add-on). Does not steal focus or input.</description>
+        <summary lang="en_GB">PlayStation 2 style clock and crystal emblem overlays for the Kodi home screen</summary>
+        <description lang="en_GB">Transparent PlayStation 2 style animations: the crystal clock (the current hour bar shines), a 3D glass crystal emblem and a cinematic double light sweep and a PS5-style sparkles background (top light, haze, twinkling specks) and a PSP-style wave background in many colours, and a 3D depth layer in greys only (a solid glossy curved floor with a pool of light, and a vignette). Each animation with its own on/off switch and settings (clock with hour shine, crystal emblem, light sweep). Fade in/out times are global. Each coloured overlay has an Adaptive colour switch that follows the artwork of the focused item (needs the Pillow add-on); the colour you pick in its list is used when no artwork is showing. Does not steal focus or input.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>

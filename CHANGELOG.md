@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **PS2 Overlays 2.3.0:** new 3D depth layer in greys (a glossy curved floor, a pool of light and darker screen edges), and an adaptive colour option that follows the artwork. The floating cubes overlay was removed.
 - **PS2 Overlays 2.2.0:** new adaptive colours: the overlays can follow the colours of the focused item's artwork. Needs the optional Pillow module (script.module.pil); without it the fixed colours are used.
 - **PS2 Overlays 2.1.8:** the crystal emblem is now a 3D glass crystal with a "Shining light intensity" setting. The waves background has its own colour and opacity settings. The orbiting rings overlay was removed, along with the crystal's shine, zoom and bounce options.
 - **PS2 Overlays 2.1.7:** new PS5-style sparkles background and PSP-style waves background (many colours), a crystal emblem with halo glow, shine, zoom and bounce options, and a double light sweep. Supports the Arctic Zephyr Martian skin: the overlays are drawn inside the skin, behind its widgets and menus.

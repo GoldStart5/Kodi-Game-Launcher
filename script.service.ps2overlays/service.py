@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""PS2 Overlays - PlayStation 2 style clock, cubes and crystal emblem in one service.
+"""PS2 Overlays - PlayStation 2 style clock and crystal emblem in one service.
 
 Independent transparent overlays are drawn on the Kodi Home window
 (Window 10000) as non-focusable image controls, so input is never affected:
 
   * Clock - twelve translucent crystal bars that tip in 3D and shift from
             purple to cyan (23 s loop).
-  * Cubes - translucent glass cubes crossing the whole screen from random
-            directions.
+  * 3D depth - greys only: a solid glossy curved floor with a pool of light,
+            and a vignette.
   * Light sweep - two slow anamorphic light streaks (top / bottom, opposite
             directions) drifting behind the others.
   * Backdrop - the dark shade behind the clock; its own layer.
@@ -23,12 +23,12 @@ Two ways of drawing (setting "skin_patch"):
     skin's widgets, menus and text, in every window that uses its background.
   * on top of the skin: live controls on the Home window (the original method).
 
-Layer order (bottom to top): waves, sparkles, backdrop, light sweep, clock, crystal, cubes. When an
+Layer order (bottom to top): waves, sparkles, backdrop, 3D depth, light sweep, clock, crystal. When an
 overlay is rebuilt, everything above it is rebuilt too, so the order holds.
 The clock lights the bar of the current hour (12 o'clock = top bar).
 
 Every overlay has its own on/off switch and its own settings (setting ids are
-prefixed clock_ / cubes_ / crystal_). Fade in / out times are global. There is no
+prefixed clock_ / crystal_). Fade in / out times are global. There is no
 3D movement: nothing rotates in 3D. Changing one overlay's settings rebuilds
 only that overlay. All overlays are rebuilt after skin / theme / resolution
 changes.
@@ -58,8 +58,6 @@ MEDIA = os.path.join(ADDON_PATH, 'resources', 'media')
 HOME_WINDOW_ID = 10000
 CLOSE_FADE_CAP_MS = 400
 PROP_HOUR = 'ps2overlays.hour'      # 0-11, 0 = 12 o'clock = top bar
-ADAPT = 'ADAPT'                     # palette entry: colour follows the artwork
-ADAPT_LABEL = 'Adaptive (from artwork)'
 PROP_ADAPT = 'ps2overlays.ad.%s.%s.%d'  # colour of adaptive layer n of an overlay in slot a/b
 PROP_SLOT = 'ps2overlays.adslot'          # which slot (a/b) is showing
 ADSLOTS = ('a', 'b')
@@ -140,7 +138,7 @@ def skin_signature():
 # ----------------------------------------------------------------------
 class AdaptiveColour(object):
     """Follows the artwork of the focused item and keeps one vivid base colour for
-    the overlays that use the 'Adaptive (from artwork)' option. Reading and
+    the overlays that have 'Adaptive colour' switched on. Reading and
     analysing the picture runs in a helper thread. step() looks at the focused
     item (call it about twice a second); a new colour is only accepted when it
     differs enough from the current one. It returns True when `base` changed."""
@@ -148,7 +146,7 @@ class AdaptiveColour(object):
     THRESHOLD = 38.0            # minimum colour difference before switching (fixed)
 
     def __init__(self):
-        self.base = adapt.FALLBACK      # colour the overlays use right now
+        self.base = None                # artwork colour in use right now (None = none showing: use the picked colour)
         self.target = None              # last accepted colour
         self._last = None           # artwork the colour was made from
         self._seen = None           # artwork seen on the last poll
@@ -160,6 +158,7 @@ class AdaptiveColour(object):
         self._evt = threading.Event()
         self._thread = None
         self._warned = False
+        self._gone_since = None     # when the artwork disappeared
 
     @staticmethod
     def artwork_path():
@@ -171,7 +170,11 @@ class AdaptiveColour(object):
 
     def _accept(self, new):
         """Switch to a new colour, but only when it clearly differs from the current one."""
-        new = new or adapt.FALLBACK
+        if new is None:                 # no artwork / no usable colour: back to the picked colour
+            if self.base is None:
+                return False
+            self.target = self.base = None
+            return True
         if self.target is not None and adapt.distance(new, self.target) < self.THRESHOLD:
             return False
         self.target = self.base = new
@@ -186,10 +189,19 @@ class AdaptiveColour(object):
             self._cache[res[0]] = res[1]
             changed = self._accept(res[1])
         path = self.artwork_path()
-        if not path:
-            self._seen = None           # nothing focused: keep the current colour
-            return changed
         now = time.time()
+        if not path:
+            self._seen = None
+            # no artwork showing: after a short grace period (focus often passes
+            # through empty items) go back to the colour picked in the settings
+            if self._last is not None:
+                if self._gone_since is None:
+                    self._gone_since = now
+                elif now - self._gone_since >= 1.5:
+                    self._last = None
+                    changed = self._accept(None) or changed
+            return changed
+        self._gone_since = None
         if path != self._seen:
             self._seen, self._seen_since = path, now
         # react once focus has rested on the same item for the switch threshold
@@ -250,7 +262,7 @@ class AdaptiveColour(object):
         except Exception:
             if not self._warned:
                 self._warned = True
-                log('adaptive colour needs the Pillow add-on (script.module.pil); using the default colour')
+                log('adaptive colour needs the Pillow add-on (script.module.pil); using the colour picked in the settings')
             return None
         f = xbmcvfs.File(self._source(path))
         try:
@@ -326,7 +338,17 @@ class Overlay(object):
                 cfg[key] = a.getSettingBool(p + key)
             except Exception:
                 cfg[key] = default
-        cfg['adapt'] = bool(self.PALETTES) and self.PALETTES[cfg['color']][1] == ADAPT
+        cfg['adapt'] = False
+        if self.PALETTES:
+            try:
+                cfg['adapt'] = a.getSettingBool(p + 'adaptive')
+            except Exception:
+                pass
+            try:
+                if a.getSettingInt(p + 'color') >= len(self.PALETTES):
+                    cfg['adapt'] = True         # older versions: 'Adaptive' was the last list entry
+            except Exception:
+                pass
         return cfg
 
     def settings_differ(self):
@@ -539,9 +561,10 @@ class Overlay(object):
 
     # -- colours that follow the artwork ------------------------------------
     def palette(self, idx):
-        """Palette entry; the 'Adaptive' entry is made from the current artwork colour."""
+        """Palette entry. With 'Adaptive colour' on and artwork showing, it is made from
+        the artwork colour; otherwise (or with it off) it is the colour picked in the list."""
         e = self.PALETTES[idx]
-        if e[1] == ADAPT:
+        if self.cfg.get('adapt') and ADAPTIVE.base:
             return (e[0],) + tuple(self.adaptive_value(ADAPTIVE.base))
         return e
 
@@ -623,7 +646,6 @@ class Clock(Overlay):
         ('Orange', 'FF8A3D'),
         ('Red', 'FF4D4D'),
         ('Ice', 'D6F2FF'),
-        (ADAPT_LABEL, ADAPT),
     ]
 
     def adaptive_value(self, base):
@@ -651,8 +673,14 @@ class Clock(Overlay):
 
         # crystal bars (two colour sets crossfade for the original palette)
         colour = self.palette(c['color'])[1]
-        sets = ([(self.PURPLE, 100, 0), (self.CYAN, 0, 100)] if colour is None
-                else [(colour, None, None)])
+        if colour is None:                      # original purple <-> cyan crossfade
+            sets = [(self.PURPLE, 100, 0), (self.CYAN, 0, 100)]
+        elif c['adapt'] and self.PALETTES[c['color']][1] is None:
+            # adaptive over the original palette: same two layers, both in the
+            # artwork colour (keeps the layer count stable when the colour changes)
+            sets = [(colour, 100, 0), (colour, 0, 100)]
+        else:
+            sets = [(colour, None, None)]
         zooms = {}
         for tint, f0, f1 in sets:
             for b in self.bars:
@@ -708,7 +736,7 @@ class Waves(Overlay):
     # strength = background opacity; wavecolor 0 = same as background, else a palette;
     # waveopacity = opacity of the wave layers
     INTS = [('strength', 100, 0, 100), ('height', 50, 0, 100),
-            ('wavecolor', 0, 0, 13), ('waveopacity', 100, 0, 100)]
+            ('wavecolor', 0, 0, 12), ('waveopacity', 100, 0, 100)]
 
     # Designed palettes (label, dark sky, mid sky, light sky, left glow, wave tint):
     # deep, slightly muted gradients with a soft light horizon, easy on the eyes.
@@ -726,7 +754,6 @@ class Waves(Overlay):
         ('Sunset calm', '1E1033', '7A3B69', 'F0966F', 'C5587A', 'F5B596'),
         ('Golden hour', '241608', '8A5A1E', 'E8B96A', 'B8782B', 'EFCB86'),
         ('Slate graphite', '0E1116', '2B3440', '6A7A8C', '465566', '98A8B8'),
-        (ADAPT_LABEL, ADAPT, None, None, None, None),
     ]
     # theme for each month (index into PALETTES), January first
     MONTHS = [7, 8, 6, 9, 5, 3, 2, 11, 10, 4, 12, 2]
@@ -742,13 +769,17 @@ class Waves(Overlay):
         cfg['theme'] = theme
         wc = cfg['wavecolor']
         cfg['wtheme'] = wc if wc >= 1 else theme
-        cfg['adapt'] = ADAPT in (self.PALETTES[theme][1], self.PALETTES[cfg['wtheme']][1])
+        try:
+            if xbmcaddon.Addon().getSettingInt('waves_wavecolor') >= len(self.PALETTES):
+                cfg['adapt'] = True             # older versions: 'Adaptive' was the last list entry
+        except Exception:
+            pass
         return cfg
 
     def colours(self, theme):
         """(dark, mid, light, accent, tint) of a palette."""
-        if self.PALETTES[theme][1] == ADAPT:
-            return adapt.wave_palette(ADAPTIVE.base)
+        if self.cfg.get('adapt') and ADAPTIVE.base:
+            return adapt.wave_palette(ADAPTIVE.base)    # theme and waves both follow the artwork
         return self.PALETTES[theme][1:]
 
     def build_content(self, W, H):
@@ -813,7 +844,6 @@ class Sparkles(Overlay):
         ('Multi: Neon', 'D8C8FF', ['FF4FD8', '4FD8FF', 'C6F135', 'FFFFFF']),
         ('Multi: Candy', 'FFD8EC', ['FF8AD8', '8AE0FF', 'FFE08A', 'C8A0FF']),
         ('Multi: Rainbow', 'FFFFFF', ['FF5A5A', 'FFB04A', 'FFE45A', '5AE07A', '4FA3FF', 'B07CFF']),
-        (ADAPT_LABEL, ADAPT, None),
     ]
 
     def adaptive_value(self, base):
@@ -940,7 +970,6 @@ class Sweep(Overlay):
         ('Pink', 'FF6B8A'),
         ('Orange', 'FF8A3D'),
         ('Green', '5CE05C'),
-        (ADAPT_LABEL, ADAPT),
     ]
 
     def adaptive_value(self, base):
@@ -972,88 +1001,6 @@ class Sweep(Overlay):
 
 
 # ----------------------------------------------------------------------
-class Cubes(Overlay):
-    PREFIX = 'cubes'
-    INTS = [('count', 16, 1, 60), ('size', 100, 30, 250)]
-
-    IMAGES = ['cube_a.png', 'cube_b.png', 'cube_c.png']
-    PALETTES = [
-        ('PS2 blue + white', ['4FA3FF', '8CCDFF', 'FFFFFF']),
-        ('PlayStation blue', ['4FA3FF']),
-        ('White', ['FFFFFF']),
-        ('Purple', ['B07CFF']),
-        ('Teal', ['3FE0C8']),
-        ('Gold', ['FFC24A']),
-        ('Pink', ['FF6B8A']),
-        ('Green', ['5CE05C']),
-        ('Orange', ['FF8A3D']),
-        ('Red', ['FF4D4D']),
-        ('Multi: Aurora', ['3FE0C8', '4FA3FF', 'B07CFF']),
-        ('Multi: Sunset', ['FFB04A', 'FF5F8A', 'B07CFF']),
-        ('Multi: Neon', ['FF4FD8', '4FD8FF', 'C6F135']),
-        (ADAPT_LABEL, ADAPT),
-    ]
-
-    def adaptive_value(self, base):
-        return ([base, adapt.mix(base, 'FFFFFF', 0.45), 'FFFFFF'],)
-
-    def build_content(self, W, H):
-        """Every cube enters from beyond one screen edge, crosses the whole
-        screen in a straight line and leaves beyond another edge, so the loop
-        restart is never seen and no fading is needed."""
-        c = self.cfg
-        pal = self.palette(c['color'])[1]
-        rnd = random.Random(2000)           # fixed seed = stable layout
-        for i in range(c['count']):
-            size = H * rnd.uniform(0.07, 0.20) * c['size'] / 100.0
-            depth = size / (H * 0.20 * c['size'] / 100.0)      # ~0.35 .. 1
-            m = size * 1.1                                      # off-screen margin
-            ang = rnd.uniform(0, 2 * math.pi)
-            ux, uy = math.cos(ang), math.sin(ang)
-            # a point the path passes through (kept central so it crosses fully)
-            qx = rnd.uniform(0.15, 0.85) * W
-            qy = rnd.uniform(0.15, 0.85) * H
-            # slab test against the screen grown by the margin
-            t0, t1 = -1e9, 1e9
-            for q, u, lo, hi in ((qx, ux, -m, W + m), (qy, uy, -m, H + m)):
-                if abs(u) < 1e-6:
-                    continue
-                ta, tb = (lo - q) / u, (hi - q) / u
-                if ta > tb:
-                    ta, tb = tb, ta
-                t0, t1 = max(t0, ta), min(t1, tb)
-            sx, sy = qx + ux * t0, qy + uy * t0            # entry (off-screen)
-            dx, dy = int(ux * (t1 - t0)), int(uy * (t1 - t0))
-            dist = math.hypot(dx, dy)
-            # pixels per second: nearer (bigger) cubes move faster
-            v = W * rnd.uniform(0.035, 0.075) * (0.6 + 0.6 * depth)
-            period = dist / v
-            x, y = sx - size / 2.0, sy - size / 2.0
-            colour = pal[i % len(pal)]
-            alpha = c['opacity'] * (0.5 + 0.5 * depth)
-            # stagger: wait off-screen before the first crossing
-            delay = int(self.dur(rnd.uniform(0.0, 0.35) * period))
-            anims = [
-                ('effect=slide start=0,0 end=%d,%d time=%d delay=%d '
-                 'tween=linear loop=true condition=true'
-                 % (dx, dy, self.dur(period), delay)),
-                # slow spin in the picture plane
-                ('effect=rotate start=0 end=%d center=auto time=%d tween=linear '
-                 'loop=true condition=true'
-                 % (360 * rnd.choice((-1, 1)), self.dur(rnd.uniform(24, 70)))),
-            ]
-            # Draw the same random numbers the 3D version used so the cube
-            # layout stays identical (the values themselves are unused now).
-            for lo, hi in ((30, 55), (30, 55), (5, 11), (6, 13)):
-                rnd.uniform(lo, hi)
-            img = rnd.choice(self.IMAGES)
-            self.add(img, x, y, size, size, alpha, colour, anims)
-
-
-# ----------------------------------------------------------------------
-
-
-# ----------------------------------------------------------------------
 class Crystal(Overlay):
     """Flat glass emblem (four diamond tiles). The emblem keeps its colour.
     Light inside: a soft glow in the crystal's own, lighter hue that breathes
@@ -1077,7 +1024,6 @@ class Crystal(Overlay):
         ('Amethyst purple', 'B07CFF'),
         ('Violet', '7C7FF0'),
         ('Diamond white', 'FFFFFF'),
-        (ADAPT_LABEL, ADAPT),
     ]
 
     def adaptive_value(self, base):
@@ -1119,6 +1065,52 @@ class Crystal(Overlay):
 
 
 # ----------------------------------------------------------------------
+# ----------------------------------------------------------------------
+class Depth(Overlay):
+    """3D depth, in greys only (no colour of its own): a solid glossy curved
+    floor - a wide dome with a rim light on its edge and a pool of light - plus a soft vignette. It sits behind the light sweep, the
+    clock and the crystal."""
+    PREFIX = 'depth'
+    INTS = [('horizon', 52, 35, 70), ('light', 100, 0, 100), ('vignette', 60, 0, 100)]
+    FLOOR_ROWS = 544            # depth_floor.png / depth_pool.png: made for a 1920x1080 screen
+    FLOOR_APEX = 24             # row of the dome's highest point in those images
+
+    def read(self):
+        a = xbmcaddon.Addon()
+
+        def gi(key, default, lo, hi):
+            try:
+                return clamp(a.getSettingInt(key), lo, hi)
+            except Exception:
+                return default
+        try:
+            on = a.getSettingBool('depth_enabled')
+        except Exception:
+            on = True
+        # no colour setting: this overlay is greys only
+        cfg = {'enabled': on, 'opacity': gi('depth_opacity', 100, 5, 100),
+               'speed': 100,
+               'fade_in': FADE_MS, 'fade_out': FADE_MS, 'adapt': False}
+        for key, default, lo, hi in self.INTS:
+            cfg[key] = gi('depth_' + key, default, lo, hi)
+        return cfg
+
+    def build_content(self, W, H):
+        c = self.cfg
+        op = c['opacity']
+        sc = H / 1080.0
+        hz = c['horizon'] / 100.0                       # height of the dome's top (share of screen)
+        if c['vignette'] > 0:
+            self.add('depth_vignette.png', 0, 0, W, H, c['vignette'] * op / 100.0, '000000', [])
+        # the floor: solid (not see-through) at 100 % opacity
+        y0 = H * hz - self.FLOOR_APEX * sc
+        h = max(10, H - y0 + 2)
+        self.add('depth_floor.png', 0, y0, W, h, op, 'FFFFFF', [])
+        if c['light'] > 0:
+            self.add('depth_pool.png', 0, y0, W, h, c['light'] * op / 100.0, 'FFFFFF',
+                     [])
+
+
 def collect_specs(overlays):
     """What every enabled overlay would draw, bottom to top, as plain data."""
     specs = []
@@ -1163,7 +1155,7 @@ class Watcher(xbmc.Monitor):
 def main():
     mon = Watcher()
     # bottom -> top; in python mode a rebuilt overlay also rebuilds those above it
-    overlays = [Waves(mon), Sparkles(mon), Backdrop(mon), Sweep(mon), Clock(mon), Crystal(mon), Cubes(mon)]
+    overlays = [Waves(mon), Sparkles(mon), Backdrop(mon), Depth(mon), Sweep(mon), Clock(mon), Crystal(mon)]
     if mon.waitForAbort(3):
         return
     for ov in overlays:

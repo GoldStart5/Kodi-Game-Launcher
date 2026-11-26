@@ -23,6 +23,11 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="clock_adaptive" type="boolean" label="30960" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="clock_color" type="integer" label="30003" help="">
                     <level>0</level>
                     <default>0</default>
@@ -39,7 +44,6 @@
                             <option label="30108">8</option>
                             <option label="30109">9</option>
                             <option label="30110">10</option>
-                            <option label="30900">11</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -127,93 +131,16 @@
                 </setting>
             </group>
         </category>
-        <category id="cubes" label="30021" help="">
-            <group id="1">
-                <setting id="cubes_enabled" type="boolean" label="30011" help="">
-                    <level>0</level>
-                    <default>true</default>
-                    <control type="toggle"/>
-                </setting>
-                <setting id="cubes_color" type="integer" label="30003" help="">
-                    <level>0</level>
-                    <default>0</default>
-                    <constraints>
-                        <options>
-                            <option label="30200">0</option>
-                            <option label="30201">1</option>
-                            <option label="30202">2</option>
-                            <option label="30203">3</option>
-                            <option label="30204">4</option>
-                            <option label="30205">5</option>
-                            <option label="30206">6</option>
-                            <option label="30207">7</option>
-                            <option label="30208">8</option>
-                            <option label="30209">9</option>
-                            <option label="30210">10</option>
-                            <option label="30211">11</option>
-                            <option label="30212">12</option>
-                            <option label="30900">13</option>
-                        </options>
-                    </constraints>
-                    <control type="list" format="string">
-                        <heading>30003</heading>
-                    </control>
-                </setting>
-                <setting id="cubes_count" type="integer" label="30040" help="">
-                    <level>0</level>
-                    <default>16</default>
-                    <constraints>
-                        <minimum>3</minimum>
-                        <step>1</step>
-                        <maximum>40</maximum>
-                    </constraints>
-                    <control type="slider" format="integer">
-                        <popup>false</popup>
-                    </control>
-                </setting>
-                <setting id="cubes_size" type="integer" label="30041" help="">
-                    <level>0</level>
-                    <default>100</default>
-                    <constraints>
-                        <minimum>30</minimum>
-                        <step>10</step>
-                        <maximum>250</maximum>
-                    </constraints>
-                    <control type="slider" format="percentage">
-                        <popup>false</popup>
-                    </control>
-                </setting>
-                <setting id="cubes_opacity" type="integer" label="30004" help="">
-                    <level>0</level>
-                    <default>100</default>
-                    <constraints>
-                        <minimum>10</minimum>
-                        <step>5</step>
-                        <maximum>100</maximum>
-                    </constraints>
-                    <control type="slider" format="percentage">
-                        <popup>false</popup>
-                    </control>
-                </setting>
-                <setting id="cubes_speed" type="integer" label="30005" help="">
-                    <level>0</level>
-                    <default>100</default>
-                    <constraints>
-                        <minimum>25</minimum>
-                        <step>25</step>
-                        <maximum>300</maximum>
-                    </constraints>
-                    <control type="slider" format="percentage">
-                        <popup>false</popup>
-                    </control>
-                </setting>
-            </group>
-        </category>
         <category id="crystal" label="30027" help="">
             <group id="1">
                 <setting id="crystal_enabled" type="boolean" label="30090" help="">
                     <level>0</level>
                     <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="crystal_adaptive" type="boolean" label="30960" help="">
+                    <level>0</level>
+                    <default>false</default>
                     <control type="toggle"/>
                 </setting>
                 <setting id="crystal_color" type="integer" label="30003" help="">
@@ -235,7 +162,6 @@
                             <option label="30711">11</option>
                             <option label="30712">12</option>
                             <option label="30713">13</option>
-                            <option label="30900">14</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -325,6 +251,11 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="sweep_adaptive" type="boolean" label="30960" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="sweep_color" type="integer" label="30003" help="">
                     <level>0</level>
                     <default>0</default>
@@ -338,7 +269,6 @@
                             <option label="30405">5</option>
                             <option label="30406">6</option>
                             <option label="30407">7</option>
-                            <option label="30900">8</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -428,6 +358,11 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="sparkles_adaptive" type="boolean" label="30960" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="sparkles_color" type="integer" label="30003" help="">
                     <level>0</level>
                     <default>0</default>
@@ -451,7 +386,6 @@
                             <option label="30515">15</option>
                             <option label="30516">16</option>
                             <option label="30517">17</option>
-                            <option label="30900">18</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -539,6 +473,11 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="waves_adaptive" type="boolean" label="30960" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="waves_color" type="integer" label="30800" help="">
                     <level>0</level>
                     <default>2</default>
@@ -557,7 +496,6 @@
                             <option label="30610">10</option>
                             <option label="30611">11</option>
                             <option label="30612">12</option>
-                            <option label="30900">13</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -594,7 +532,6 @@
                             <option label="30610">10</option>
                             <option label="30611">11</option>
                             <option label="30612">12</option>
-                            <option label="30900">13</option>
                         </options>
                     </constraints>
                     <control type="list" format="string">
@@ -631,6 +568,63 @@
                     <constraints>
                         <minimum>0</minimum>
                         <step>1</step>
+                        <maximum>100</maximum>
+                    </constraints>
+                    <control type="slider" format="percentage">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+            </group>
+        </category>
+        <category id="depth" label="30950" help="">
+            <group id="1">
+                <setting id="depth_enabled" type="boolean" label="30951" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="depth_opacity" type="integer" label="30004" help="">
+                    <level>0</level>
+                    <default>100</default>
+                    <constraints>
+                        <minimum>10</minimum>
+                        <step>5</step>
+                        <maximum>100</maximum>
+                    </constraints>
+                    <control type="slider" format="percentage">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="depth_horizon" type="integer" label="30953" help="">
+                    <level>0</level>
+                    <default>52</default>
+                    <constraints>
+                        <minimum>35</minimum>
+                        <step>1</step>
+                        <maximum>70</maximum>
+                    </constraints>
+                    <control type="slider" format="percentage">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="depth_light" type="integer" label="30958" help="">
+                    <level>0</level>
+                    <default>100</default>
+                    <constraints>
+                        <minimum>0</minimum>
+                        <step>5</step>
+                        <maximum>100</maximum>
+                    </constraints>
+                    <control type="slider" format="percentage">
+                        <popup>false</popup>
+                    </control>
+                </setting>
+                <setting id="depth_vignette" type="integer" label="30957" help="">
+                    <level>0</level>
+                    <default>60</default>
+                    <constraints>
+                        <minimum>0</minimum>
+                        <step>5</step>
                         <maximum>100</maximum>
                     </constraints>
                     <control type="slider" format="percentage">

@@ -329,7 +329,7 @@ v1.0.0
         </assets>
     </extension>
 </addon>
-<addon id="script.service.ps2overlays" name="PS2 Overlays" version="2.3.3" provider-name="GoldStart5">
+<addon id="script.service.ps2overlays" name="PS2 Overlays" version="2.3.2" provider-name="GoldStart5">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" optional="true"/>

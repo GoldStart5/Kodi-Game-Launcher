@@ -15,18 +15,6 @@ msgctxt "#30005"
 msgid "Animation speed"
 msgstr ""
 
-msgctxt "#30006"
-msgid "Fading"
-msgstr ""
-
-msgctxt "#30007"
-msgid "Fade in (milliseconds)"
-msgstr ""
-
-msgctxt "#30008"
-msgid "Fade out (milliseconds)"
-msgstr ""
-
 msgctxt "#30009"
 msgid "Position"
 msgstr ""
@@ -35,36 +23,16 @@ msgctxt "#30010"
 msgid "Enable clock animation"
 msgstr ""
 
-msgctxt "#30012"
-msgid "Enable rings animation"
-msgstr ""
-
-msgctxt "#30013"
-msgid "Enable light sweep animation"
-msgstr ""
-
 msgctxt "#30014"
 msgid "Enable sparkles background"
-msgstr ""
-
-msgctxt "#30015"
-msgid "Enable waves background"
 msgstr ""
 
 msgctxt "#30020"
 msgid "Clock"
 msgstr ""
 
-msgctxt "#30023"
-msgid "Light sweep"
-msgstr ""
-
 msgctxt "#30024"
 msgid "Sparkles"
-msgstr ""
-
-msgctxt "#30025"
-msgid "Waves"
 msgstr ""
 
 msgctxt "#30026"
@@ -91,26 +59,6 @@ msgctxt "#30035"
 msgid "Shine the bar of the current hour"
 msgstr ""
 
-msgctxt "#30050"
-msgid "Ring size"
-msgstr ""
-
-msgctxt "#30051"
-msgid "Streak size"
-msgstr ""
-
-msgctxt "#30052"
-msgid "Top streak height (0 = top edge, 100 = bottom edge)"
-msgstr ""
-
-msgctxt "#30053"
-msgid "Bottom streak height (0 = top edge, 100 = bottom edge)"
-msgstr ""
-
-msgctxt "#30054"
-msgid "Drift towards the corner (percent of screen height)"
-msgstr ""
-
 msgctxt "#30060"
 msgid "Number of sparkles"
 msgstr ""
@@ -125,14 +73,6 @@ msgstr ""
 
 msgctxt "#30065"
 msgid "Dark navy tint over the screen"
-msgstr ""
-
-msgctxt "#30070"
-msgid "Background opacity"
-msgstr ""
-
-msgctxt "#30071"
-msgid "Wave position (0 = higher, 100 = lower)"
 msgstr ""
 
 msgctxt "#30080"
@@ -185,94 +125,6 @@ msgstr ""
 
 msgctxt "#30110"
 msgid "Ice"
-msgstr ""
-
-msgctxt "#30300"
-msgid "PlayStation blue"
-msgstr ""
-
-msgctxt "#30301"
-msgid "White"
-msgstr ""
-
-msgctxt "#30302"
-msgid "Purple"
-msgstr ""
-
-msgctxt "#30303"
-msgid "Teal"
-msgstr ""
-
-msgctxt "#30304"
-msgid "Gold"
-msgstr ""
-
-msgctxt "#30305"
-msgid "Pink"
-msgstr ""
-
-msgctxt "#30306"
-msgid "Green"
-msgstr ""
-
-msgctxt "#30307"
-msgid "Orange"
-msgstr ""
-
-msgctxt "#30308"
-msgid "Red"
-msgstr ""
-
-msgctxt "#30309"
-msgid "Ice"
-msgstr ""
-
-msgctxt "#30310"
-msgid "Multi: PS2 blue + white"
-msgstr ""
-
-msgctxt "#30311"
-msgid "Multi: Aurora"
-msgstr ""
-
-msgctxt "#30312"
-msgid "Multi: Sunset"
-msgstr ""
-
-msgctxt "#30313"
-msgid "Multi: Neon"
-msgstr ""
-
-msgctxt "#30400"
-msgid "Ice white"
-msgstr ""
-
-msgctxt "#30401"
-msgid "PlayStation blue"
-msgstr ""
-
-msgctxt "#30402"
-msgid "Purple"
-msgstr ""
-
-msgctxt "#30403"
-msgid "Teal"
-msgstr ""
-
-msgctxt "#30404"
-msgid "Gold"
-msgstr ""
-
-msgctxt "#30405"
-msgid "Pink"
-msgstr ""
-
-msgctxt "#30406"
-msgid "Orange"
-msgstr ""
-
-msgctxt "#30407"
-msgid "Green"
 msgstr ""
 
 msgctxt "#30500"
@@ -415,80 +267,8 @@ msgctxt "#30713"
 msgid "Diamond white"
 msgstr ""
 
-msgctxt "#30600"
-msgid "Automatic (by month)"
-msgstr ""
-
-msgctxt "#30601"
-msgid "Classic blue"
-msgstr ""
-
-msgctxt "#30602"
-msgid "Midnight ocean"
-msgstr ""
-
-msgctxt "#30603"
-msgid "Ocean aqua"
-msgstr ""
-
-msgctxt "#30604"
-msgid "Deep teal"
-msgstr ""
-
-msgctxt "#30605"
-msgid "Emerald night"
-msgstr ""
-
-msgctxt "#30606"
-msgid "Forest mist"
-msgstr ""
-
-msgctxt "#30607"
-msgid "Arctic ice"
-msgstr ""
-
-msgctxt "#30608"
-msgid "Lavender dusk"
-msgstr ""
-
-msgctxt "#30609"
-msgid "Rose quartz"
-msgstr ""
-
-msgctxt "#30610"
-msgid "Sunset calm"
-msgstr ""
-
-msgctxt "#30611"
-msgid "Golden hour"
-msgstr ""
-
-msgctxt "#30612"
-msgid "Slate graphite"
-msgstr ""
-
 msgctxt "#30095"
 msgid "Shining light intensity"
-msgstr ""
-
-msgctxt "#30800"
-msgid "Background colour"
-msgstr ""
-
-msgctxt "#30801"
-msgid "Wave colour"
-msgstr ""
-
-msgctxt "#30802"
-msgid "Wave opacity"
-msgstr ""
-
-msgctxt "#30810"
-msgid "Same as background"
-msgstr ""
-
-msgctxt "#30900"
-msgid "Adaptive (from artwork)"
 msgstr ""
 
 msgctxt "#30901"
@@ -521,4 +301,12 @@ msgstr ""
 
 msgctxt "#30960"
 msgid "Adaptive colour (follow the artwork; the colour below is used when none is showing)"
+msgstr ""
+
+msgctxt "#31000"
+msgid "Sparkles opacity"
+msgstr ""
+
+msgctxt "#31001"
+msgid "Background opacity (light and haze)"
 msgstr ""

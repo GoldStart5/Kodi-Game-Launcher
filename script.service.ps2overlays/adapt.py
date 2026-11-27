@@ -71,12 +71,6 @@ def mix(a, b, t):
     return _hex(tuple(x * (1 - t) + y * t for x, y in zip(ra, rb)))
 
 
-def wave_palette(base):
-    """(dark, mid, light, accent, tint) for the Waves overlay."""
-    return (hsv(base, 0.95, 0.20), hsv(base, 0.85, 0.48), hsv(base, 0.60, 0.82),
-            hsv(base, 0.70, 0.62), hsv(base, 0.40, 0.88))
-
-
 def distance(a, b):
     """How different two colours look (0 - ~440, plain RGB distance)."""
     ra, rb = _rgb(a), _rgb(b)

@@ -990,7 +990,7 @@ class Depth(Overlay):
         y0 = H * hz - self.FLOOR_APEX * sc
         h = max(10, H - y0 + 2)
         self.add('depth_floor.png', 0, y0, W, h, op, 'FFFFFF', [])
-        if c['light'] > 0 and bg > 0:
+        if c['light'] > 0:
             self.add('depth_pool.png', 0, y0, W, h, c['light'] * op / 100.0, 'FFFFFF',
                      [])
 

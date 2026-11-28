@@ -1,0 +1,143 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: service.videobackground\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "ffmpeg"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Advanced"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Background video"
+msgstr ""
+
+msgctxt "#30011"
+msgid "When to play"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Prepare the video"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Troubleshooting"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Enable the video background"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Background video"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Show behind the library"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Stop while Kodi is in the background"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Stop after idle (minutes, 0 = never)"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Wait before starting again (seconds)"
+msgstr ""
+
+msgctxt "#30110"
+msgid "Prepare the video with ffmpeg"
+msgstr ""
+
+msgctxt "#30111"
+msgid "ffmpeg.exe"
+msgstr ""
+
+msgctxt "#30112"
+msgid "Repeat short videos up to (minutes)"
+msgstr ""
+
+msgctxt "#30113"
+msgid "Encoder"
+msgstr ""
+
+msgctxt "#30120"
+msgid "Automatic (graphics card first)"
+msgstr ""
+
+msgctxt "#30121"
+msgid "NVIDIA (NVENC)"
+msgstr ""
+
+msgctxt "#30122"
+msgid "Intel (Quick Sync)"
+msgstr ""
+
+msgctxt "#30123"
+msgid "AMD (AMF)"
+msgstr ""
+
+msgctxt "#30124"
+msgid "CPU (libx264)"
+msgstr ""
+
+msgctxt "#30130"
+msgid "Enable debug logging"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Play the background video behind the Kodi menus. The skin must show a playing video in its background (most skins do)."
+msgstr ""
+
+msgctxt "#30201"
+msgid "The animated video that loops behind the menus. Your file is never changed."
+msgstr ""
+
+msgctxt "#30202"
+msgid "On: the video also plays behind the video and music library. Off: it stops when you open the library and starts again when you leave it."
+msgstr ""
+
+msgctxt "#30203"
+msgid "Stops the video while another app is in front (for example a game), so it uses no power. It starts again when you come back to Kodi."
+msgstr ""
+
+msgctxt "#30204"
+msgid "Kodi does not start the screensaver while a video plays. The video stops after this many minutes without input, so the screensaver can start. It starts again when you press a key."
+msgstr ""
+
+msgctxt "#30205"
+msgid "After a movie, show, song or game video ends, or after you press Stop, wait this long before the background starts again."
+msgstr ""
+
+msgctxt "#30210"
+msgid "Prepares the video once into a light, long file: H.264, no audio, at most 1080p and 30 fps. Videos that are already light are only copied (seconds). The prepared file is kept in the addon's data folder."
+msgstr ""
+
+msgctxt "#30211"
+msgid "Path to ffmpeg.exe. ffprobe.exe in the same folder is used to look at the video if it is there. Without ffmpeg the video plays as it is."
+msgstr ""
+
+msgctxt "#30212"
+msgid "A short video is copied end to end into one file of about this length, so Kodi restarts the loop (a short flicker) less often. Longer videos are left as they are."
+msgstr ""
+
+msgctxt "#30213"
+msgid "Only used when the video has to be re-encoded (for example 4K or 60 fps). Automatic tries NVIDIA, Intel and AMD, then the CPU at low priority on 2 threads."
+msgstr ""
+
+msgctxt "#30230"
+msgid "Writes extra lines starting with [service.videobackground] to kodi.log."
+msgstr ""

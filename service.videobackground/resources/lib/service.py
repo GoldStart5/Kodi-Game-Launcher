@@ -1,0 +1,347 @@
+# -*- coding: utf-8 -*-
+"""Plays the background video and watches over it.
+
+Kodi loops the video itself: it is the only item of the video playlist, played
+windowed (so the menus stay on screen) with repeat one. The skin shows the playing
+video behind its menus. Every half second the service decides whether the video
+should be playing and starts or stops it:
+
+  * stops it while Kodi is not the foreground app (a game is running), after the
+    idle time (Kodi never starts the screensaver while a video plays), while the
+    screensaver or an addon window (the Game Launcher splash) is open, and in the
+    library when "Show behind the library" is off;
+  * never starts it while other media plays, and waits `restart_delay` seconds after
+    a movie, show, song or game video ends, or after you press stop;
+  * turns repeat off again whenever other media starts or the video is stopped, so
+    your own videos never inherit repeat one;
+  * clears the resume point Kodi stores for the background file.
+"""
+import json
+import os
+import time
+import traceback
+
+import xbmc
+import xbmcgui
+import xbmcvfs
+
+from .common import ADDON_ID, Config, debug, log, notify, set_debug
+from .focus import FocusWatcher
+from .prepare import Preparer, cache_key
+
+TICK = 0.5
+START_SETTLE = 3.0           # seconds after login before the first start
+ERROR_PAUSE = 60.0           # pause after the video failed to play several times
+LIBRARY = ('Window.IsVisible(videos) | Window.IsVisible(music) | '
+           'Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation)')
+
+
+def rpc(method, params=None):
+    req = {'jsonrpc': '2.0', 'id': 1, 'method': method}
+    if params is not None:
+        req['params'] = params
+    try:
+        return json.loads(xbmc.executeJSONRPC(json.dumps(req)))
+    except Exception:
+        return {}
+
+
+def video_player_id():
+    for p in rpc('Player.GetActivePlayers').get('result') or []:
+        if p.get('type') == 'video':
+            return p.get('playerid')
+    return None
+
+
+def get_repeat(pid):
+    res = rpc('Player.GetProperties', {'playerid': pid, 'properties': ['repeat']})
+    return (res.get('result') or {}).get('repeat')
+
+
+def set_repeat(mode):
+    pid = video_player_id()
+    if pid is None:
+        return False
+    if get_repeat(pid) == mode:
+        return True
+    res = rpc('Player.SetRepeat', {'playerid': pid, 'repeat': mode})
+    return res.get('result') == 'OK'
+
+
+def same_file(a, b):
+    if not a or not b:
+        return False
+    na = os.path.normcase(os.path.normpath(xbmcvfs.translatePath(a)))
+    nb = os.path.normcase(os.path.normpath(xbmcvfs.translatePath(b)))
+    return na == nb
+
+
+class _Monitor(xbmc.Monitor):
+    def __init__(self, service):
+        super(_Monitor, self).__init__()
+        self._service = service
+
+    def onSettingsChanged(self):
+        self._service.settings_dirty = True
+
+
+class _Player(xbmc.Player):
+    """Only records events; the service loop acts on them."""
+
+    def __init__(self):
+        super(_Player, self).__init__()
+        self.events = []
+
+    def onPlayBackStopped(self):
+        self.events.append('stopped')
+
+    def onPlayBackEnded(self):
+        self.events.append('ended')
+
+    def onPlayBackError(self):
+        self.events.append('error')
+
+    def drain(self):
+        ev, self.events = self.events, []
+        return ev
+
+
+class BackgroundService(object):
+    def __init__(self):
+        self.settings_dirty = False
+        self.cfg = Config()
+        set_debug(self.cfg.debug)
+        self.monitor = _Monitor(self)
+        self.player = _Player()
+        self.focus = FocusWatcher(log)
+        cache = xbmcvfs.translatePath('special://profile/addon_data/%s/prepared/' % ADDON_ID)
+        self.preparer = Preparer(cache, log, debug)
+        self.preparer.on_encode_start = self._on_encode_start
+
+        self.playing = None          # file we started and believe is playing
+        self.stopping = False        # we asked the player to stop
+        self.repeat_set = False
+        self.hold_until = time.monotonic() + START_SETTLE
+        self.other_file = None       # other media we already reset repeat for
+        self.errors = 0
+        self.pending_clear = []      # (due, file): resume points to clear
+        self.last_reason = None
+        self.warned = set()
+        self.cleaned_for = None
+
+    # -- helpers ---------------------------------------------------------
+    def _on_encode_start(self, enc):
+        notify('Preparing the background video (%s). It keeps playing meanwhile.' %
+               ('graphics card' if enc != 'cpu' else 'CPU, low priority'), 6000)
+
+    def _warn_once(self, key, msg):
+        if key not in self.warned:
+            self.warned.add(key)
+            log(msg)
+            notify(msg, 6000)
+
+    def source(self):
+        v = self.cfg.video
+        if not v:
+            return None
+        if not xbmcvfs.exists(v):
+            self._warn_once(('missing', v), 'Background video not found: %s' % v)
+            return None
+        return v
+
+    def ffmpeg(self):
+        if not self.cfg.prepare or not self.cfg.ffmpeg:
+            return None
+        p = xbmcvfs.translatePath(self.cfg.ffmpeg)
+        if not os.path.isfile(p):
+            self._warn_once(('ffmpeg', p), 'ffmpeg not found: %s. Playing the video as it is.' % p)
+            return None
+        return p
+
+    def target_file(self, src):
+        """The file to play now; starts preparing it when needed."""
+        ffmpeg = self.ffmpeg()
+        if not ffmpeg:
+            return src
+        local = xbmcvfs.translatePath(src)
+        if '://' in local:
+            debug('Network video, ffmpeg cannot read it: playing it as it is')
+            return src
+        key = cache_key(local, self.cfg.target_minutes, self.cfg.encoder)
+        ready = self.preparer.cached(key)
+        if ready:
+            if self.cleaned_for != key:
+                self.cleaned_for = key
+                self.preparer.cleanup(keep=ready)     # old prepared videos
+            return ready
+        if key not in self.preparer.failed and not self.preparer.busy and self._can_work():
+            self.preparer.start(ffmpeg, local, key, self.cfg.target_minutes, self.cfg.encoder)
+        return src
+
+    def _can_work(self):
+        """ffmpeg only runs while Kodi is in front and nothing else is playing."""
+        if not self.focus.has_focus():
+            return False
+        return not (self.player.isPlaying() and not self.playing)
+
+    def wanted(self):
+        """(True, '') or (False, reason)."""
+        c = self.cfg
+        if not c.enabled:
+            return False, 'switched off'
+        if c.stop_unfocused and not self.focus.has_focus():
+            return False, 'Kodi is in the background'
+        if c.idle_minutes and xbmc.getGlobalIdleTime() >= c.idle_minutes * 60:
+            return False, 'idle'
+        if xbmc.getCondVisibility('System.ScreenSaverActive'):
+            return False, 'screensaver'
+        if not c.show_in_library and xbmc.getCondVisibility(LIBRARY):
+            return False, 'library'
+        for wid in (xbmcgui.getCurrentWindowDialogId(), xbmcgui.getCurrentWindowId()):
+            if 13000 <= wid <= 13099:          # windows made by addons (Game Launcher splash)
+                return False, 'addon window'
+        return True, ''
+
+    # -- player actions ----------------------------------------------------
+    def start(self, path):
+        log('Starting background video: %s' % path)
+        pl = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
+        pl.clear()
+        li = xbmcgui.ListItem(os.path.basename(path), path=path)
+        li.setProperty('StartOffset', '0')
+        pl.add(path, li)
+        self.playing = path
+        self.repeat_set = False
+        self.stopping = False
+        self.player.play(pl, windowed=True)
+
+    def stop(self, why):
+        log('Stopping background video (%s)' % why)
+        set_repeat('off')
+        self.stopping = True
+        self.player.stop()
+
+    def _ours_gone(self, events, now):
+        path, self.playing = self.playing, None
+        self.pending_clear.append((now + 3.0, path))
+        if self.stopping:
+            self.stopping = False
+            self.hold_until = now + 0.5
+        elif 'error' in events:
+            self.errors += 1
+            self.hold_until = now + (ERROR_PAUSE if self.errors >= 3 else 2.0)
+            log('Background video failed to play (%d)' % self.errors)
+        elif 'ended' in events:
+            self.hold_until = now           # repeat did not hold: start it again at once
+        else:
+            debug('Background video stopped from outside')
+            self.hold_until = now + self.cfg.restart_delay
+
+    def _clear_resume(self, now):
+        due = [p for p in self.pending_clear if now >= p[0]]
+        if not due or self.player.isPlaying():
+            return
+        for item in due:
+            self.pending_clear.remove(item)
+            path = item[1]
+            res = rpc('Files.SetFileDetails', {'file': path, 'media': 'video',
+                                               'resume': {'position': 0, 'total': 0}})
+            debug('Resume point cleared for %s: %s' % (path, res.get('result', res.get('error'))))
+
+    # -- main loop -----------------------------------------------------------
+    def tick(self):
+        now = time.monotonic()
+        if self.settings_dirty:
+            self.settings_dirty = False
+            old = self.cfg
+            self.cfg = Config()
+            set_debug(self.cfg.debug)
+            if old.prepare_key() != self.cfg.prepare_key() or old.video != self.cfg.video:
+                self.preparer.cancel()
+                self.preparer.failed.clear()
+            self.warned.clear()
+            self.errors = 0
+            self.hold_until = min(self.hold_until, now + 0.5)
+
+        events = self.player.drain()
+        playing = self.player.isPlaying()
+        cur = ''
+        if playing:
+            try:
+                cur = self.player.getPlayingFile()
+            except RuntimeError:
+                cur = ''
+        ours = bool(playing and self.playing and same_file(cur, self.playing))
+
+        if self.playing and not playing:
+            self._ours_gone(events, now)
+        elif playing and not ours:
+            if self.playing:                       # other media replaced the background
+                debug('Other media replaced the background video: %s' % cur)
+                self.pending_clear.append((now + 3.0, self.playing))
+                self.playing = None
+                self.stopping = False
+            if cur and cur != self.other_file:
+                self.other_file = cur
+                set_repeat('off')
+            self.hold_until = now + self.cfg.restart_delay
+            if self.preparer.busy:
+                self.preparer.cancel()
+        if not playing:
+            self.other_file = None
+
+        if ours and not self.repeat_set:
+            self.repeat_set = set_repeat('one')
+            if self.repeat_set:
+                self.errors = 0
+
+        want, reason = self.wanted()
+        if reason != self.last_reason:
+            self.last_reason = reason
+            debug('Wanted: %s %s' % (want, reason))
+        if not self.focus.has_focus() and self.preparer.busy:
+            self.preparer.cancel()
+
+        src = self.source() if want or ours else None
+        if ours:
+            if not want:
+                self.stop(reason)
+            elif not src:
+                self.stop('no video set')
+            else:
+                target = self.target_file(src)
+                if not same_file(target, self.playing):
+                    log('Switching to the prepared video')
+                    self.start(target)
+        elif want and not playing and now >= self.hold_until and not self.stopping:
+            if src:
+                self.start(self.target_file(src))
+
+        self._clear_resume(now)
+
+    def run(self):
+        log('Service started')
+        # wait for the home screen before the first start
+        while not self.monitor.abortRequested():
+            if xbmc.getCondVisibility('Window.IsVisible(home)'):
+                break
+            if self.monitor.waitForAbort(0.5):
+                break
+        while not self.monitor.abortRequested():
+            try:
+                self.tick()
+            except Exception:
+                log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
+            if self.monitor.waitForAbort(TICK):
+                break
+        self.preparer.cancel()
+        if self.playing:
+            try:
+                set_repeat('off')
+            except Exception:
+                pass
+        log('Service stopped')
+
+
+def run():
+    BackgroundService().run()

@@ -26,7 +26,11 @@ import subprocess
 import threading
 import time
 
-VERSION = 1                  # bump to rebuild every prepared file
+VERSION = 2                  # bump to rebuild every prepared file
+# The prepared file stays an MP4 inside but is named .avi, so a playercorefactory.xml
+# rule that sends .mp4/.mkv to an external player does not catch it: Kodi's own player
+# reads the real format from the file content.
+FINAL_EXT = '.avi'
 MAX_W, MAX_H = 1920, 1080
 MAX_FPS = 30.5
 OUT_FPS = 30
@@ -234,7 +238,7 @@ class Preparer(object):
 
     # -- paths ------------------------------------------------------------
     def final_path(self, key):
-        return os.path.join(self.cache_dir, key + '.mp4')
+        return os.path.join(self.cache_dir, key + FINAL_EXT)
 
     def cached(self, key):
         p = self.final_path(key)
@@ -243,6 +247,7 @@ class Preparer(object):
     def cleanup(self, keep):
         """Remove prepared files other than `keep` (files in use are skipped)."""
         for p in glob.glob(os.path.join(self.cache_dir, '*.mp4')) + \
+                glob.glob(os.path.join(self.cache_dir, '*' + FINAL_EXT)) + \
                 glob.glob(os.path.join(self.cache_dir, '*.log')):
             if os.path.normcase(p) == os.path.normcase(keep or ''):
                 continue

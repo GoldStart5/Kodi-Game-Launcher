@@ -103,7 +103,7 @@ msgid "Play the background video behind the Kodi menus. The skin must show a pla
 msgstr ""
 
 msgctxt "#30201"
-msgid "The animated video that loops behind the menus. Your file is never changed."
+msgid "The animated video that loops behind the menus. Your file is never changed. Without ffmpeg it must be an .avi file."
 msgstr ""
 
 msgctxt "#30202"
@@ -123,11 +123,11 @@ msgid "After a movie, show, song or game video ends, or after you press Stop, wa
 msgstr ""
 
 msgctxt "#30210"
-msgid "Prepares the video once into a light, long file: H.264, no audio, at most 1080p and 30 fps. Videos that are already light are only copied (seconds). The prepared file is kept in the addon's data folder."
+msgid "Prepares the video once into a light, long file: H.264, no audio, at most 1080p and 30 fps. Videos that are already light are only copied (seconds). The prepared file is named .avi (the video inside stays MP4) so playercorefactory.xml rules for .mp4 or .mkv do not send it to an external player. It is kept in the addon's data folder."
 msgstr ""
 
 msgctxt "#30211"
-msgid "Path to ffmpeg.exe. ffprobe.exe in the same folder is used to look at the video if it is there. Without ffmpeg the video plays as it is."
+msgid "Path to ffmpeg.exe. ffprobe.exe in the same folder is used to look at the video if it is there. Without ffmpeg the video plays as it is and must be an .avi file."
 msgstr ""
 
 msgctxt "#30212"

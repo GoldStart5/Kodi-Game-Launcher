@@ -27,7 +27,7 @@ import xbmcvfs
 
 from .common import ADDON_ID, Config, debug, log, notify, set_debug
 from .focus import FocusWatcher
-from .prepare import Preparer, cache_key
+from .prepare import FINAL_EXT, Preparer, cache_key
 
 TICK = 0.5
 START_SETTLE = 3.0           # seconds after login before the first start
@@ -128,10 +128,11 @@ class BackgroundService(object):
         self.last_reason = None
         self.warned = set()
         self.cleaned_for = None
+        self.fs_next = 0.0
 
     # -- helpers ---------------------------------------------------------
     def _on_encode_start(self, enc):
-        notify('Preparing the background video (%s). It keeps playing meanwhile.' %
+        notify('Preparing the background video (%s). It starts when it is ready.' %
                ('graphics card' if enc != 'cpu' else 'CPU, low priority'), 6000)
 
     def _warn_once(self, key, msg):
@@ -160,10 +161,14 @@ class BackgroundService(object):
 
     def target_file(self, src):
         """The file to play now; starts preparing it when needed."""
+        local = xbmcvfs.translatePath(src)
         ffmpeg = self.ffmpeg()
         if not ffmpeg:
-            return src
-        local = xbmcvfs.translatePath(src)
+            if os.path.splitext(local)[1].lower() == FINAL_EXT:
+                return src
+            self._warn_once(('ext', src), 'Without ffmpeg the background video must be an .avi '
+                            'file. Set ffmpeg.exe, or rename the video to .avi.')
+            return None
         if '://' in local:
             debug('Network video, ffmpeg cannot read it: playing it as it is')
             return src
@@ -174,9 +179,16 @@ class BackgroundService(object):
                 self.cleaned_for = key
                 self.preparer.cleanup(keep=ready)     # old prepared videos
             return ready
-        if key not in self.preparer.failed and not self.preparer.busy and self._can_work():
+        if key in self.preparer.failed:
+            self._warn_once(('failed', key), 'Could not prepare the background video. '
+                            'Turn on debug logging and check kodi.log.')
+        elif not self.preparer.busy and self._can_work():
             self.preparer.start(ffmpeg, local, key, self.cfg.target_minutes, self.cfg.encoder)
-        return src
+        # Meanwhile play the original only if it is an .avi too: another extension could be
+        # sent to an external player by playercorefactory.xml and open in front of Kodi.
+        if os.path.splitext(local)[1].lower() == FINAL_EXT:
+            return src
+        return None
 
     def _can_work(self):
         """ffmpeg only runs while Kodi is in front and nothing else is playing."""
@@ -214,6 +226,16 @@ class BackgroundService(object):
         self.repeat_set = False
         self.stopping = False
         self.player.play(pl, windowed=True)
+
+    def _keep_in_background(self, now):
+        """The background is never meant to be watched fullscreen: if Kodi switched to the
+        fullscreen video window (at the start or when the loop restarts), toggle back to the
+        menus. The video keeps playing behind them."""
+        if now < self.fs_next or not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):
+            return
+        self.fs_next = now + 1.5
+        debug('Kodi went fullscreen on the background video: back to the menus')
+        xbmc.executebuiltin('Action(FullScreen)')
 
     def stop(self, why):
         log('Stopping background video (%s)' % why)
@@ -310,12 +332,15 @@ class BackgroundService(object):
                 self.stop('no video set')
             else:
                 target = self.target_file(src)
-                if not same_file(target, self.playing):
+                if target and not same_file(target, self.playing):
                     log('Switching to the prepared video')
                     self.start(target)
+                else:
+                    self._keep_in_background(now)
         elif want and not playing and now >= self.hold_until and not self.stopping:
-            if src:
-                self.start(self.target_file(src))
+            target = self.target_file(src) if src else None
+            if target:
+                self.start(target)
 
         self._clear_resume(now)
 

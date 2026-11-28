@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Theme & Trailer Grabber 1.0.6:** a title can now have several themes (theme.mp3, theme 1.mp3, ...): add an extra one or replace an existing one.
 - **PS2 Overlays 2.3.3:** the sparkles background now has separate opacity settings for the light and haze and for the sparkles themselves. The light sweep overlay was removed.
 - **PS2 Overlays 2.3.0:** new 3D depth layer in greys (a glossy curved floor, a pool of light and darker screen edges), and an adaptive colour option that follows the artwork. The floating cubes overlay was removed.
 - **PS2 Overlays 2.2.0:** new adaptive colours: the overlays can follow the colours of the focused item's artwork. Needs the optional Pillow module (script.module.pil); without it the fixed colours are used.

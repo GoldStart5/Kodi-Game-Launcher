@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """User interface flow for the add-on."""
 import os
+import re
 import sys
 import traceback
 import urllib.parse
@@ -111,13 +112,73 @@ def _destination(item, kind):
     return folder, folder + base + '-trailer.mp4'
 
 
+_THEME_RE = re.compile(r'^theme(?: (\d+))?\.mp3$', re.I)
+
+
+def existing_themes(names):
+    """Theme files among names, sorted: theme.mp3 first, then theme 1, theme 2..."""
+    found = []
+    for n in names:
+        m = _THEME_RE.match(n)
+        if m:
+            found.append((int(m.group(1)) if m.group(1) else 0, n))
+    return [n for _k, n in sorted(found)]
+
+
+def next_theme_name(names):
+    """Name for an extra theme: theme.mp3 if free, else the lowest free 'theme N.mp3'."""
+    taken = {n.lower() for n in names}
+    if 'theme.mp3' not in taken:
+        return 'theme.mp3'
+    n = 1
+    while ('theme %d.mp3' % n) in taken:
+        n += 1
+    return 'theme %d.mp3' % n
+
+
+def _choose_theme_target(folder):
+    """Ask what to do when themes already exist. Returns (filename, overwrite) or None."""
+    try:
+        files = xbmcvfs.listdir(folder)[1]
+    except Exception:
+        files = []
+    themes = existing_themes(files)
+    if not themes:
+        return 'theme.mp3', False
+    new_name = next_theme_name(files)
+    opts = ['Add as extra theme  (%s)' % new_name]
+    if len(themes) == 1:
+        opts.append('Replace %s' % themes[0])
+    else:
+        opts.append('Replace one of the %d existing themes...' % len(themes))
+    opts.append('Cancel')
+    heading = '%d theme%s already exist%s' % (len(themes), '' if len(themes) == 1 else 's',
+                                              's' if len(themes) == 1 else '')
+    choice = dialog.select(heading, opts)
+    if choice == 0:
+        return new_name, False
+    if choice == 1:
+        if len(themes) == 1:
+            return themes[0], True
+        pick = dialog.select('Replace which theme?', themes)
+        if pick < 0:
+            return None
+        return themes[pick], True
+    return None
+
+
 def _do_download(item, kind, video):
     folder, dest = _destination(item, kind)
     if not xbmcvfs.exists(folder):
         _error('Folder not found or not reachable:\n%s' % folder)
         return False
     overwrite = False
-    if xbmcvfs.exists(dest):
+    if kind == 'theme':
+        chosen = _choose_theme_target(folder)
+        if chosen is None:
+            return False
+        dest, overwrite = folder + chosen[0], chosen[1]
+    elif xbmcvfs.exists(dest):
         name = dest.rstrip('/\\').replace('\\', '/').split('/')[-1]
         if not dialog.yesno(NAME, '%s already exists.\nOverwrite it?' % name, nolabel='Cancel', yeslabel='Overwrite'):
             return False

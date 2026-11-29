@@ -34,6 +34,8 @@ TICK = 0.5
 START_SETTLE = 3.0           # seconds after login before the first start
 ERROR_PAUSE = 60.0           # pause after the video failed to play several times
 START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
+BLANK_IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           'media', 'blank.png')
 LIBRARY = ('Window.IsVisible(videos) | Window.IsVisible(music) | '
            'Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation)')
 
@@ -235,13 +237,32 @@ class BackgroundService(object):
         return True, ''
 
     # -- player actions ----------------------------------------------------
+    @staticmethod
+    def _blank_item(path):
+        """A list item that gives the skin's "now playing" nothing to show: a blank title
+        (a single space, because with no title at all Kodi shows the file name) and a
+        transparent image for every artwork type (with none, Kodi shows its default icon).
+        The skin may still draw its own frame, progress bar or play icon."""
+        blank = ' '
+        li = xbmcgui.ListItem(blank, blank, path=path)
+        li.setProperty('StartOffset', '0')
+        try:
+            tag = li.getVideoInfoTag()             # Kodi 20+
+            tag.setTitle(blank)
+            tag.setOriginalTitle(blank)
+            tag.setPlot('')
+        except AttributeError:
+            li.setInfo('video', {'title': blank, 'originaltitle': blank, 'plot': ''})
+        art = BLANK_IMAGE
+        li.setArt({k: art for k in ('thumb', 'icon', 'poster', 'fanart', 'landscape', 'banner',
+                                    'clearlogo', 'clearart', 'discart', 'keyart')})
+        return li
+
     def start(self, path):
         log('Starting background video: %s' % path)
         pl = xbmc.PlayList(xbmc.PLAYLIST_VIDEO)
         pl.clear()
-        li = xbmcgui.ListItem(os.path.basename(path), path=path)
-        li.setProperty('StartOffset', '0')
-        pl.add(path, li)
+        pl.add(path, self._blank_item(path))
         self.playing = path
         self.started_at = time.monotonic()
         self.repeat_set = False

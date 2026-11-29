@@ -28,10 +28,12 @@ import xbmcvfs
 from .common import ADDON_ID, Config, debug, log, notify, set_debug
 from .focus import FocusWatcher
 from .prepare import FINAL_EXT, Preparer, cache_key
+from .themes_link import ThemesLink, data_dir as themes_data_dir
 
 TICK = 0.5
 START_SETTLE = 3.0           # seconds after login before the first start
 ERROR_PAUSE = 60.0           # pause after the video failed to play several times
+START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
 LIBRARY = ('Window.IsVisible(videos) | Window.IsVisible(music) | '
            'Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation)')
 
@@ -86,11 +88,21 @@ class _Monitor(xbmc.Monitor):
 
 
 class _Player(xbmc.Player):
-    """Only records events; the service loop acts on them."""
+    """Records events for the service loop. One thing is done at once, here in Kodi's
+    callback: when media other than the background starts, Cinema Themes gets its
+    "fade on playback" back right away, so the theme fades as the movie starts."""
 
-    def __init__(self):
+    def __init__(self, on_started=None):
         super(_Player, self).__init__()
         self.events = []
+        self._on_started = on_started
+
+    def onAVStarted(self):
+        if self._on_started:
+            try:
+                self._on_started(self.getPlayingFile())
+            except Exception:
+                pass
 
     def onPlayBackStopped(self):
         self.events.append('stopped')
@@ -112,8 +124,10 @@ class BackgroundService(object):
         self.cfg = Config()
         set_debug(self.cfg.debug)
         self.monitor = _Monitor(self)
-        self.player = _Player()
+        self.player = _Player(self._on_av_started)
         self.focus = FocusWatcher(log)
+        self.themes = ThemesLink(themes_data_dir(ADDON_ID), log, debug)
+        self.themes.restore_after_crash()
         cache = xbmcvfs.translatePath('special://profile/addon_data/%s/prepared/' % ADDON_ID)
         self.preparer = Preparer(cache, log, debug)
         self.preparer.on_encode_start = self._on_encode_start
@@ -129,8 +143,14 @@ class BackgroundService(object):
         self.warned = set()
         self.cleaned_for = None
         self.fs_next = 0.0
+        self.started_at = 0.0
 
     # -- helpers ---------------------------------------------------------
+    def _on_av_started(self, path):
+        """Kodi callback thread: real media started -> Cinema Themes back to normal."""
+        if not (self.playing and same_file(path, self.playing)):
+            self.themes.release('other media started')
+
     def _on_encode_start(self, enc):
         notify('Preparing the background video (%s). It starts when it is ready.' %
                ('graphics card' if enc != 'cpu' else 'CPU, low priority'), 6000)
@@ -223,8 +243,11 @@ class BackgroundService(object):
         li.setProperty('StartOffset', '0')
         pl.add(path, li)
         self.playing = path
+        self.started_at = time.monotonic()
         self.repeat_set = False
         self.stopping = False
+        if self.cfg.keep_themes:
+            self.themes.hold()       # before playing, so the theme never starts to fade
         self.player.play(pl, windowed=True)
 
     def _keep_in_background(self, now):
@@ -295,9 +318,14 @@ class BackgroundService(object):
                 cur = ''
         ours = bool(playing and self.playing and same_file(cur, self.playing))
 
-        if self.playing and not playing:
+        starting = (self.playing and not playing and not events
+                    and now - self.started_at < START_GRACE)
+        if starting:
+            pass                                   # Kodi is still opening the file
+        elif self.playing and not playing:
             self._ours_gone(events, now)
         elif playing and not ours:
+            self.themes.release('other media playing')   # normally done in onAVStarted
             if self.playing:                       # other media replaced the background
                 debug('Other media replaced the background video: %s' % cur)
                 self.pending_clear.append((now + 3.0, self.playing))
@@ -318,6 +346,8 @@ class BackgroundService(object):
                 self.errors = 0
 
         want, reason = self.wanted()
+        if not self.cfg.enabled or not self.cfg.keep_themes:
+            self.themes.release('switched off')
         if reason != self.last_reason:
             self.last_reason = reason
             debug('Wanted: %s %s' % (want, reason))
@@ -332,11 +362,17 @@ class BackgroundService(object):
                 self.stop('no video set')
             else:
                 target = self.target_file(src)
-                if target and not same_file(target, self.playing):
-                    log('Switching to the prepared video')
-                    self.start(target)
+                if not target:
+                    # e.g. the video was changed and the new one is still being prepared
+                    self.stop('the video changed')
+                elif not same_file(target, self.playing):
+                    # stop first; the normal start below picks the new file half a second later
+                    self.stop('switching to the prepared video')
                 else:
                     self._keep_in_background(now)
+        elif starting:
+            if not want:                           # e.g. Kodi lost focus while opening
+                self.stop(reason)
         elif want and not playing and now >= self.hold_until and not self.stopping:
             target = self.target_file(src) if src else None
             if target:
@@ -360,6 +396,7 @@ class BackgroundService(object):
             if self.monitor.waitForAbort(TICK):
                 break
         self.preparer.cancel()
+        self.themes.release('Kodi is closing')
         if self.playing:
             try:
                 set_repeat('off')

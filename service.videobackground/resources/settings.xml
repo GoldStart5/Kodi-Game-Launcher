@@ -58,6 +58,13 @@
           </control>
         </setting>
       </group>
+      <group id="cinemathemes" label="30014">
+        <setting id="keep_cinema_themes" type="boolean" label="30106" help="30206">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
     </category>
 
     <category id="ffmpeg" label="30001">

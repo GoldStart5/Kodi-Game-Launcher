@@ -141,3 +141,15 @@ msgstr ""
 msgctxt "#30230"
 msgid "Writes extra lines starting with [service.videobackground] to kodi.log."
 msgstr ""
+
+msgctxt "#30014"
+msgid "Cinema Themes"
+msgstr ""
+
+msgctxt "#30106"
+msgid "Keep Cinema Themes playing over the background"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Cinema Themes fades out whenever Kodi plays a video, and the background is a video too. While the background plays, its \"fade on playback\" setting is switched off, and it is switched back on the moment a movie, show or game video starts. If you turned that setting off yourself, it is left alone. Cinema Themes itself is not changed."
+msgstr ""

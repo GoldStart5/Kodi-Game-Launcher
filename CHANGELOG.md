@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Video Background 1.0.4** added to the repository: an animated looping video behind the Kodi menus, with an option to stop it on the movie and TV show information screen.
 - **PS2 Overlays 2.3.4:** updated glossy floor image for the 3D depth layer.
 - **Theme & Trailer Grabber 1.0.6:** a title can now have several themes (theme.mp3, theme 1.mp3, ...): add an extra one or replace an existing one.
 - **PS2 Overlays 2.3.3:** the sparkles background now has separate opacity settings for the light and haze and for the sparkles themselves. The light sweep overlay was removed.

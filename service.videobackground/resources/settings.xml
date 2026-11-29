@@ -26,6 +26,11 @@
           <default>true</default>
           <control type="toggle"/>
         </setting>
+        <setting id="show_in_info" type="boolean" label="30107" help="30207">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
       <group id="when" label="30011">
         <setting id="stop_unfocused" type="boolean" label="30103" help="30203">

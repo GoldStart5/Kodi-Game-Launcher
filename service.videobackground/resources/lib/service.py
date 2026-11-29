@@ -36,8 +36,8 @@ ERROR_PAUSE = 60.0           # pause after the video failed to play several time
 START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
 BLANK_IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            'media', 'blank.png')
-LIBRARY = ('Window.IsVisible(videos) | Window.IsVisible(music) | '
-           'Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation)')
+LIBRARY = 'Window.IsVisible(videos) | Window.IsVisible(music) | Window.IsVisible(musicinformation)'
+VIDEO_INFO = 'Window.IsVisible(movieinformation)'    # info screen of movies, shows and episodes
 
 
 def rpc(method, params=None):
@@ -229,6 +229,8 @@ class BackgroundService(object):
             return False, 'idle'
         if xbmc.getCondVisibility('System.ScreenSaverActive'):
             return False, 'screensaver'
+        if not c.show_in_info and xbmc.getCondVisibility(VIDEO_INFO):
+            return False, 'movie or TV show information'
         if not c.show_in_library and xbmc.getCondVisibility(LIBRARY):
             return False, 'library'
         for wid in (xbmcgui.getCurrentWindowDialogId(), xbmcgui.getCurrentWindowId()):

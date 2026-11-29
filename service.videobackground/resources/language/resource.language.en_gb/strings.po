@@ -107,7 +107,7 @@ msgid "The animated video that loops behind the menus. Your file is never change
 msgstr ""
 
 msgctxt "#30202"
-msgid "On: the video also plays behind the video and music library. Off: it stops when you open the library and starts again when you leave it."
+msgid "On: the video also plays behind the video and music library. Off: it stops when you open the library and starts again when you leave it. The movie and TV show information screen has its own option."
 msgstr ""
 
 msgctxt "#30203"
@@ -152,4 +152,12 @@ msgstr ""
 
 msgctxt "#30206"
 msgid "Cinema Themes fades out whenever Kodi plays a video, and the background is a video too. While the background plays, its \"fade on playback\" setting is switched off, and it is switched back on the moment a movie, show or game video starts. If you turned that setting off yourself, it is left alone. Cinema Themes itself is not changed."
+msgstr ""
+
+msgctxt "#30107"
+msgid "Show behind movie and TV show information"
+msgstr ""
+
+msgctxt "#30207"
+msgid "On: the video also plays behind the information screen of movies, TV shows and episodes. Off: it stops when you open that screen and starts again when you close it."
 msgstr ""

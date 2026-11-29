@@ -43,6 +43,7 @@ class Config(object):
         self.enabled = gb('enabled')
         self.video = gs('video_path').strip()
         self.show_in_library = gb('show_in_library')
+        self.show_in_info = gb('show_in_info')
 
         self.stop_unfocused = gb('stop_unfocused')
         self.idle_minutes = max(0, gi('idle_stop_minutes'))

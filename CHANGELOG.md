@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **PS2 Overlays 2.4.0:** supports the Arctic Horizon 2 skin: the overlays are drawn inside the skin, behind its widgets and menus, like on Arctic Zephyr Martian.
 - **Video Background 1.0.4** added to the repository: an animated looping video behind the Kodi menus, with an option to stop it on the movie and TV show information screen.
 - **PS2 Overlays 2.3.4:** updated glossy floor image for the 3D depth layer.
 - **Theme & Trailer Grabber 1.0.6:** a title can now have several themes (theme.mp3, theme 1.mp3, ...): add an extra one or replace an existing one.

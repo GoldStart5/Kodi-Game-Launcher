@@ -11,6 +11,8 @@ hooks it into the skin's own background include with two small marked edits:
                           (last item of the skin's GlobalBackground include, so
                            it is above the skin's fanart and below everything
                            else, in every window that uses GlobalBackground)
+    Arctic Horizon 2 is hooked the same way, into Background_Main in
+    Includes_Background.xml.
 
 The original files are backed up (<name>.ps2overlays.bak) before the first edit
 and remove() strips the marked lines again, restoring them byte for byte.
@@ -36,6 +38,14 @@ SUPPORTED = {
         'includes': 'Includes.xml',
         'host_file': 'Includes_Global.xml',
         'host_include': 'GlobalBackground',
+    },
+    # Arctic Horizon 2: Background_Main is a parameterised include, so the hook
+    # goes just before its closing </definition> (after the skin's floor image).
+    'skin.arctic.horizon.2': {
+        'includes': 'Includes.xml',
+        'host_file': 'Includes_Background.xml',
+        'host_include': 'Background_Main',
+        'host_end': '</definition>',
     },
 }
 
@@ -175,7 +185,7 @@ class SkinPatcher(object):
         nl = _nl(data)
         start = data.index('<include name="%s">' % self.cfg['host_include'])
         nxt = data.find('<include name="', start + 10)
-        end = data.rfind('</include>', start, nxt if nxt > 0 else len(data))
+        end = data.rfind(self.cfg.get('host_end', '</include>'), start, nxt if nxt > 0 else len(data))
         if end < 0:
             raise ValueError('cannot find the end of %s' % self.cfg['host_include'])
         line = data.rfind('\n', 0, end) + 1

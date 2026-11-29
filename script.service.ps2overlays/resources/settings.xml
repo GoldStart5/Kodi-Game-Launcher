@@ -14,6 +14,18 @@
                         <data>RunScript(special://home/addons/script.service.ps2overlays/unpatch.py)</data>
                     </control>
                 </setting>
+                <setting id="fade_time" type="integer" label="30082" help="">
+                    <level>0</level>
+                    <default>500</default>
+                    <constraints>
+                        <minimum>0</minimum>
+                        <step>50</step>
+                        <maximum>1000</maximum>
+                    </constraints>
+                    <control type="slider" format="integer">
+                        <popup>false</popup>
+                    </control>
+                </setting>
             </group>
         </category>
         <category id="clock" label="30020" help="">

@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **PS2 Overlays 2.4.1:** the fade in and fade out of the overlays (fixed at 500 ms before) is now a setting in General, from 0 to 1000 ms (0 = no fade).
 - **PS2 Overlays 2.4.0:** supports the Arctic Horizon 2 skin: the overlays are drawn inside the skin, behind its widgets and menus, like on Arctic Zephyr Martian.
 - **Video Background 1.0.4** added to the repository: an animated looping video behind the Kodi menus, with an option to stop it on the movie and TV show information screen.
 - **PS2 Overlays 2.3.4:** updated glossy floor image for the 3D depth layer.

@@ -83,6 +83,10 @@ msgctxt "#30081"
 msgid "Remove the skin patch now"
 msgstr ""
 
+msgctxt "#30082"
+msgid "Fade in / out time of the overlays (ms, 0 = no fade)"
+msgstr ""
+
 msgctxt "#30100"
 msgid "PS2 original (purple to cyan)"
 msgstr ""

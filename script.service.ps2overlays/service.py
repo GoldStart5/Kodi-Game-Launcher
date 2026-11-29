@@ -58,7 +58,14 @@ PROP_ADAPT = 'ps2overlays.ad.%s.%s.%d'  # colour of adaptive layer n of an overl
 PROP_SLOT = 'ps2overlays.adslot'          # which slot (a/b) is showing
 ADSLOTS = ('a', 'b')
 ADSLOT = {'cur': 'a'}
-FADE_MS = 500                             # window fade in / out (fixed)
+
+
+def fade_ms():
+    """Fade in / out time of the overlays (setting 'fade_time', 0-1000 ms)."""
+    try:
+        return clamp(xbmcaddon.Addon().getSettingInt('fade_time'), 0, 1000)
+    except Exception:
+        return 500
 
 
 def adapt_fade_ms():
@@ -119,8 +126,9 @@ def set_focus_property(win, focused):
 
 
 def focus_fade_cfg():
-    """(fade_in_ms, fade_out_ms) of the focus fade (always on, fixed)."""
-    return (FADE_MS, FADE_MS)
+    """(fade_in_ms, fade_out_ms) of the focus fade (the 'fade_time' setting)."""
+    f = fade_ms()
+    return (f, f)
 
 
 def skin_signature():
@@ -328,7 +336,7 @@ class Overlay(object):
             except Exception:
                 v = default
             cfg[key] = clamp(v, lo, hi)
-        cfg['fade_in'] = cfg['fade_out'] = FADE_MS
+        cfg['fade_in'] = cfg['fade_out'] = fade_ms()
         for key, default in self.BOOLS:
             try:
                 cfg[key] = a.getSettingBool(p + key)
@@ -868,8 +876,8 @@ class Backdrop(Overlay):
                'size': gi('clock_size', 80, 30, 150),
                'pos_x': gi('clock_pos_x', 50, 0, 100),
                'pos_y': gi('clock_pos_y', 50, 0, 100),
-               'fade_in': FADE_MS,
-               'fade_out': FADE_MS,
+               'fade_in': fade_ms(),
+               'fade_out': fade_ms(),
                'speed': 100}
         cfg['enabled'] = on and cfg['shade'] > 0
         return cfg
@@ -974,7 +982,7 @@ class Depth(Overlay):
         # no colour setting: this overlay is greys only
         cfg = {'enabled': on, 'opacity': gi('depth_opacity', 100, 5, 100),
                'speed': 100,
-               'fade_in': FADE_MS, 'fade_out': FADE_MS, 'adapt': False}
+               'fade_in': fade_ms(), 'fade_out': fade_ms(), 'adapt': False}
         for key, default, lo, hi in self.INTS:
             cfg[key] = gi('depth_' + key, default, lo, hi)
         return cfg

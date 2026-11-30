@@ -26,6 +26,10 @@ class SettingsMonitor(xbmc.Monitor):
 if __name__ == '__main__':
     monitor = SettingsMonitor()
     if not monitor.waitForAbort(15):  # let Kodi finish starting first
+        try:
+            util.migrate_library_setting()
+        except Exception:
+            util.log(traceback.format_exc(), xbmc.LOGERROR)
         run_sync(False)
     while not monitor.waitForAbort(3600):
         pass

@@ -67,3 +67,24 @@ def games_root():
 def install_root():
     """The folder standalone games are installed in (only read, never written to)."""
     return _folder_setting('install_root', DEFAULT_INSTALL)
+
+
+def migrate_library_setting():
+    """One-time fix for 1.0.0, whose library folder defaulted to the install folder (C:\\Games).
+    If the saved library folder is still that old value, point it at the new default once.
+    Returns True when the setting was changed."""
+    flag = os.path.join(profile_dir(), 'library_folder_migrated')
+    if os.path.exists(flag):
+        return False
+    changed = False
+    raw = get_str('games_root', '').strip()
+    if raw and os.path.normcase(os.path.normpath(raw)) == os.path.normcase(os.path.normpath(DEFAULT_INSTALL)):
+        xbmcaddon.Addon().setSetting('games_root', DEFAULT_ROOT)
+        changed = True
+        log('Library folder was the old default %s; set to %s' % (raw, DEFAULT_ROOT))
+    try:
+        with open(flag, 'w') as f:
+            f.write('1')
+    except OSError:
+        pass
+    return changed

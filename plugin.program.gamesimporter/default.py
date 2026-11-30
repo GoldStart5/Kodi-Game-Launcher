@@ -223,6 +223,10 @@ MENU = [
 def main():
     handle = int(sys.argv[1]) if len(sys.argv) > 1 else -1
     try:
+        if util.migrate_library_setting():
+            xbmcgui.Dialog().ok(NAME, 'The library folder was still set to the old default (C:\\Games), '
+                                      'which is now the install folder. It is now %s.\n\nChange it in '
+                                      'Settings if you want another folder.' % util.games_root())
         while True:
             idx = xbmcgui.Dialog().select('%s - library: %s' % (NAME, util.games_root()),
                                           [label for label, _ in MENU])

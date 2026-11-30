@@ -31,11 +31,14 @@ from .prepare import FINAL_EXT, Preparer, cache_key
 from .themes_link import ThemesLink, data_dir as themes_data_dir
 
 TICK = 0.5
+FAST_TICK = 0.05             # while stopped for the library/information: notice leaving at once
 START_SETTLE = 3.0           # seconds after login before the first start
 ERROR_PAUSE = 60.0           # pause after the video failed to play several times
 START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
 BLANK_IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            'media', 'blank.png')
+R_LIBRARY = 'library'
+R_INFO = 'movie or TV show information'
 LIBRARY = 'Window.IsVisible(videos) | Window.IsVisible(music) | Window.IsVisible(musicinformation)'
 VIDEO_INFO = 'Window.IsVisible(movieinformation)'    # info screen of movies, shows and episodes
 
@@ -230,9 +233,9 @@ class BackgroundService(object):
         if xbmc.getCondVisibility('System.ScreenSaverActive'):
             return False, 'screensaver'
         if not c.show_in_info and xbmc.getCondVisibility(VIDEO_INFO):
-            return False, 'movie or TV show information'
+            return False, R_INFO
         if not c.show_in_library and xbmc.getCondVisibility(LIBRARY):
-            return False, 'library'
+            return False, R_LIBRARY
         for wid in (xbmcgui.getCurrentWindowDialogId(), xbmcgui.getCurrentWindowId()):
             if 13000 <= wid <= 13099:          # windows made by addons (Game Launcher splash)
                 return False, 'addon window'
@@ -372,6 +375,10 @@ class BackgroundService(object):
         if not self.cfg.enabled or not self.cfg.keep_themes:
             self.themes.release('switched off')
         if reason != self.last_reason:
+            if want and self.last_reason in (R_LIBRARY, R_INFO) and self.cfg.screen_delay:
+                # left the library / information screen: wait the chosen time first
+                self.hold_until = max(self.hold_until, now + self.cfg.screen_delay)
+                debug('Starting again in %d ms' % int(self.cfg.screen_delay * 1000))
             self.last_reason = reason
             debug('Wanted: %s %s' % (want, reason))
         if not self.focus.has_focus() and self.preparer.busy:
@@ -416,7 +423,8 @@ class BackgroundService(object):
                 self.tick()
             except Exception:
                 log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
-            if self.monitor.waitForAbort(TICK):
+            fast = self.last_reason in (R_LIBRARY, R_INFO) or time.monotonic() < self.hold_until
+            if self.monitor.waitForAbort(FAST_TICK if fast else TICK):
                 break
         self.preparer.cancel()
         self.themes.release('Kodi is closing')

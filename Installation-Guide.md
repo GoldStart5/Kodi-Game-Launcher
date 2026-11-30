@@ -32,6 +32,8 @@ Do this before you add your games in step 6.
 
 ## 5. Create a folder for each game
 
+**Shortcut:** install **Games importer** and open it from **Add-ons → Program add-ons**. Choose your games folder once in its settings (default `C:\Games`), then **Import games** creates every folder below for you, adds the games folder to Kodi, and writes the smart playlists from step 7. You can skip to step 6 afterwards. To do it by hand instead, follow this step.
+
 Put every game in its own folder, named after the game:
 
 ```

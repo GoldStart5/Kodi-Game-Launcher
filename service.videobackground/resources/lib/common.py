@@ -48,7 +48,6 @@ class Config(object):
         self.stop_unfocused = gb('stop_unfocused')
         self.idle_minutes = max(0, gi('idle_stop_minutes'))
         self.restart_delay = max(0, gi('restart_delay')) / 1.0
-        self.media_delay = max(0, min(3000, gi('media_restart_delay_ms'))) / 1000.0
         self.keep_themes = gb('keep_cinema_themes')
 
         self.prepare = gb('prepare_video')

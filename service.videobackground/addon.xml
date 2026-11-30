@@ -13,7 +13,7 @@
       <icon>icon.png</icon>
     </assets>
     <license>MIT</license>
-    <news>1.0.5: new slider "Delay after a video stops or finishes" (0 to 3000 ms) before the background starts again
+    <news>1.0.5: stays off while Kodi Game Launcher starts a game: from Play.avi until the game has ended (or the launch is cancelled), so it no longer starts behind the splash or fights the launch
 1.0.4: new option "Show behind movie and TV show information" to stop the background on that screen
 1.0.3: the background starts with a blank title and transparent artwork, so the skin's now playing info shows nothing
 1.0.2: keeps Cinema Themes playing over the background (switches its "fade on playback" off while the background plays and back on for real media); fixes a restart loop while Kodi opens the file and a mix-up when switching to the prepared video

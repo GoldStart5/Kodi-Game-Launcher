@@ -50,18 +50,6 @@
             <popup>false</popup>
           </control>
         </setting>
-        <setting id="media_restart_delay_ms" type="integer" label="30109" help="30209">
-          <level>0</level>
-          <default>3000</default>
-          <constraints>
-            <minimum>0</minimum>
-            <step>100</step>
-            <maximum>3000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-        </setting>
         <setting id="restart_delay" type="integer" label="30105" help="30205">
           <level>0</level>
           <default>3</default>

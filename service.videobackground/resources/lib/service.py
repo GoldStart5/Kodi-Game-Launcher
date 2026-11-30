@@ -10,9 +10,9 @@ should be playing and starts or stops it:
     idle time (Kodi never starts the screensaver while a video plays), while the
     screensaver or an addon window (the Game Launcher splash) is open, and in the
     library when "Show behind the library" is off;
-  * never starts it while other media plays, and waits `media_delay` (0-3000 ms) after
-    a video in Kodi stops or finishes, or `restart_delay` seconds after you stop the
-    background yourself;
+  * never starts it while other media plays, and waits `restart_delay` seconds after
+    a movie, show, song or game video ends, or after you press stop;
+  * stays off from Game Launcher's Play.avi until the game has ended (game_launch.py);
   * turns repeat off again whenever other media starts or the video is stopped, so
     your own videos never inherit repeat one;
   * clears the resume point Kodi stores for the background file.
@@ -30,16 +30,14 @@ from .common import ADDON_ID, Config, debug, log, notify, set_debug
 from .focus import FocusWatcher
 from .prepare import FINAL_EXT, Preparer, cache_key
 from .themes_link import ThemesLink, data_dir as themes_data_dir
+from .game_launch import GameLaunch
 
 TICK = 0.5
-FAST_TICK = 0.05             # while a short restart delay runs: start on time
 START_SETTLE = 3.0           # seconds after login before the first start
 ERROR_PAUSE = 60.0           # pause after the video failed to play several times
 START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
 BLANK_IMAGE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                            'media', 'blank.png')
-R_LIBRARY = 'library'
-R_INFO = 'movie or TV show information'
 LIBRARY = 'Window.IsVisible(videos) | Window.IsVisible(music) | Window.IsVisible(musicinformation)'
 VIDEO_INFO = 'Window.IsVisible(movieinformation)'    # info screen of movies, shows and episodes
 
@@ -101,7 +99,6 @@ class _Player(xbmc.Player):
     def __init__(self, on_started=None):
         super(_Player, self).__init__()
         self.events = []
-        self.last_end_at = 0.0          # when the last media stopped or finished
         self._on_started = on_started
 
     def onAVStarted(self):
@@ -113,11 +110,9 @@ class _Player(xbmc.Player):
 
     def onPlayBackStopped(self):
         self.events.append('stopped')
-        self.last_end_at = time.monotonic()
 
     def onPlayBackEnded(self):
         self.events.append('ended')
-        self.last_end_at = time.monotonic()
 
     def onPlayBackError(self):
         self.events.append('error')
@@ -153,14 +148,15 @@ class BackgroundService(object):
         self.cleaned_for = None
         self.fs_next = 0.0
         self.started_at = 0.0
-        self.other_playing = False      # media other than the background is playing
-        self.last_playing = False
+        self.game = GameLaunch(log, debug)
 
     # -- helpers ---------------------------------------------------------
     def _on_av_started(self, path):
         """Kodi callback thread: real media started -> Cinema Themes back to normal."""
         if not (self.playing and same_file(path, self.playing)):
             self.themes.release('other media started')
+            if self.game.is_trigger(path):
+                self.game.begin(path)
 
     def _on_encode_start(self, enc):
         notify('Preparing the background video (%s). It starts when it is ready.' %
@@ -238,10 +234,12 @@ class BackgroundService(object):
             return False, 'idle'
         if xbmc.getCondVisibility('System.ScreenSaverActive'):
             return False, 'screensaver'
+        if self.game.active:
+            return False, 'game launching'
         if not c.show_in_info and xbmc.getCondVisibility(VIDEO_INFO):
-            return False, R_INFO
+            return False, 'movie or TV show information'
         if not c.show_in_library and xbmc.getCondVisibility(LIBRARY):
-            return False, R_LIBRARY
+            return False, 'library'
         for wid in (xbmcgui.getCurrentWindowDialogId(), xbmcgui.getCurrentWindowId()):
             if 13000 <= wid <= 13099:          # windows made by addons (Game Launcher splash)
                 return False, 'addon window'
@@ -366,28 +364,24 @@ class BackgroundService(object):
             if cur and cur != self.other_file:
                 self.other_file = cur
                 set_repeat('off')
-            self.hold_until = now + self.cfg.media_delay + 1.0   # not while it plays
-            self.other_playing = True
+                if self.game.is_trigger(cur):          # normally caught in onAVStarted
+                    self.game.begin(cur)
+            self.hold_until = now + self.cfg.restart_delay
             if self.preparer.busy:
                 self.preparer.cancel()
         if not playing:
             self.other_file = None
-            if self.other_playing:
-                # a video in Kodi stopped or finished: wait the chosen time, counted from
-                # the moment Kodi reported it (the callback), not from this check
-                self.other_playing = False
-                end = self.player.last_end_at
-                if not (now - 1.0 <= end <= now):
-                    end = now
-                self.hold_until = end + self.cfg.media_delay
-                debug('Video ended: starting again in %d ms' % int(self.cfg.media_delay * 1000))
-        self.last_playing = playing
 
         if ours and not self.repeat_set:
             self.repeat_set = set_repeat('one')
             if self.repeat_set:
                 self.errors = 0
 
+        if self.game.active:
+            addon_win = any(13000 <= w <= 13099 for w in
+                            (xbmcgui.getCurrentWindowDialogId(), xbmcgui.getCurrentWindowId()))
+            if not self.game.update(self.focus.has_focus(), addon_win, playing):
+                self.hold_until = now + 1.0            # let Kodi settle after the game
         want, reason = self.wanted()
         if not self.cfg.enabled or not self.cfg.keep_themes:
             self.themes.release('switched off')
@@ -436,8 +430,7 @@ class BackgroundService(object):
                 self.tick()
             except Exception:
                 log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
-            fast = not self.last_playing and time.monotonic() < self.hold_until
-            if self.monitor.waitForAbort(FAST_TICK if fast else TICK):
+            if self.monitor.waitForAbort(TICK):
                 break
         self.preparer.cancel()
         self.themes.release('Kodi is closing')

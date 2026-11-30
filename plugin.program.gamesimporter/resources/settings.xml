@@ -5,9 +5,15 @@
       <group id="folder" label="30001">
         <setting id="games_root" type="path" label="30002" help="">
           <level>0</level>
-          <default>C:\Games</default>
+          <default>C:\Game Library</default>
           <constraints><writable>true</writable><allowempty>false</allowempty></constraints>
           <control type="button" format="path"><heading>30002</heading></control>
+        </setting>
+        <setting id="install_root" type="path" label="30004" help="">
+          <level>0</level>
+          <default>C:\Games</default>
+          <constraints><writable>false</writable><allowempty>false</allowempty></constraints>
+          <control type="button" format="path"><heading>30004</heading></control>
         </setting>
         <setting id="scan_standalone" type="boolean" label="30003" help="">
           <level>0</level>

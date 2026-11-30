@@ -108,54 +108,57 @@ class Item(object):
         return '[%s] %s%s' % (store, name, notes[self.kind])
 
 
-def build_plan(root, store_games, scan_standalone=True):
-    """Work out what to create. Returns (items, skipped_count)."""
+def build_plan(root, store_games, install_root=None):
+    """Work out what to create. `root` is the library folder (Play.avi + shortcuts go here);
+    `install_root` is where standalone games are installed (only read, never written to,
+    unless it is the same folder as `root`). Returns (items, skipped_count)."""
     markers = read_markers(root)
     managed = {m['key']: p for p, m in markers.items()}
     used = {_norm(p) for p in markers}
+    same_root = bool(install_root) and _norm(install_root) == _norm(root)
     items, skipped = [], 0
 
-    for g in store_games:
+    candidates = list(store_games)
+    if install_root and os.path.isdir(install_root):
+        known = {_norm(g.install_dir) for g in store_games if g.install_dir}
+        for folder in discovery.root_subfolders(install_root):
+            if _norm(folder) in known:
+                continue
+            g = discovery.standalone_game(folder)
+            if g is not None:
+                candidates.append(g)
+
+    for g in candidates:
         if g.key in managed:
             folder = managed[g.key]
-            need_lnk = not lnk_files(folder)
-            need_play = not has_play(folder)
+            need_lnk, need_play = not lnk_files(folder), not has_play(folder)
             if need_lnk or need_play:
                 items.append(Item('repair', folder, g, need_lnk, need_play))
             else:
                 skipped += 1
             continue
-        name = titles.folder_name(g.title)
-        folder = os.path.join(root, name)
-        if _norm(folder) in used:
-            name = '%s (%s)' % (name, g.store)
-            folder = os.path.join(root, name)
+        if g.folder and same_root:
+            folder = g.folder  # library == install folder: set the game up in place
+        else:
+            folder = os.path.join(root, titles.folder_name(g.title))
+            if _norm(folder) in used:
+                folder = '%s (%s)' % (folder, g.store)
         used.add(_norm(folder))
         if os.path.isdir(folder):
             if lnk_files(folder):
-                skipped += 1  # the user already set this one up
+                if has_play(folder):
+                    skipped += 1
+                else:
+                    items.append(Item('repair', folder, None, False, True))
                 continue
             items.append(Item('adopt', folder, g, True, not has_play(folder)))
         else:
             items.append(Item('new', folder, g))
 
-    if scan_standalone:
-        for folder in discovery.root_subfolders(root):
-            if _norm(folder) in used:
-                continue
-            if lnk_files(folder):
-                if not has_play(folder):
-                    items.append(Item('repair', folder, None, False, True))
-                else:
-                    skipped += 1
-                continue
-            g = discovery.standalone_game(folder)
-            if g is None:
-                continue
-            if g.key in managed:
-                skipped += 1
-                continue
-            items.append(Item('adopt', folder, g, True, not has_play(folder)))
+    # Folders in the library the user made by hand: a shortcut but no Play.avi yet.
+    for folder in discovery.root_subfolders(root):
+        if _norm(folder) not in used and lnk_files(folder) and not has_play(folder):
+            items.append(Item('repair', folder, None, False, True))
     return items, skipped
 
 

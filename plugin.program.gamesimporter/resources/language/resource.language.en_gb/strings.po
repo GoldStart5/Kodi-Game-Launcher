@@ -8,15 +8,19 @@ msgid "General"
 msgstr ""
 
 msgctxt "#30001"
-msgid "Games folder"
+msgid "Folders"
 msgstr ""
 
 msgctxt "#30002"
-msgid "Games folder (where your games live, default C:\\Games)"
+msgid "Library folder (Play.avi and shortcuts go here, Kodi scans it)"
 msgstr ""
 
 msgctxt "#30003"
-msgid "Also add Play.avi and a shortcut to games already installed in that folder"
+msgid "Also look for standalone games in the install folder"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Install folder (where you install standalone games, only read)"
 msgstr ""
 
 msgctxt "#30010"

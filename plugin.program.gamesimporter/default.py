@@ -37,7 +37,7 @@ def _ensure_root():
     root = util.games_root()
     if os.path.isdir(root):
         return root
-    if xbmcgui.Dialog().yesno(NAME, 'The games folder does not exist:\n%s\n\nCreate it? '
+    if xbmcgui.Dialog().yesno(NAME, 'The library folder does not exist:\n%s\n\nCreate it? '
                                     '(You can change it in the add-on settings.)' % root):
         try:
             os.makedirs(root)
@@ -69,7 +69,7 @@ def _update_playlists(root, quiet=False):
 def _offer_source(root):
     if sources.has_source(root):
         return False
-    if not xbmcgui.Dialog().yesno(NAME, 'Add the games folder to Kodi as a video source?\n%s' % root):
+    if not xbmcgui.Dialog().yesno(NAME, 'Add the library folder to Kodi as a video source?\n%s' % root):
         return False
     return add_source(root)
 
@@ -107,7 +107,7 @@ def import_games():
     try:
         games = discovery.discover_store_games(opts)
         prog.update(60, 'Checking %s...' % root)
-        items, skipped = importer.build_plan(root, games, opts['standalone'])
+        items, skipped = importer.build_plan(root, games, util.install_root() if opts['standalone'] else None)
     finally:
         prog.close()
     if not items:

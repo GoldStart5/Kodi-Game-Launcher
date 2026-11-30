@@ -11,7 +11,8 @@ ADDON_ID = ADDON.getAddonInfo('id')
 ADDON_NAME = ADDON.getAddonInfo('name')
 ADDON_PATH = ADDON.getAddonInfo('path')
 BLACK_VIDEO = os.path.join(ADDON_PATH, 'resources', 'media', 'Play.avi')
-DEFAULT_ROOT = 'C:\\Games'
+DEFAULT_ROOT = 'C:\\Game Library'
+DEFAULT_INSTALL = 'C:\\Games'
 
 
 def log(msg, level=xbmc.LOGINFO):
@@ -51,9 +52,18 @@ def get_int(key, default=0):
         return default
 
 
+def _folder_setting(key, default):
+    value = get_str(key, default).strip()
+    if value.startswith('special://'):
+        value = translate(value)
+    return os.path.normpath(value) if value else default
+
+
 def games_root():
-    """The folder the games live in (setting, default C:\\Games), without a trailing slash."""
-    root = get_str('games_root', DEFAULT_ROOT).strip()
-    if root.startswith('special://'):
-        root = translate(root)
-    return os.path.normpath(root) if root else DEFAULT_ROOT
+    """The library folder: Play.avi + shortcuts go here and Kodi scans it."""
+    return _folder_setting('games_root', DEFAULT_ROOT)
+
+
+def install_root():
+    """The folder standalone games are installed in (only read, never written to)."""
+    return _folder_setting('install_root', DEFAULT_INSTALL)

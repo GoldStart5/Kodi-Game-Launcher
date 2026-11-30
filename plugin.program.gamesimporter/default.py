@@ -61,9 +61,9 @@ def _update_playlists(root, quiet=False):
     if not quiet:
         extra = ('Genre lists use the %d genres found in your library.' % genres if genres
                  else 'Genre lists use the common game genres (your library has no games yet).')
-        xbmcgui.Dialog().ok(NAME, '%d smart playlists written, %d old ones removed.\n%s\n\n'
+        xbmcgui.Dialog().ok(NAME, '%d smart playlists written, %d old ones removed.\nLibrary folder: %s\n%s\n\n'
                                   'Find them in Videos > Playlists, or pick them for a menu item '
-                                  'or widget in your skin.' % (written, removed, extra))
+                                  'or widget in your skin.' % (written, removed, root, extra))
 
 
 def _offer_source(root):
@@ -137,7 +137,8 @@ def import_games():
     finally:
         prog.close()
 
-    lines = ['%d games set up, %d repaired.' % (summary.created, summary.repaired)]
+    lines = ['%d games set up, %d repaired.' % (summary.created, summary.repaired),
+             'Library folder: %s' % root]
     if summary.skipped:
         lines.append('%d skipped (no file chosen).' % len(summary.skipped))
     if summary.errors:
@@ -223,7 +224,8 @@ def main():
     handle = int(sys.argv[1]) if len(sys.argv) > 1 else -1
     try:
         while True:
-            idx = xbmcgui.Dialog().select(NAME, [label for label, _ in MENU])
+            idx = xbmcgui.Dialog().select('%s - library: %s' % (NAME, util.games_root()),
+                                          [label for label, _ in MENU])
             if idx < 0:
                 break
             MENU[idx][1]()

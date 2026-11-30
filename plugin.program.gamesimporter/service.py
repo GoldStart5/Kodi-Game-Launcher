@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+"""Background service: when the library folder changes, rewrite the smart playlists to match."""
+import traceback
+
+import xbmc
+import xbmcgui
+
+from resources.lib import sync, util
+
+
+def run_sync(notify):
+    try:
+        if sync.refresh_if_needed() and notify:
+            xbmcgui.Dialog().notification(
+                util.ADDON_NAME, 'Smart playlists updated for the new library folder.',
+                xbmcgui.NOTIFICATION_INFO, 4000)
+    except Exception:
+        util.log(traceback.format_exc(), xbmc.LOGERROR)
+
+
+class SettingsMonitor(xbmc.Monitor):
+    def onSettingsChanged(self):
+        run_sync(True)
+
+
+if __name__ == '__main__':
+    monitor = SettingsMonitor()
+    if not monitor.waitForAbort(15):  # let Kodi finish starting first
+        run_sync(False)
+    while not monitor.waitForAbort(3600):
+        pass

@@ -189,6 +189,24 @@ v1.0.0
     </assets>
   </extension>
 </addon>
+<addon id="plugin.program.gamesimporter" name="Games importer" version="1.1.1" provider-name="GoldStart5">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Set up game folders, shortcuts and smart playlists for Game Launcher</summary>
+    <description lang="en_GB">Finds your installed Steam, Epic, GOG, Ubisoft Connect, EA and standalone games and creates a library folder for each, separate from where the games are installed, with a black Play.avi and a shortcut, ready for Game Launcher and the IGDB scraper. Also writes smart playlists (all games, recently played, recently added, by store and by genre, and movies without games), adds the games folder as a Kodi source and starts library scans. Windows only.</description>
+    <platform>windows</platform>
+    <license>MIT</license>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
 <addon id="plugin.program.ytgrabber"
        name="Theme &amp; Trailer Grabber"
        version="1.0.5"

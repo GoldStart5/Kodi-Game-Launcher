@@ -10,8 +10,9 @@ should be playing and starts or stops it:
     idle time (Kodi never starts the screensaver while a video plays), while the
     screensaver or an addon window (the Game Launcher splash) is open, and in the
     library when "Show behind the library" is off;
-  * never starts it while other media plays, and waits `restart_delay` seconds after
-    a movie, show, song or game video ends, or after you press stop;
+  * never starts it while other media plays, and waits `media_delay` (0-3000 ms) after
+    a video in Kodi stops or finishes, or `restart_delay` seconds after you stop the
+    background yourself;
   * turns repeat off again whenever other media starts or the video is stopped, so
     your own videos never inherit repeat one;
   * clears the resume point Kodi stores for the background file.
@@ -31,7 +32,7 @@ from .prepare import FINAL_EXT, Preparer, cache_key
 from .themes_link import ThemesLink, data_dir as themes_data_dir
 
 TICK = 0.5
-FAST_TICK = 0.05             # while stopped for the library/information: notice leaving at once
+FAST_TICK = 0.05             # while a short restart delay runs: start on time
 START_SETTLE = 3.0           # seconds after login before the first start
 ERROR_PAUSE = 60.0           # pause after the video failed to play several times
 START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
@@ -100,6 +101,7 @@ class _Player(xbmc.Player):
     def __init__(self, on_started=None):
         super(_Player, self).__init__()
         self.events = []
+        self.last_end_at = 0.0          # when the last media stopped or finished
         self._on_started = on_started
 
     def onAVStarted(self):
@@ -111,9 +113,11 @@ class _Player(xbmc.Player):
 
     def onPlayBackStopped(self):
         self.events.append('stopped')
+        self.last_end_at = time.monotonic()
 
     def onPlayBackEnded(self):
         self.events.append('ended')
+        self.last_end_at = time.monotonic()
 
     def onPlayBackError(self):
         self.events.append('error')
@@ -149,6 +153,8 @@ class BackgroundService(object):
         self.cleaned_for = None
         self.fs_next = 0.0
         self.started_at = 0.0
+        self.other_playing = False      # media other than the background is playing
+        self.last_playing = False
 
     # -- helpers ---------------------------------------------------------
     def _on_av_started(self, path):
@@ -360,11 +366,22 @@ class BackgroundService(object):
             if cur and cur != self.other_file:
                 self.other_file = cur
                 set_repeat('off')
-            self.hold_until = now + self.cfg.restart_delay
+            self.hold_until = now + self.cfg.media_delay + 1.0   # not while it plays
+            self.other_playing = True
             if self.preparer.busy:
                 self.preparer.cancel()
         if not playing:
             self.other_file = None
+            if self.other_playing:
+                # a video in Kodi stopped or finished: wait the chosen time, counted from
+                # the moment Kodi reported it (the callback), not from this check
+                self.other_playing = False
+                end = self.player.last_end_at
+                if not (now - 1.0 <= end <= now):
+                    end = now
+                self.hold_until = end + self.cfg.media_delay
+                debug('Video ended: starting again in %d ms' % int(self.cfg.media_delay * 1000))
+        self.last_playing = playing
 
         if ours and not self.repeat_set:
             self.repeat_set = set_repeat('one')
@@ -375,10 +392,6 @@ class BackgroundService(object):
         if not self.cfg.enabled or not self.cfg.keep_themes:
             self.themes.release('switched off')
         if reason != self.last_reason:
-            if want and self.last_reason in (R_LIBRARY, R_INFO) and self.cfg.screen_delay:
-                # left the library / information screen: wait the chosen time first
-                self.hold_until = max(self.hold_until, now + self.cfg.screen_delay)
-                debug('Starting again in %d ms' % int(self.cfg.screen_delay * 1000))
             self.last_reason = reason
             debug('Wanted: %s %s' % (want, reason))
         if not self.focus.has_focus() and self.preparer.busy:
@@ -423,7 +436,7 @@ class BackgroundService(object):
                 self.tick()
             except Exception:
                 log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
-            fast = self.last_reason in (R_LIBRARY, R_INFO) or time.monotonic() < self.hold_until
+            fast = not self.last_playing and time.monotonic() < self.hold_until
             if self.monitor.waitForAbort(FAST_TICK if fast else TICK):
                 break
         self.preparer.cancel()

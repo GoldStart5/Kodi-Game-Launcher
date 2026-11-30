@@ -31,18 +31,6 @@
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="screen_restart_delay_ms" type="integer" label="30109" help="30209">
-          <level>0</level>
-          <default>0</default>
-          <constraints>
-            <minimum>0</minimum>
-            <step>100</step>
-            <maximum>3000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-        </setting>
       </group>
       <group id="when" label="30011">
         <setting id="stop_unfocused" type="boolean" label="30103" help="30203">
@@ -57,6 +45,18 @@
             <minimum>0</minimum>
             <step>1</step>
             <maximum>60</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="media_restart_delay_ms" type="integer" label="30109" help="30209">
+          <level>0</level>
+          <default>3000</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>100</step>
+            <maximum>3000</maximum>
           </constraints>
           <control type="slider" format="integer">
             <popup>false</popup>

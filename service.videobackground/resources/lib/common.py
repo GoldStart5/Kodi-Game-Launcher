@@ -43,12 +43,12 @@ class Config(object):
         self.enabled = gb('enabled')
         self.video = gs('video_path').strip()
         self.show_in_library = gb('show_in_library')
-        self.screen_delay = max(0, min(3000, gi('screen_restart_delay_ms'))) / 1000.0
         self.show_in_info = gb('show_in_info')
 
         self.stop_unfocused = gb('stop_unfocused')
         self.idle_minutes = max(0, gi('idle_stop_minutes'))
         self.restart_delay = max(0, gi('restart_delay')) / 1.0
+        self.media_delay = max(0, min(3000, gi('media_restart_delay_ms'))) / 1000.0
         self.keep_themes = gb('keep_cinema_themes')
 
         self.prepare = gb('prepare_video')

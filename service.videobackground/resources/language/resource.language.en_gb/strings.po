@@ -55,7 +55,7 @@ msgid "Stop after idle (minutes, 0 = never)"
 msgstr ""
 
 msgctxt "#30105"
-msgid "Wait before starting again (seconds)"
+msgid "Wait after you stop the background (seconds)"
 msgstr ""
 
 msgctxt "#30110"
@@ -119,7 +119,7 @@ msgid "Kodi does not start the screensaver while a video plays. The video stops 
 msgstr ""
 
 msgctxt "#30205"
-msgid "After a movie, show, song or game video ends, or after you press Stop, wait this long before the background starts again."
+msgid "When you press Stop while the background plays, wait this long before it starts again."
 msgstr ""
 
 msgctxt "#30210"
@@ -163,9 +163,9 @@ msgid "On: the video also plays behind the information screen of movies, TV show
 msgstr ""
 
 msgctxt "#30109"
-msgid "Delay after leaving the library or information (ms)"
+msgid "Delay after a video stops or finishes (ms)"
 msgstr ""
 
 msgctxt "#30209"
-msgid "When the video stopped because you opened the library or the movie and TV show information screen, wait this long after you leave before it starts again. 0 starts it at once. Only used when \"Show behind the library\" or \"Show behind movie and TV show information\" is off."
+msgid "After a movie, episode or other video in Kodi stops or finishes, wait this long before the background starts again. 0 starts it at once."
 msgstr ""

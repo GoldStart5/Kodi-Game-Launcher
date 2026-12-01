@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Games importer 1.2.0:** series playlists. Games with similar names (Tomb Raider, Assassin's Creed, Dark Souls...) are grouped automatically into `Games - Series - <name>` smart playlists. Obvious series are written automatically; doubtful ones are offered unticked in **Series playlists...** and your choices are remembered. Works on any game folder in the library folder, not only ones the add-on created.
 - **Games importer 1.1.2:** one-time fix for the library folder: if it was still the old 1.0.0 default (`C:\Games`, now the install folder), it is switched once to `C:\Game Library`, so Update smart playlists and Import use the right folder. A folder you choose yourself afterwards is never changed.
 - **Games importer 1.1.1:** the smart playlists now follow the library folder automatically. When you change it in the settings (or after an update), a small background service rewrites the playlists to point at the new folder. The add-on menu and the dialogs now show which library folder is in use.
 - **Games importer 1.1.0:** Play.avi and the shortcuts now go in a separate library folder (default `C:\Game Library`, the folder Kodi scans), never next to a game's files. A second setting, the install folder (default `C:\Games`), is only read to find standalone games. Setting both to the same folder still works and sets games up in place.

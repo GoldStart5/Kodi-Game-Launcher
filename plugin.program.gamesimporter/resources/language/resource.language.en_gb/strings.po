@@ -95,3 +95,10 @@ msgctxt "#30045"
 msgid "Length of \"Recently Played\" and \"Recently Added\""
 msgstr ""
 
+msgctxt "#30046"
+msgid "Series playlists (games with similar names, found automatically)"
+msgstr ""
+
+msgctxt "#30047"
+msgid "Games needed to make a series playlist"
+msgstr ""

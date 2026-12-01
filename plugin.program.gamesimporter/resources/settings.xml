@@ -82,6 +82,17 @@
           <default>true</default>
           <control type="toggle"/>
         </setting>
+        <setting id="series_playlists" type="boolean" label="30046" help="">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="series_min_games" type="integer" label="30047" help="">
+          <level>0</level>
+          <default>2</default>
+          <constraints><minimum>2</minimum><step>1</step><maximum>10</maximum></constraints>
+          <control type="edit" format="integer"><heading>30047</heading></control>
+        </setting>
         <setting id="playlist_days" type="integer" label="30044" help="">
           <level>0</level>
           <default>30</default>

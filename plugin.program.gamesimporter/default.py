@@ -9,7 +9,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcplugin
 
-from resources.lib import discovery, importer, playlists, sources, util
+from resources.lib import discovery, importer, playlists, series, sources, util
 
 NAME = util.ADDON_NAME
 
@@ -49,21 +49,59 @@ def _ensure_root():
 
 def _update_playlists(root, quiet=False):
     try:
-        (written, removed), genres = playlists.update(
-            root,
-            genre_lists=util.get_bool('genre_playlists', True),
-            movies_list=util.get_bool('movies_playlist', True),
-            days=max(1, util.get_int('playlist_days', 30)),
-            limit=max(1, util.get_int('playlist_limit', 25)))
+        (written, removed), genres, nseries = playlists.update_from_settings(root)
     except OSError as exc:
         xbmcgui.Dialog().ok(NAME, 'Could not write the playlists:\n%s' % exc)
         return
     if not quiet:
         extra = ('Genre lists use the %d genres found in your library.' % genres if genres
                  else 'Genre lists use the common game genres (your library has no games yet).')
-        xbmcgui.Dialog().ok(NAME, '%d smart playlists written, %d old ones removed.\nLibrary folder: %s\n%s\n\n'
+        xbmcgui.Dialog().ok(NAME, '%d smart playlists written, %d old ones removed.\nLibrary folder: %s\n'
+                                  '%d series playlists. %s\n\n'
                                   'Find them in Videos > Playlists, or pick them for a menu item '
-                                  'or widget in your skin.' % (written, removed, root, extra))
+                                  'or widget in your skin.' % (written, removed, root, nseries, extra))
+
+
+def review_series():
+    """Show the series found by name and let the user choose which get a playlist."""
+    root = _ensure_root()
+    if not root:
+        return
+    entries = playlists.series_entries(root)
+    if len(entries) < 2:
+        # Maybe the games were imported into another folder (the old default was C:\\Games).
+        for other in dict.fromkeys([util.DEFAULT_INSTALL, util.install_root()]):
+            if os.path.normcase(os.path.normpath(other)) == os.path.normcase(os.path.normpath(root)):
+                continue
+            if len(playlists.series_entries(other)) >= 2:
+                if xbmcgui.Dialog().yesno(NAME, 'No games found in the library folder:\n%s\n\nBut %s has games '
+                                                'set up. Use it as the library folder?' % (root, other)):
+                    xbmcaddon.Addon().setSetting('games_root', other)
+                    return review_series()
+                return
+        xbmcgui.Dialog().ok(NAME, 'No games found in the library folder:\n%s\n\nSeries are found from '
+                                  'the names of the game folders there (each with a shortcut or a '
+                                  'Play.avi). Check the library folder in the settings, or run '
+                                  'Import games.' % root)
+        return
+    overrides = series.load_overrides()
+    found = series.build(entries, overrides, util.get_int('series_min_games', 2))
+    if not found:
+        xbmcgui.Dialog().ok(NAME, 'No series found: no two games have a similar name.')
+        return
+    on = {id(s) for s in series.selected(found, overrides)}
+    labels, pre = [], []
+    for i, s in enumerate(found):
+        names = ', '.join(t for t, _ in s.members[:4]) + (', ...' if len(s.members) > 4 else '')
+        labels.append('%s%s (%d games): %s' % ('' if s.confident else '[check] ', s.name, len(s.members), names))
+        if id(s) in on:
+            pre.append(i)
+    chosen = xbmcgui.Dialog().multiselect('Series playlists - untick the ones that are wrong', labels,
+                                          preselect=pre)
+    if chosen is None or (not chosen and not pre):
+        return
+    series.save_overrides(series.remember_choice(overrides, found, [found[i].key for i in chosen]))
+    _update_playlists(root)
 
 
 def _offer_source(root):
@@ -213,6 +251,7 @@ def remove_uninstalled():
 MENU = [
     ('Import games...', import_games),
     ('Update smart playlists', update_playlists),
+    ('Series playlists...', review_series),
     ('Add games folder as Kodi source', add_source),
     ('Scan Kodi library for new games', scan_library),
     ('Remove uninstalled games...', remove_uninstalled),

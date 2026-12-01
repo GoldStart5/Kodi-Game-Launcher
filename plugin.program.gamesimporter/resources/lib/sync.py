@@ -31,11 +31,6 @@ def refresh_if_needed():
     wanted = playlists.root_value(util.games_root())
     if current is None or current.rstrip('\\/').casefold() == wanted.rstrip('\\/').casefold():
         return False
-    playlists.update(
-        util.games_root(),
-        genre_lists=util.get_bool('genre_playlists', True),
-        movies_list=util.get_bool('movies_playlist', True),
-        days=max(1, util.get_int('playlist_days', 30)),
-        limit=max(1, util.get_int('playlist_limit', 25)))
+    playlists.update_from_settings(util.games_root())
     util.log('Playlists now point at %s (was %s)' % (wanted, current))
     return True

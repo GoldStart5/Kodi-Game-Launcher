@@ -12,7 +12,8 @@ hooks it into the skin's own background include with two small marked edits:
                            it is above the skin's fanart and below everything
                            else, in every window that uses GlobalBackground)
     Arctic Horizon 2 is hooked the same way, into Background_Main in
-    Includes_Background.xml.
+    Includes_Background.xml, and Xperience1080 into CommonOverlay in
+    Includes_WindowContents.xml.
 
 The original files are backed up (<name>.ps2overlays.bak) before the first edit
 and remove() strips the marked lines again, restoring them byte for byte.
@@ -46,6 +47,14 @@ SUPPORTED = {
         'host_file': 'Includes_Background.xml',
         'host_include': 'Background_Main',
         'host_end': '</definition>',
+    },
+    # Xperience1080: CommonOverlay is the last item every window loads before its own
+    # content (after the backdrop / fanart), so the overlays sit above the backdrop and
+    # below the menus and widgets.
+    'skin.xperience1080': {
+        'includes': 'Includes.xml',
+        'host_file': 'Includes_WindowContents.xml',
+        'host_include': 'CommonOverlay',
     },
 }
 

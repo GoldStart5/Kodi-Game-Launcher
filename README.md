@@ -50,7 +50,7 @@ Games\
 | **Games importer** `plugin.program.gamesimporter` | Sets up your game folders for you: finds installed Steam, Epic, GOG, Ubisoft, EA and standalone games, creates a library folder with a black `Play.avi` and a shortcut for each (separate from where the games are installed), writes smart playlists and adds the folder to Kodi. Windows only. |
 | **Cinema Themes** `service.cinemathemes` | *Optional.* Plays theme music for your movie, show and game pages through `mpv`. |
 | **Theme & Trailer Grabber** `plugin.program.ytgrabber` | *Optional.* Finds and downloads themes and trailers for your library with yt-dlp. |
-| **PS2 Overlays** `script.service.ps2overlays` | *Optional.* Adds transparent PlayStation 2 style animations to the Kodi home screen: a crystal clock and emblem, a 3D depth floor and an animated sparkles background. Supports the Arctic Zephyr Martian and Arctic Horizon 2 skins. |
+| **PS2 Overlays** `script.service.ps2overlays` | *Optional.* Adds transparent PlayStation 2 style animations to the Kodi home screen: a crystal clock and emblem, a 3D depth floor and an animated sparkles background. Supports the Arctic Zephyr Martian, Arctic Horizon 2 and Xperience1080 skins. |
 | **Video Background** `service.videobackground` | *Optional.* Plays an animated looping video behind the Kodi menus, and keeps Cinema Themes playing over it. |
 
 ## 🚀 Install

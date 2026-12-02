@@ -23,14 +23,18 @@ def playlist_folder():
 
 
 def refresh_if_needed():
-    """Rewrite our playlists if they point at a different folder than the library setting.
+    """Rewrite our playlists if they point at a different folder than the library setting,
+    or if a playlist setting changed since they were written.
     Returns True when they were rewritten."""
     if not util.get_bool('make_playlists', True):
         return False
     current = playlist_folder()
     wanted = playlists.root_value(util.games_root())
-    if current is None or current.rstrip('\\/').casefold() == wanted.rstrip('\\/').casefold():
+    if current is None:
+        return False
+    moved = current.rstrip('\\/').casefold() != wanted.rstrip('\\/').casefold()
+    if not moved and not playlists.settings_changed():
         return False
     playlists.update_from_settings(util.games_root())
-    util.log('Playlists now point at %s (was %s)' % (wanted, current))
+    util.log('Playlists rewritten for %s (was %s)' % (wanted, current))
     return True

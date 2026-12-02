@@ -87,12 +87,8 @@ msgctxt "#30043"
 msgid "Also create a \"Movies - Without games\" playlist"
 msgstr ""
 
-msgctxt "#30044"
-msgid "\"Recently Played\" covers the last (days)"
-msgstr ""
-
 msgctxt "#30045"
-msgid "Length of \"Recently Played\" and \"Recently Added\""
+msgid "Number of games in \"Recently Played\" and \"Recently Added\" (the last N)"
 msgstr ""
 
 msgctxt "#30046"

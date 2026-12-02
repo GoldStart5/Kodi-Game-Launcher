@@ -58,8 +58,12 @@ def _update_playlists(root, quiet=False):
                  else 'Genre lists use the common game genres (your library has no games yet).')
         xbmcgui.Dialog().ok(NAME, '%d smart playlists written, %d old ones removed.\nLibrary folder: %s\n'
                                   '%d series, %d tag and %d studio playlists. %s\n\n'
+                                  'Recently Played/Added: last %d games\n'
+                                  'Playlist folder: %s\n\n'
                                   'Find them in Videos > Playlists, or pick them for a menu item '
-                                  'or widget in your skin.' % (written, removed, root, nseries, ntags, nstudios, extra))
+                                  'or widget in your skin.' % (written, removed, root, nseries, ntags, nstudios, extra,
+                                  util.get_int('playlist_limit', 25),
+                                  playlists.playlist_dir()))
 
 
 def review_series():

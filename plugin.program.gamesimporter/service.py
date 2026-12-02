@@ -12,7 +12,7 @@ def run_sync(notify):
     try:
         if sync.refresh_if_needed() and notify:
             xbmcgui.Dialog().notification(
-                util.ADDON_NAME, 'Smart playlists updated for the new library folder.',
+                util.ADDON_NAME, 'Smart playlists updated.',
                 xbmcgui.NOTIFICATION_INFO, 4000)
     except Exception:
         util.log(traceback.format_exc(), xbmc.LOGERROR)

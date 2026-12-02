@@ -88,7 +88,7 @@ msgid "Also create a \"Movies - Without games\" playlist"
 msgstr ""
 
 msgctxt "#30045"
-msgid "Number of games in \"Recently Played\" and \"Recently Added\" (the last N)"
+msgid "\"Recently Played\": number of games (the last N played)"
 msgstr ""
 
 msgctxt "#30046"
@@ -117,4 +117,8 @@ msgstr ""
 
 msgctxt "#30052"
 msgid "\"Top Rated\" shows games rated at least (out of 10)"
+msgstr ""
+
+msgctxt "#30053"
+msgid "\"Recently Added\": number of games (the last N added)"
 msgstr ""

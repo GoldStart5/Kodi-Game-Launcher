@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Games importer 1.3.2:** "Recently Played" and "Recently Added" now each have their own setting for how many games they show (1 to 200), instead of one shared number.
 - **Games importer 1.3.1:** "Recently Played" and "Recently Added" now show exactly the last N games (N is one setting, 1 to 200; the "last days" setting is removed, so a limit of 1 shows only the last game you played). Changing a playlist setting rewrites the playlists automatically, and the update dialog shows the values used.
 - **Games importer 1.3.0:** new smart playlists built from what the IGDB scraper stores in your library: `Games - Tag - <tag>` (themes, game modes, perspectives), `Games - Studio - <studio>` (studios with at least 2 games, adjustable) and `Games - Top Rated` (rated 8/10 or more, best first, adjustable). Each can be turned off in the settings. New icon: the Game Launcher controller with a plus badge.
 - **PS2 Overlays 2.5.0:** supports the Xperience1080 skin (Kodi 19, 20 and 21 versions): the overlays are drawn inside the skin, above the backdrop and behind the menus and widgets.

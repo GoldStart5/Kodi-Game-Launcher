@@ -50,7 +50,7 @@ def xsp(name, rules, match='all', limit=None, order=None, direction='ascending')
     return '\n'.join(lines) + '\n'
 
 
-def build(root, markers, genres=None, limit=25, genre_lists=True, movies_list=True,
+def build(root, markers, genres=None, limit=25, added_limit=None, genre_lists=True, movies_list=True,
           series_list=None, tags=None, studios=None, top_rated=False, top_rating=8):
     """Return {playlist name: xml text}. markers: {folder: marker dict} of managed games."""
     base = ('path', 'contains', root_value(root))
@@ -60,7 +60,7 @@ def build(root, markers, genres=None, limit=25, genre_lists=True, movies_list=Tr
         PREFIX + 'Recently Played', [base, ('lastplayed', 'inthelast', ALL_TIME)],
         limit=limit, order='lastplayed', direction='descending')
     out[PREFIX + 'Recently Added'] = xsp(
-        PREFIX + 'Recently Added', [base], limit=limit, order='dateadded', direction='descending')
+        PREFIX + 'Recently Added', [base], limit=added_limit or limit, order='dateadded', direction='descending')
 
     by_store = {}
     for folder, m in markers.items():
@@ -169,7 +169,7 @@ def pick(counts, min_games=1, skip=()):
     return sorted((n for n, c in counts.items() if c >= min_games and n.casefold() not in skip), key=str.lower)
 
 
-def update(root, genre_lists=True, movies_list=True, limit=25, series_list=None,
+def update(root, genre_lists=True, movies_list=True, limit=25, added_limit=None, series_list=None,
            tag_lists=False, studio_lists=False, studio_min=2, top_rated=False, top_rating=8):
     markers = importer.read_markers(root)
     facets = library_facets(root) if (genre_lists or tag_lists or studio_lists) else {}
@@ -177,7 +177,7 @@ def update(root, genre_lists=True, movies_list=True, limit=25, series_list=None,
     stores = {m.get('store') or '' for m in markers.values()} | {'Steam', 'GOG', 'Epic Games', 'Folder'}
     tags = pick(facets.get('tag', {}), 1, stores) if tag_lists else []
     studios = pick(facets.get('studio', {}), max(1, studio_min)) if studio_lists else []
-    plist = build(root, markers, genres, limit, genre_lists, movies_list, series_list,
+    plist = build(root, markers, genres, limit, added_limit, genre_lists, movies_list, series_list,
                   tags, studios, top_rated, top_rating)
     return write(plist), len(genres), len(tags), len(studios)
 
@@ -212,7 +212,7 @@ def series_to_write(root):
 
 PLAYLIST_SETTINGS = ('genre_playlists', 'movies_playlist', 'series_playlists', 'series_min_games',
                      'tag_playlists', 'studio_playlists', 'studio_min_games', 'top_rated_playlist',
-                     'top_rated_min', 'playlist_limit')
+                     'top_rated_min', 'played_limit', 'added_limit')
 
 
 def settings_signature():
@@ -240,7 +240,8 @@ def update_from_settings(root):
         root,
         genre_lists=util.get_bool('genre_playlists', True),
         movies_list=util.get_bool('movies_playlist', True),
-        limit=max(1, util.get_int('playlist_limit', 25)),
+        limit=max(1, util.get_int('played_limit', 25)),
+        added_limit=max(1, util.get_int('added_limit', 25)),
         series_list=series_list,
         tag_lists=util.get_bool('tag_playlists', True),
         studio_lists=util.get_bool('studio_playlists', True),

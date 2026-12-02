@@ -120,11 +120,17 @@
           <constraints><minimum>1</minimum><step>1</step><maximum>10</maximum></constraints>
           <control type="edit" format="integer"><heading>30052</heading></control>
         </setting>
-        <setting id="playlist_limit" type="integer" label="30045" help="">
+        <setting id="played_limit" type="integer" label="30045" help="">
           <level>0</level>
           <default>25</default>
           <constraints><minimum>1</minimum><step>1</step><maximum>200</maximum></constraints>
           <control type="edit" format="integer"><heading>30045</heading></control>
+        </setting>
+        <setting id="added_limit" type="integer" label="30053" help="">
+          <level>0</level>
+          <default>25</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>200</maximum></constraints>
+          <control type="edit" format="integer"><heading>30053</heading></control>
         </setting>
       </group>
     </category>

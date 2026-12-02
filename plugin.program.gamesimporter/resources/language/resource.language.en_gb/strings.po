@@ -102,3 +102,23 @@ msgstr ""
 msgctxt "#30047"
 msgid "Games needed to make a series playlist"
 msgstr ""
+
+msgctxt "#30048"
+msgid "Tag playlists (themes, game modes and perspectives from the scraper)"
+msgstr ""
+
+msgctxt "#30049"
+msgid "Studio playlists (developer and publisher from the scraper)"
+msgstr ""
+
+msgctxt "#30050"
+msgid "Games needed to make a studio playlist"
+msgstr ""
+
+msgctxt "#30051"
+msgid "\"Top Rated\" playlist (best rated games first)"
+msgstr ""
+
+msgctxt "#30052"
+msgid "\"Top Rated\" shows games rated at least (out of 10)"
+msgstr ""

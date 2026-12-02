@@ -49,7 +49,7 @@ def xsp(name, rules, match='all', limit=None, order=None, direction='ascending')
 
 
 def build(root, markers, genres=None, days=30, limit=25, genre_lists=True, movies_list=True,
-          series_list=None):
+          series_list=None, tags=None, studios=None, top_rated=False, top_rating=8):
     """Return {playlist name: xml text}. markers: {folder: marker dict} of managed games."""
     base = ('path', 'contains', root_value(root))
     out = {}
@@ -84,6 +84,16 @@ def build(root, markers, genres=None, days=30, limit=25, genre_lists=True, movie
         for genre in (genres if genres else DEFAULT_GENRES):
             name = '%sGenre - %s' % (PREFIX, genre)
             out[name] = xsp(name, [base, ('genre', 'contains', genre)], order='sorttitle')
+    for tag in tags or []:
+        name = '%sTag - %s' % (PREFIX, tag)
+        out[name] = xsp(name, [base, ('tag', 'is', tag)], order='sorttitle')
+    for studio in studios or []:
+        name = '%sStudio - %s' % (PREFIX, studio)
+        out[name] = xsp(name, [base, ('studio', 'is', studio)], order='sorttitle')
+    if top_rated:
+        name = PREFIX + 'Top Rated'
+        out[name] = xsp(name, [base, ('rating', 'greaterthan', _num(top_rating) )],
+                        order='rating', direction='descending')
     if movies_list:
         out[MOVIES_NAME] = xsp(MOVIES_NAME, [('path', 'doesnotcontain', root_value(root))],
                                order='sorttitle')
@@ -122,28 +132,52 @@ def write(playlists, directory=None):
     return written, removed
 
 
-def library_genres(root):
-    """Genres of the games already in the Kodi library (via JSON-RPC), or []."""
+def _num(value):
+    return ('%g' % value)
+
+
+def library_facets(root):
+    """What the scraper stored for the games in the Kodi library (via JSON-RPC):
+    {'genre': {name: games}, 'tag': {...}, 'studio': {...}}. Empty dicts when there is nothing."""
     import json
     import xbmc
+    out = {'genre': {}, 'tag': {}, 'studio': {}}
     req = {'jsonrpc': '2.0', 'id': 1, 'method': 'VideoLibrary.GetMovies',
-           'params': {'properties': ['genre'],
+           'params': {'properties': ['genre', 'tag', 'studio'],
                       'filter': {'field': 'path', 'operator': 'contains', 'value': root_value(root)}}}
     try:
         res = json.loads(xbmc.executeJSONRPC(json.dumps(req)))
     except (ValueError, TypeError):
-        return []
-    found = set()
+        return out
     for movie in (res.get('result') or {}).get('movies') or []:
-        found.update(g for g in movie.get('genre', []) if isinstance(g, str) and g.strip())
-    return sorted(found, key=str.lower)
+        for key in out:
+            for v in {x.strip() for x in movie.get(key, []) if isinstance(x, str) and x.strip()}:
+                out[key][v] = out[key].get(v, 0) + 1
+    return out
 
 
-def update(root, genre_lists=True, movies_list=True, days=30, limit=25, series_list=None):
+def library_genres(root):
+    """Genres of the games already in the Kodi library, or []."""
+    return sorted(library_facets(root)['genre'], key=str.lower)
+
+
+def pick(counts, min_games=1, skip=()):
+    """Names that have at least min_games games, sorted, minus the ones in skip."""
+    skip = {s.casefold() for s in skip}
+    return sorted((n for n, c in counts.items() if c >= min_games and n.casefold() not in skip), key=str.lower)
+
+
+def update(root, genre_lists=True, movies_list=True, days=30, limit=25, series_list=None,
+           tag_lists=False, studio_lists=False, studio_min=2, top_rated=False, top_rating=8):
     markers = importer.read_markers(root)
-    genres = library_genres(root) if genre_lists else []
-    plist = build(root, markers, genres, days, limit, genre_lists, movies_list, series_list)
-    return write(plist), len(genres)
+    facets = library_facets(root) if (genre_lists or tag_lists or studio_lists) else {}
+    genres = pick(facets.get('genre', {})) if genre_lists else []
+    stores = {m.get('store') or '' for m in markers.values()} | {'Steam', 'GOG', 'Epic Games', 'Folder'}
+    tags = pick(facets.get('tag', {}), 1, stores) if tag_lists else []
+    studios = pick(facets.get('studio', {}), max(1, studio_min)) if studio_lists else []
+    plist = build(root, markers, genres, days, limit, genre_lists, movies_list, series_list,
+                  tags, studios, top_rated, top_rating)
+    return write(plist), len(genres), len(tags), len(studios)
 
 
 def series_entries(root):
@@ -175,13 +209,19 @@ def series_to_write(root):
 
 
 def update_from_settings(root):
-    """Write all playlists using the add-on settings. Returns ((written, removed), genres, series)."""
+    """Write all playlists using the add-on settings.
+    Returns ((written, removed), genres, series, tags, studios)."""
     series_list = series_to_write(root)
-    result, genres = update(
+    result, genres, tags, studios = update(
         root,
         genre_lists=util.get_bool('genre_playlists', True),
         movies_list=util.get_bool('movies_playlist', True),
         days=max(1, util.get_int('playlist_days', 30)),
         limit=max(1, util.get_int('playlist_limit', 25)),
-        series_list=series_list)
-    return result, genres, len(series_list)
+        series_list=series_list,
+        tag_lists=util.get_bool('tag_playlists', True),
+        studio_lists=util.get_bool('studio_playlists', True),
+        studio_min=util.get_int('studio_min_games', 2),
+        top_rated=util.get_bool('top_rated_playlist', True),
+        top_rating=min(10, max(1, util.get_int('top_rated_min', 8))))
+    return result, genres, len(series_list), tags, studios

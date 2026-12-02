@@ -93,6 +93,33 @@
           <constraints><minimum>2</minimum><step>1</step><maximum>10</maximum></constraints>
           <control type="edit" format="integer"><heading>30047</heading></control>
         </setting>
+        <setting id="tag_playlists" type="boolean" label="30048" help="">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="studio_playlists" type="boolean" label="30049" help="">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="studio_min_games" type="integer" label="30050" help="">
+          <level>0</level>
+          <default>2</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>20</maximum></constraints>
+          <control type="edit" format="integer"><heading>30050</heading></control>
+        </setting>
+        <setting id="top_rated_playlist" type="boolean" label="30051" help="">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="top_rated_min" type="integer" label="30052" help="">
+          <level>0</level>
+          <default>8</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>10</maximum></constraints>
+          <control type="edit" format="integer"><heading>30052</heading></control>
+        </setting>
         <setting id="playlist_days" type="integer" label="30044" help="">
           <level>0</level>
           <default>30</default>
@@ -102,7 +129,7 @@
         <setting id="playlist_limit" type="integer" label="30045" help="">
           <level>0</level>
           <default>25</default>
-          <constraints><minimum>5</minimum><step>5</step><maximum>200</maximum></constraints>
+          <constraints><minimum>1</minimum><step>1</step><maximum>200</maximum></constraints>
           <control type="edit" format="integer"><heading>30045</heading></control>
         </setting>
       </group>

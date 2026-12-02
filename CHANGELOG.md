@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Games importer 1.3.0:** new smart playlists built from what the IGDB scraper stores in your library: `Games - Tag - <tag>` (themes, game modes, perspectives), `Games - Studio - <studio>` (studios with at least 2 games, adjustable) and `Games - Top Rated` (rated 8/10 or more, best first, adjustable). Each can be turned off in the settings. The length of "Recently Played" and "Recently Added" can now go down to 1. New icon: the Game Launcher controller with a plus badge.
 - **PS2 Overlays 2.5.0:** supports the Xperience1080 skin (Kodi 19, 20 and 21 versions): the overlays are drawn inside the skin, above the backdrop and behind the menus and widgets.
 - **Games importer 1.2.0:** series playlists. Games with similar names (Tomb Raider, Assassin's Creed, Dark Souls...) are grouped automatically into `Games - Series - <name>` smart playlists. Obvious series are written automatically; doubtful ones are offered unticked in **Series playlists...** and your choices are remembered. Works on any game folder in the library folder, not only ones the add-on created.
 - **Games importer 1.1.2:** one-time fix for the library folder: if it was still the old 1.0.0 default (`C:\Games`, now the install folder), it is switched once to `C:\Game Library`, so Update smart playlists and Import use the right folder. A folder you choose yourself afterwards is never changed.

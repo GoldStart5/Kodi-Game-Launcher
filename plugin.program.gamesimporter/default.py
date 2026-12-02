@@ -49,7 +49,7 @@ def _ensure_root():
 
 def _update_playlists(root, quiet=False):
     try:
-        (written, removed), genres, nseries = playlists.update_from_settings(root)
+        (written, removed), genres, nseries, ntags, nstudios = playlists.update_from_settings(root)
     except OSError as exc:
         xbmcgui.Dialog().ok(NAME, 'Could not write the playlists:\n%s' % exc)
         return
@@ -57,9 +57,9 @@ def _update_playlists(root, quiet=False):
         extra = ('Genre lists use the %d genres found in your library.' % genres if genres
                  else 'Genre lists use the common game genres (your library has no games yet).')
         xbmcgui.Dialog().ok(NAME, '%d smart playlists written, %d old ones removed.\nLibrary folder: %s\n'
-                                  '%d series playlists. %s\n\n'
+                                  '%d series, %d tag and %d studio playlists. %s\n\n'
                                   'Find them in Videos > Playlists, or pick them for a menu item '
-                                  'or widget in your skin.' % (written, removed, root, nseries, extra))
+                                  'or widget in your skin.' % (written, removed, root, nseries, ntags, nstudios, extra))
 
 
 def review_series():

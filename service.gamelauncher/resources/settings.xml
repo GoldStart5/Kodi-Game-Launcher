@@ -3,13 +3,6 @@
   <section id="service.gamelauncher">
     <category id="general" label="30000">
       <group id="1">
-        <setting id="trigger_name" type="string" label="30001">
-          <level>0</level>
-          <default>play.avi</default>
-          <control type="edit" format="string">
-            <heading>30001</heading>
-          </control>
-        </setting>
         <setting id="launch_mode" type="integer" label="30002">
           <level>0</level>
           <default>0</default>

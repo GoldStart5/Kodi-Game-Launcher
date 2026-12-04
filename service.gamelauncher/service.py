@@ -2,7 +2,7 @@
 """Game Launcher service for Kodi (Windows).
 
 Watches the player. When the file being played is named like the trigger file
-(default: Play.avi) it:
+(always Play.avi) it:
   1. stops playback (or waits for the intro to finish, depending on settings),
   2. finds the .lnk in the same folder (prefers "<folder name>.lnk"),
   3. shows the game's fanart full screen while the game loads (artwork comes from
@@ -30,6 +30,7 @@ ACTION_PREVIOUS_MENU = 10
 ACTION_NAV_BACK = 92
 ACTION_STOP = 13
 
+TRIGGER_NAME = "play.avi"   # the file that starts a game (fixed; not a setting)
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 
 INTRO_LEAD = 0.35      # pause the intro this many seconds before its end (holds the last frame)
@@ -435,7 +436,7 @@ class GamePlayer(xbmc.Player):
     def _settings():
         a = xbmcaddon.Addon()
         return {
-            "trigger": (a.getSetting("trigger_name") or "play.avi").strip().lower(),
+            "trigger": TRIGGER_NAME,
             "mode": int(a.getSetting("launch_mode") or 0),
             "splash": a.getSetting("show_splash") != "false",
             "timeout": int(a.getSetting("splash_timeout") or 30),

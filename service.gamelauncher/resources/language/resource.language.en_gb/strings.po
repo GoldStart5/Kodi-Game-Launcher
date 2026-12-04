@@ -8,10 +8,6 @@ msgctxt "#30000"
 msgid "General"
 msgstr ""
 
-msgctxt "#30001"
-msgid "Trigger file name"
-msgstr ""
-
 msgctxt "#30002"
 msgid "Launch the game"
 msgstr ""

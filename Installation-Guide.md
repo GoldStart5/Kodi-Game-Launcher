@@ -82,7 +82,6 @@ Add the playlists to your home screen as menu items or widgets. How you do that 
 
 Open **Add-ons → My add-ons → Services → Game Launcher → Configure**.
 
-- **Trigger file name:** the file that starts a launch (default `Play.avi`).
 - **Launch the game:** immediately, or after the intro video finishes.
 - **Fanart splash:** shown while the game loads, with optional animation.
 - **Show splash before launching the game (seconds):** how long the splash shows before the game starts (1 to 7 seconds).

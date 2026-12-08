@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn UI Sounds 1.0.0 (new):** Xbox 360 NXE style navigation, select, context menu, notification and startup sounds. Choose it in Settings > Interface > Sound > UI sounds.
 - **Game Launcher 1.7.2:** the "Trigger file name" setting is removed. A game is always started by a file named `Play.avi`, the same name the Games importer creates, so the two add-ons can no longer disagree. If you changed the name before, rename your trigger files to `Play.avi`.
 - **Games importer 1.3.2:** "Recently Played" and "Recently Added" now each have their own setting for how many games they show (1 to 200), instead of one shared number.
 - **Games importer 1.3.1:** "Recently Played" and "Recently Added" now show exactly the last N games (N is one setting, 1 to 200; the "last days" setting is removed, so a limit of 1 shows only the last game you played). Changing a playlist setting rewrites the playlists automatically, and the update dialog shows the values used.

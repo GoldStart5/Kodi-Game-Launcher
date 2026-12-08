@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NXE Reborn UI sounds by GoldStart5 -->
+<sounds>
+  <actions>
+    <!-- Navigation -->
+    <action><name>up</name><file>act_up.wav</file></action>
+    <action><name>down</name><file>act_down.wav</file></action>
+    <action><name>left</name><file>act_leftright.wav</file></action>
+    <action><name>right</name><file>act_leftright.wav</file></action>
+    <action><name>pageup</name><file>act_pageupdown.wav</file></action>
+    <action><name>pagedown</name><file>act_pageupdown.wav</file></action>
+    <!-- Select / enter -->
+    <action><name>select</name><file>act_select.wav</file></action>
+    <action><name>enter</name><file>act_select.wav</file></action>
+  </actions>
+  <windows>
+    <window><name>contextmenu</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>notification</name><activate>win_notification_open.wav</activate><deactivate>win_notification_close.wav</deactivate></window>
+    <window><name>startup</name><activate>win_startup_open.wav</activate><deactivate></deactivate></window>
+  </windows>
+</sounds>

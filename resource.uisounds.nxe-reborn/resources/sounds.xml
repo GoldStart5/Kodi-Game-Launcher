@@ -12,6 +12,11 @@
     <!-- Select / enter -->
     <action><name>select</name><file>act_select.wav</file></action>
     <action><name>enter</name><file>act_select.wav</file></action>
+    <!-- Back -->
+    <action><name>back</name><file>act_back.wav</file></action>
+    <action><name>parentdir</name><file>act_back.wav</file></action>
+    <action><name>parentfolder</name><file>act_back.wav</file></action>
+    <action><name>previousmenu</name><file>act_back.wav</file></action>
   </actions>
   <windows>
     <window><name>contextmenu</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>

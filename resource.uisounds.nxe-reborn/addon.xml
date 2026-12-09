@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="resource.uisounds.nxe-reborn" version="1.0.0" name="NXE Reborn UI Sounds" provider-name="GoldStart5">
+<addon id="resource.uisounds.nxe-reborn" version="1.0.1" name="NXE Reborn UI Sounds" provider-name="GoldStart5">
   <requires>
     <import addon="kodi.resource" version="1.0.0"/>
   </requires>

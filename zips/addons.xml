@@ -410,6 +410,20 @@ v1.0.0
     </assets>
   </extension>
 </addon>
+<addon id="resource.uisounds.nxe-reborn" version="1.0.1" name="NXE Reborn UI Sounds" provider-name="GoldStart5">
+  <requires>
+    <import addon="kodi.resource" version="1.0.0"/>
+  </requires>
+  <extension point="kodi.resource.uisounds"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">NXE Reborn UI sounds</summary>
+    <description lang="en_GB">Xbox 360 NXE style navigation, menu, notification and startup sounds for Kodi.</description>
+    <platform>all</platform>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>
 <addon id="resource.uisounds.playstation2" version="1.0.0" name="Playstation 2 UI Sounds" provider-name="Monogravity">
   <requires>
     <import addon="kodi.resource" version="1.0.0"/>

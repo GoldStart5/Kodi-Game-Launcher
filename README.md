@@ -52,6 +52,7 @@ Games\
 | **Theme & Trailer Grabber** `plugin.program.ytgrabber` | *Optional.* Finds and downloads themes and trailers for your library with yt-dlp. |
 | **PS2 Overlays** `script.service.ps2overlays` | *Optional.* Adds transparent PlayStation 2 style animations to the Kodi home screen: a crystal clock and emblem, a 3D depth floor and an animated sparkles background. Supports the Arctic Zephyr Martian, Arctic Horizon 2 and Xperience1080 skins. |
 | **Video Background** `service.videobackground` | *Optional.* Plays an animated looping video behind the Kodi menus, and keeps Cinema Themes playing over it. |
+| **NXE Reborn** `skin.nxe` | *Optional.* An Xbox 360 "New Xbox Experience" dashboard style skin, built on **Arctic Fuse 3** by jurialmunkey (CC BY-NC-SA 4.0). It needs the Arctic Fuse 3 dependencies (Skin Variables, Texture Maker, TMDb Helper and some resource add-ons), which come from the **Jurialmunkey repository**, so install that repository first. |
 
 ## 🚀 Install
 

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+    <!-- Main -->
+    <color name="main_fg_100">ffededed</color>
+    <color name="main_fg_90">e7ededed</color>
+    <color name="main_fg_70">b3ededed</color>
+    <color name="main_fg_50">80ededed</color>
+    <color name="main_fg_30">4dededed</color>
+    <color name="main_fg_12">1fededed</color>
+    <color name="main_fg_06">0fededed</color>
+
+    <color name="main_bg_100">ff000000</color>
+    <color name="main_bg_90">e7000000</color>
+    <color name="main_bg_70">b3000000</color>
+    <color name="main_bg_50">80000000</color>
+    <color name="main_bg_30">4d000000</color>
+    <color name="main_bg_12">1f000000</color>
+
+    <color name="main_soft">4d4d4d4d</color>
+    <color name="main_hard">b34d4d4d</color>
+    <color name="main_back">ff4d4d4d</color>
+    <color name="main_logo">ffb3b3b3</color>
+
+    <!-- Dialogs -->
+    <color name="dialog_overlay">b3000008</color>
+
+    <color name="dialog_fg_100">ffededed</color>
+    <color name="dialog_fg_90">e7ededed</color>
+    <color name="dialog_fg_70">b3ededed</color>
+    <color name="dialog_fg_50">80ededed</color>
+    <color name="dialog_fg_30">4dededed</color>
+    <color name="dialog_fg_12">1fededed</color>
+    <color name="dialog_fg_06">0fededed</color>
+
+    <color name="dialog_bg_100">ff000000</color>
+    <color name="dialog_bg_90">e7000000</color>
+    <color name="dialog_bg_70">b3000000</color>
+    <color name="dialog_bg_50">80000000</color>
+    <color name="dialog_bg_30">4d000000</color>
+    <color name="dialog_bg_12">1f000000</color>
+
+    <!-- Overlay -->
+    <color name="overlay_soft">12ffffff</color>
+    <color name="overlay_hard">33ffffff</color>
+
+    <!-- Shadow -->
+    <color name="shadow_soft">1a000000</color>
+    <color name="shadow_hard">80000000</color>
+    <color name="shadow_full">c0000000</color>
+    <color name="shadow_back">e7000000</color>
+
+    <!-- Misc -->
+    <color name="yellow_star">d7ffcd3c</color>
+
+    <color name="rating_9">ff32a0ee</color>
+    <color name="rating_8">ff40b268</color>
+    <color name="rating_7">ffa4c05b</color>
+    <color name="rating_6">ffb8b252</color>
+    <color name="rating_5">ffc39c4d</color>
+    <color name="rating_4">ffce8748</color>
+    <color name="rating_3">ffe15343</color>
+
+    <!-- Info line captions with colour flags: HEVC cyan, channel dial green and channel bar yellow from the colour flags -->
+    <color name="infoline_date">ff22c0f0</color>
+    <color name="infoline_rating">ff9cd088</color>
+    <color name="infoline_runtime">ffead26e</color>
+
+</colors>

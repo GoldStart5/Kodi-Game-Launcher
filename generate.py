@@ -33,15 +33,15 @@ for d in sorted(os.listdir(".")):
                 z.write(p, p)  # zip root folder must equal the addon id
 
     # Kodi fetches icon/fanart from <datadir>/<id>/<path declared in <assets>>
-    for tag in ("icon", "fanart", "banner", "clearlogo"):
-        m = re.search(rf"<{tag}>([^<]+)</{tag}>", xml)
-        if m:
-            rel = m.group(1).strip()
-            src = os.path.join(d, rel)
-            if os.path.isfile(src):
-                target = os.path.join(dest, rel)
-                os.makedirs(os.path.dirname(target), exist_ok=True)
-                shutil.copyfile(src, target)
+    assets = []
+    for tag in ("icon", "fanart", "banner", "clearlogo", "screenshot"):
+        assets += re.findall(rf"<{tag}>([^<]+)</{tag}>", xml)
+    for rel in (a.strip() for a in assets):
+        src = os.path.join(d, rel)
+        if os.path.isfile(src):
+            target = os.path.join(dest, rel)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copyfile(src, target)
 
 # 2. The index lists EVERY zip in zips/<id>/ (oldest to newest), so Kodi's
 #    "Versions" dialog can offer older releases. Kodi installs/updates to the highest.

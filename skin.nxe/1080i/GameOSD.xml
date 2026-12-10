@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window>
+    <defaultcontrol always="true">8001</defaultcontrol>
+    <controls>
+        <include content="DialogCustom_Favourites">
+            <param name="id">8000</param>
+            <param name="header">$LOCALIZE[31335]</param>
+            <param name="details">$INFO[RetroPlayer.RichPresence,  •  ,]</param>
+            <param name="include_content">DialogCustom_GameOSD_Items</param>
+            <param name="include_list">DialogCustom_Settings_Grouplist</param>
+            <param name="resize">true</param>
+        </include>
+        <control type="group">
+            <visible>!Window.IsVisible(Custom_1118_Dialog_Settings.xml)</visible>
+            <include>GameOSD_PlayerBattery</include>
+        </control>
+    </controls>
+</window>

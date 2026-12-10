@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <!-- Basic View Constants -->
+    <constant name="view_pad">80</constant>
+    <constant name="-view_pad">-80</constant>
+    <constant name="view_top">180</constant>
+    <constant name="view_row">510</constant>
+
+    <constant name="view_offx">80</constant>
+    <constant name="-view_offx">-80</constant>
+    <constant name="view_bar">40</constant>
+    <constant name="view_osd_l">240</constant>  <!-- 80 -->
+    <constant name="view_osd_r">240</constant>  <!-- 360 -->
+
+    <!-- Settings Dialogs -->
+    <constant name="settings_category_w">400</constant>
+    <constant name="settings_radiobutton_text_w">760</constant>
+    <constant name="settings_slider_text_w">560</constant>
+
+    <!-- General Dialogs -->
+    <constant name="dialog_panelgroup_w">320</constant>
+
+    <constant name="dialog_main_button_w">520</constant>
+
+    <constant name="pvr_panelgroup_w">440</constant>
+
+
+    <!-- Icons -->
+    <constant name="icon_main_bordersize">-16</constant>
+    <constant name="icon_home_bordersize">-8</constant>
+    <constant name="icon_menu_bordersize">-8</constant>
+    <constant name="icon_item_bordersize">-4</constant>
+    <constant name="icon_default_bordersize">20</constant>
+
+    <!-- FlixArt -->
+    <constant name="flixart_size_w">1280</constant>
+    <constant name="flixart_size_h">720</constant>
+    <constant name="flixart_zoom_p">150</constant>
+
+    <!-- Info Dialogs -->
+    <constant name="infodialog_poster_w">560</constant>
+    <constant name="infodialog_poster_h">820</constant>
+    <constant name="infodialog_poster_item_w">600</constant>
+    <constant name="infodialog_poster_slide">-1200</constant>
+    <constant name="infodialog_artwork_start">1800</constant>
+    <constant name="infodialog_artwork_reverse_slide">1200</constant>
+    <constant name="infodialog_artwork_reverse_offset">-2400</constant>
+    <constant name="infodialog_artwork_wrap_offset">2400</constant>
+
+    <!-- View ItemLayouts -->
+    <constant name="view_poster_itemlayout_h">350</constant>
+    <constant name="view_poster_item_h">310</constant>
+    <constant name="view_poster_itemlayout_w">257.14</constant>
+    <constant name="view_poster_item_w">217.14</constant>
+    <constant name="view_poster_movement">6</constant>
+
+    <constant name="view_card_item_w">731.42</constant>
+    <constant name="view_card_itemlayout_w">771.42</constant>
+    <constant name="view_card_movement">4</constant>
+
+    <constant name="view_circle_itemlayout_w">360</constant>
+
+    <constant name="view_ranked_item_w">320</constant>
+
+    <!-- Shelf: 1 focused poster + 11 spines fill 1800 (257.14 + 11 x 140.26) -->
+    <constant name="view_shelf_itemlayout_w">140.26</constant>
+    <constant name="view_shelf_item_w">100.26</constant>
+    <constant name="view_shelf_movement">11</constant>
+
+    <!-- Gatefold: 2 items fill 1800 (217.14 poster + 642.86 landscape) -->
+    <constant name="view_gatefold_itemlayout_w">900</constant>
+    <constant name="view_gatefold_item_w">860</constant>
+    <constant name="view_gatefold_movement">1</constant>
+
+    <constant name="view_landscape_itemlayout_w">450</constant>
+    <constant name="view_landscape_item_w">410</constant>
+    <constant name="view_landscape_item_h">230.625</constant>
+    <constant name="view_landscape_movement">3</constant>
+
+    <constant name="view_board_itemlayout_w">600</constant>
+    <constant name="view_board_item_w">560</constant>
+    <constant name="view_board_movement">2</constant>
+
+    <constant name="view_listwall_itemlayout_w">613.33</constant>
+
+    <constant name="view_banner_itemlayout_w">1800</constant>
+    <constant name="view_banner_item_w">1760</constant>
+
+    <constant name="view_addonbrowser_itemlayout_w">670</constant>
+    <constant name="view_addonbrowser_item_w">630</constant>
+
+    <!-- View Info -->
+    <constant name="info_panel_w">1120</constant>
+    <constant name="info_title_w">640</constant>
+    <constant name="info_title_h">140</constant>
+    <constant name="info_title_logo_h">135</constant>
+    <constant name="info_tag_offset_y">-4</constant>
+
+    <!-- Widgets -->
+    <constant name="hub_spotlight_h">40</constant>
+
+    <!-- Info dialog widgets: the grouplist top is 40 lower to clip the row above; the unsuffixed bumper, label height and items top below take the 40 back -->
+    <constant name="widget_grouplist_t_recommendations">40</constant>
+    <constant name="widget_grouplist_b_recommendations">0</constant>
+
+    <constant name="widget_grouplist_t_detailed">940</constant> <!-- 940 -->
+    <constant name="widget_grouplist_b_detailed">-880</constant>
+
+
+    <constant name="widget_tbump_h_detailed">580</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
+    <constant name="widget_label_h_detailed">0</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
+    <constant name="widget_items_t_detailed">10</constant>  <!-- Widget position from top (10) [70] {70} -->
+    <!-- Negative twins of widget_items_t* are used by Widget_Categories as -$PARAM[widgettop], so they never appear by name -->
+    <constant name="-widget_items_t_detailed">-10</constant>
+
+    <!-- Simple hub: info dialog row spacing in a fullscreen grouplist, offset by the grouplist slide of -440 -->
+    <!-- The grouplist top is 40 lower to clip the row above; the bumper, label height and items top take the 40 back so rows keep their positions -->
+    <constant name="widget_grouplist_t_simple">480</constant>
+    <constant name="widget_grouplist_b_simple">-440</constant>
+    <constant name="widget_tbump_h_simple">600</constant>
+    <constant name="widget_label_h_simple">-20</constant>
+    <constant name="widget_items_t_simple">30</constant>
+    <constant name="-widget_items_t_simple">-30</constant>
+
+    <!-- Unsuffixed row spacing: the include defaults, used by the info dialog widgets -->
+    <constant name="widget_tbump_h">600</constant>  <!-- Bumper to address label top spacing (140) [200] [580] {640} -->
+    <constant name="widget_label_t">-580</constant>  <!-- Space from widget bottom to next widget label [-140] {-580} -->
+    <constant name="widget_label_h">-20</constant>  <!-- Space between label and widget (0) [-60] {-60} -->
+    <constant name="widget_items_t">30</constant>  <!-- Widget position from top (10) [70] {70} -->
+    <constant name="-widget_items_t">-30</constant>
+    <constant name="widget_items_h">1010</constant>  <!-- Widget position from bottom (570) [570] {1010} -->
+    <constant name="-widget_items_h">-1010</constant>
+    <constant name="widget_items_h_gallery">1450</constant>
+    <constant name="-widget_items_h_gallery">-1450</constant>
+
+    <!-- Keyboard -->
+    <constant name="keyboard_pad">10</constant>
+    <constant name="keyboard_spacebar_w">260</constant>
+    <constant name="keyboard_edit_w">1070</constant>
+    <constant name="keyboard_numeric">80</constant>
+    <constant name="keyboard_numeric_pad">10</constant>
+    <constant name="keyboard_numeric_height">80</constant>
+    <!-- <constant name="keyboard_numeric">122.5</constant> -->
+    <!-- <constant name="keyboard_numeric">112.5</constant> -->
+
+    <!-- Scrollbar -->
+    <constant name="scrollbar_w">10</constant>
+
+
+    <!-- OSD -->
+    <constant name="osd_itemgap">37</constant>
+    <constant name="-osd_itemgap">-37</constant>
+
+    <!-- OSD Stream Rows -->
+    <constant name="osd_streamrow_w">800</constant>
+    <constant name="osd_streamrow_h">80</constant>
+
+    <!-- Background Fadetime -->
+    <constant name="background_fadetime">400</constant>
+
+
+</includes>

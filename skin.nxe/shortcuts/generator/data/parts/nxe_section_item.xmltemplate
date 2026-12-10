@@ -1,0 +1,6 @@
+<item>
+    <label>$VAR[Hub_Label_{item_window}]</label>
+    <icon>$VAR[Home_Icon_{item_window}]</icon>
+    <property name="window">{item_window}</property>
+    <property name="boxmenu">{item_window}submenu</property>
+</item>

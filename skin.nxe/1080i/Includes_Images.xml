@@ -1,0 +1,821 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <variable name="Image_FlixArt_FullscreenInverse">
+        <value condition="$EXP[Exp_TMDbHelper_IsBlur]">special://skin/extras/diffuse/flixart/1920x1080/flixart_invert.png</value>
+        <value>special://skin/extras/diffuse/flixart/1920x1080/flixart_new_invert.png</value>
+    </variable>
+
+    <variable name="Image_GameAchievementType">
+        <value condition="!String.IsEmpty(ListItem.Property(achievement.win))">special://skin/extras/icons/trophy.png</value>
+        <value condition="!String.IsEmpty(ListItem.Property(achievement.progression))">special://skin/extras/icons/flag.png</value>
+    </variable>
+
+    <variable name="Image_GameAchievementEarned">
+        <value condition="!String.IsEmpty(ListItem.Property(achievement.earned))">special://skin/extras/icons/award.png</value>
+        <value>special://skin/extras/icons/lock.png</value>
+    </variable>
+
+    <variable name="Image_Overlay_Poster">
+        <value condition="!$EXP[Exp_TMDbHelper_IsData]">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Base_Icon)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.TMDb_Type),person)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Base_Icon)]</value>
+        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Base_Poster)]</value>
+    </variable>
+
+    <variable name="Image_StyledBackground_Path">
+        <value condition="![$EXP[Exp_Background_HasStylePack]]"></value>
+        <value>resource://resource.images.arctic.backgrounds.$INFO[Skin.String(Background.Style)]/</value>
+    </variable>
+
+    <variable name="Image_Weather_Fanart_Path">
+        <value condition="$EXP[Exp_Background_HasStylePack]">$VAR[Image_StyledBackground_Path]weather/</value>
+        <value>special://home/addons/resource.images.arctic.splash/resources/weather/ink/</value>
+    </variable>
+
+    <variable name="Image_SettingsBackground">
+        <value condition="Window.IsVisible(script-skinvariables-skinsettings-generated.xml)">$VAR[Image_StyledBackground_Path,,cutouts/skinsettings.png]</value>
+        <value condition="Window.IsVisible(interfacesettings)">$VAR[Image_StyledBackground_Path,,cutouts/interfacesettings.png]</value>
+        <value condition="Window.IsVisible(mediasettings)">$VAR[Image_StyledBackground_Path,,cutouts/mediasettings.png]</value>
+        <value condition="Window.IsVisible(playersettings)">$VAR[Image_StyledBackground_Path,,cutouts/playersettings.png]</value>
+        <value condition="Window.IsVisible(systemsettings)">$VAR[Image_StyledBackground_Path,,cutouts/systemsettings.png]</value>
+        <value condition="Window.IsVisible(servicesettings)">$VAR[Image_StyledBackground_Path,,cutouts/servicesettings.png]</value>
+        <value condition="Window.IsVisible(pvrsettings)">$VAR[Image_StyledBackground_Path,,cutouts/pvrsettings.png]</value>
+        <value condition="Window.IsVisible(gamesettings)">$VAR[Image_StyledBackground_Path,,cutouts/gamesettings.png]</value>
+        <value condition="Window.IsVisible(SettingsProfile.xml)">$VAR[Image_StyledBackground_Path,,cutouts/profiles.png]</value>
+        <value condition="Window.IsVisible(systeminfo)">$VAR[Image_StyledBackground_Path,,cutouts/systeminfo.png]</value>
+        <value condition="Window.IsVisible(filemanager)">$VAR[Image_StyledBackground_Path,,cutouts/filemanager.png]</value>
+        <value condition="Window.IsVisible(addonbrowser)">$VAR[Image_StyledBackground_Path,,cutouts/addonbrowser.png]</value>
+        <value condition="Window.IsVisible(eventlog)">$VAR[Image_StyledBackground_Path,,cutouts/eventlog.png]</value>
+        <value>$VAR[Image_StyledBackground_Path,,cutouts/settings.png]</value>
+    </variable>
+
+    <variable name="Image_GenreBackground">
+        <value condition="String.IsEqual(ListItem.Label,Action)">$VAR[Image_StyledBackground_Path,,genres/action.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Adventure)">$VAR[Image_StyledBackground_Path,,genres/adventure.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Action &amp; Adventure) | String.IsEqual(ListItem.Label,Action and Adventure)">$VAR[Image_StyledBackground_Path,,genres/action-adventure.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Animation)">$VAR[Image_StyledBackground_Path,,genres/animation.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Comedy)">$VAR[Image_StyledBackground_Path,,genres/comedy.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Crime)">$VAR[Image_StyledBackground_Path,,genres/crime.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Documentary)">$VAR[Image_StyledBackground_Path,,genres/documentary.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Drama)">$VAR[Image_StyledBackground_Path,,genres/drama.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Family)">$VAR[Image_StyledBackground_Path,,genres/family.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Fantasy)">$VAR[Image_StyledBackground_Path,,genres/fantasy.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,History)">$VAR[Image_StyledBackground_Path,,genres/history.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Horror)">$VAR[Image_StyledBackground_Path,,genres/horror.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Kids)">$VAR[Image_StyledBackground_Path,,genres/kids.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Music)">$VAR[Image_StyledBackground_Path,,genres/music.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Mystery)">$VAR[Image_StyledBackground_Path,,genres/mystery.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,News)">$VAR[Image_StyledBackground_Path,,genres/news.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Reality)">$VAR[Image_StyledBackground_Path,,genres/reality.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Romance)">$VAR[Image_StyledBackground_Path,,genres/romance.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Science Fiction) | String.IsEqual(ListItem.Label,Sci-Fi)">$VAR[Image_StyledBackground_Path,,genres/science-fiction.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Sci-Fi &amp; Fantasy) | String.IsEqual(ListItem.Label,Science Fiction &amp; Fantasy)">$VAR[Image_StyledBackground_Path,,genres/sci-fi-fantasy.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Soap)">$VAR[Image_StyledBackground_Path,,genres/soap.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Talk)">$VAR[Image_StyledBackground_Path,,genres/talk.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Thriller)">$VAR[Image_StyledBackground_Path,,genres/thriller.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,TV Movie)">$VAR[Image_StyledBackground_Path,,genres/tv-movie.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,War)">$VAR[Image_StyledBackground_Path,,genres/war.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,War &amp; Politics) | String.IsEqual(ListItem.Label,War and Politics)">$VAR[Image_StyledBackground_Path,,genres/war-politics.jpg]</value>
+        <value condition="String.IsEqual(ListItem.Label,Western)">$VAR[Image_StyledBackground_Path,,genres/western.jpg]</value>
+        <value>$VAR[Image_StyledBackground_Path,,content/genres.jpg]</value>
+    </variable>
+
+    <variable name="Image_Blur_Fallback">
+
+        <value condition="![$EXP[Exp_Background_HasStylePack]]">$VAR[Image_SimpleBackground]</value>
+
+        <value condition="$EXP[Exp_IsGenre] | Container.Content(genres)">$VAR[Image_GenreBackground]</value>
+
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Icon,DefaultRecentlyAddedMovies.png) | String.IsEqual(ListItem.Label,$LOCALIZE[20386])]">$VAR[Image_StyledBackground_Path,,content/recentlyaddedmovies.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Icon,DefaultRecentlyAddedEpisodes.png) | String.IsEqual(ListItem.Label,$LOCALIZE[20387])]">$VAR[Image_StyledBackground_Path,,content/recentlyaddedtvshows.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Icon,DefaultInProgressShows.png)">$VAR[Image_StyledBackground_Path,,content/inprogresstvshows.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[575])">$VAR[Image_StyledBackground_Path,,content/inprogressmovies.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Icon,DefaultMusicTop100.png) | String.IsEqual(ListItem.Icon,DefaultMusicTop100Albums.png) | String.IsEqual(ListItem.Icon,DefaultMusicTop100Songs.png) | String.IsEqual(ListItem.Label,$LOCALIZE[271]) | String.IsEqual(ListItem.Label,$LOCALIZE[10504]) | String.IsEqual(ListItem.Label,$LOCALIZE[10505])]">$VAR[Image_StyledBackground_Path,,content/top100.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Icon,DefaultMusicRecentlyAdded.png) | String.IsEqual(ListItem.Label,$LOCALIZE[359])]">$VAR[Image_StyledBackground_Path,,content/recentlyaddedalbums.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Icon,DefaultMusicRecentlyPlayed.png) | String.IsEqual(ListItem.Label,$LOCALIZE[517])]">$VAR[Image_StyledBackground_Path,,content/recentlyplayedalbums.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Icon,DefaultMusicCompilations.png) | String.IsEqual(ListItem.Label,$LOCALIZE[521])]">$VAR[Image_StyledBackground_Path,,content/compilations.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[1050])">$VAR[Image_StyledBackground_Path,,content/singles.jpg]</value>
+
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[135])">$VAR[Image_StyledBackground_Path,,content/genres.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20388])">$VAR[Image_StyledBackground_Path,,content/studios.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[344])">$VAR[Image_StyledBackground_Path,,content/actors.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20348])">$VAR[Image_StyledBackground_Path,,content/directors.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[652])">$VAR[Image_StyledBackground_Path,,content/years.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20459])">$VAR[Image_StyledBackground_Path,,content/tags.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20451])">$VAR[Image_StyledBackground_Path,,content/countries.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[40000])">$VAR[Image_StyledBackground_Path,,content/versions.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[342])">$VAR[Image_StyledBackground_Path,,content/movies.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20343])">$VAR[Image_StyledBackground_Path,,content/tvshows.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20434])">$VAR[Image_StyledBackground_Path,,content/sets.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[20389])">$VAR[Image_StyledBackground_Path,,content/musicvideos.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[133])">$VAR[Image_StyledBackground_Path,,content/artists.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[132])">$VAR[Image_StyledBackground_Path,,content/albums.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[134])">$VAR[Image_StyledBackground_Path,,content/songs.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[29994])">$VAR[Image_StyledBackground_Path,,content/roles.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[136])">$VAR[Image_StyledBackground_Path,,content/playlists.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[744])">$VAR[Image_StyledBackground_Path,,content/files.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Label,$LOCALIZE[39031])">$VAR[Image_StyledBackground_Path,,content/sources.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + [String.IsEqual(ListItem.Label,$LOCALIZE[1037]) | String.IsEqual(ListItem.Label,$LOCALIZE[1038])]">$VAR[Image_StyledBackground_Path,,content/addons.jpg]</value>
+
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Icon,DefaultMovieTitle.png)">$VAR[Image_StyledBackground_Path,,content/movies.jpg]</value>
+        <value condition="String.IsEmpty(ListItem.DBType) + String.IsEqual(ListItem.Icon,DefaultTVShowTitle.png)">$VAR[Image_StyledBackground_Path,,content/tvshows.jpg]</value>
+
+        <value condition="Container.Content(studios)">$VAR[Image_StyledBackground_Path,,content/studios.jpg]</value>
+        <value condition="Container.Content(actors)">$VAR[Image_StyledBackground_Path,,content/actors.jpg]</value>
+        <value condition="Container.Content(directors)">$VAR[Image_StyledBackground_Path,,content/directors.jpg]</value>
+        <value condition="Container.Content(years)">$VAR[Image_StyledBackground_Path,,content/years.jpg]</value>
+        <value condition="Container.Content(tags)">$VAR[Image_StyledBackground_Path,,content/tags.jpg]</value>
+        <value condition="Container.Content(countries)">$VAR[Image_StyledBackground_Path,,content/countries.jpg]</value>
+        <value condition="Container.Content(videoversions)">$VAR[Image_StyledBackground_Path,,content/versions.jpg]</value>
+        <value condition="Container.Content(movies)">$VAR[Image_StyledBackground_Path,,content/movies.jpg]</value>
+        <value condition="Container.Content(tvshows)">$VAR[Image_StyledBackground_Path,,content/tvshows.jpg]</value>
+        <value condition="Container.Content(seasons)">$VAR[Image_StyledBackground_Path,,content/seasons.jpg]</value>
+        <value condition="Container.Content(episodes)">$VAR[Image_StyledBackground_Path,,content/episodes.jpg]</value>
+        <value condition="Container.Content(sets)">$VAR[Image_StyledBackground_Path,,content/sets.jpg]</value>
+        <value condition="Container.Content(musicvideos)">$VAR[Image_StyledBackground_Path,,content/musicvideos.jpg]</value>
+        <value condition="Container.Content(artists)">$VAR[Image_StyledBackground_Path,,content/artists.jpg]</value>
+        <value condition="Container.Content(albums)">$VAR[Image_StyledBackground_Path,,content/albums.jpg]</value>
+        <value condition="Container.Content(songs)">$VAR[Image_StyledBackground_Path,,content/songs.jpg]</value>
+        <value condition="Container.Content(playlists)">$VAR[Image_StyledBackground_Path,,content/playlists.jpg]</value>
+        <value condition="Container.Content(files)">$VAR[Image_StyledBackground_Path,,content/files.jpg]</value>
+        <value condition="Container.Content(sources)">$VAR[Image_StyledBackground_Path,,content/sources.jpg]</value>
+        <value condition="Container.Content(addons)">$VAR[Image_StyledBackground_Path,,content/addons.jpg]</value>
+        <value condition="Container.Content(plugins)">$VAR[Image_StyledBackground_Path,,content/plugins.jpg]</value>
+        <value condition="Container.Content(games)">$VAR[Image_StyledBackground_Path,,content/games.jpg]</value>
+        <value condition="Container.Content(images)">$VAR[Image_StyledBackground_Path,,content/images.jpg]</value>
+        <value condition="Container.Content(mixed)">$VAR[Image_StyledBackground_Path,,content/mixed.jpg]</value>
+        <value condition="Container.Content(videos)">$VAR[Image_StyledBackground_Path,,content/videos.jpg]</value>
+        <value condition="Container.Content(recordings)">$VAR[Image_StyledBackground_Path,,content/recordings.jpg]</value>
+        <value condition="Container.Content(roles)">$VAR[Image_StyledBackground_Path,,content/roles.jpg]</value>
+        <value condition="Container.Content(videoassets)">$VAR[Image_StyledBackground_Path,,content/videoassets.jpg]</value>
+        <value condition="Container.Content(videoextras)">$VAR[Image_StyledBackground_Path,,content/videoextras.jpg]</value>
+        <value condition="Container.Content(livetv)">$VAR[Image_StyledBackground_Path,,content/livetv.jpg]</value>
+
+        <value condition="Window.IsVisible(MyVideoNav.xml)">$VAR[Image_StyledBackground_Path,,content/videoassets.jpg]</value>
+        <value condition="Window.IsVisible(MyMusicNav.xml)">$VAR[Image_StyledBackground_Path,,content/artists.jpg]</value>
+        <value condition="Window.IsVisible(MyPics.xml)">$VAR[Image_StyledBackground_Path,,content/images.jpg]</value>
+        <value condition="Window.IsVisible(MyPrograms.xml)">$VAR[Image_StyledBackground_Path,,content/plugins.jpg]</value>
+        <value condition="Window.IsVisible(MyGames.xml)">$VAR[Image_StyledBackground_Path,,content/games.jpg]</value>
+        <value condition="Window.IsVisible(MyPlaylist.xml)">$VAR[Image_StyledBackground_Path,,content/playlists.jpg]</value>
+
+        <value>$VAR[Image_SimpleBackground]</value>
+    </variable>
+
+    <variable name="Image_OSD_SkipPrev">
+        <value condition="!String.IsEmpty(Player.Chapter) + !String.IsEqual(Player.Chapter,00) + !String.IsEmpty(Player.ChapterCount) + !String.IsEqual(Player.ChapterCount,00) + !String.IsEqual(Player.Chapter,01)">special://skin/extras/icons/backward-fast.png</value>
+        <value condition="Integer.IsGreater(VideoPlayer.PlaylistPosition,1) + Integer.IsGreater(VideoPlayer.PlaylistLength,1)">special://skin/extras/icons/backward-step.png</value>
+        <value condition="Integer.IsLess(Player.Time(mins),10)">special://skin/extras/icons/backward-step.png</value>
+        <value>special://skin/extras/icons/backward-jump.png</value>
+    </variable>
+
+    <variable name="Image_OSD_SkipNext">
+        <value condition="!String.IsEmpty(Player.Chapter) + !String.IsEqual(Player.Chapter,00) + !String.IsEmpty(Player.ChapterCount) + !String.IsEqual(Player.ChapterCount,00) + !String.IsEqual(Player.Chapter,Player.ChapterCount)">special://skin/extras/icons/forward-fast.png</value>
+        <value condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">special://skin/extras/icons/forward-step.png</value>
+        <value condition="Integer.IsLess(Player.TimeRemaining(mins),10)">special://skin/extras/icons/forward-step.png</value>
+        <value>special://skin/extras/icons/forward-jump.png</value>
+    </variable>
+
+    <variable name="Image_1114_Poster">
+        <value condition="$EXP[Exp_DialogCustomPlot_List_HasFocus] + String.IsEqual(Container.ListItem.Property(tmdb_type),person)">$INFO[Container.ListItem.Art(thumb)]</value>
+        <value condition="$EXP[Exp_DialogCustomPlot_List_HasFocus]">$INFO[Container.ListItem.Art(poster)]</value>
+        <value>$INFO[Window.Property(poster)]</value>
+    </variable>
+
+    <variable name="Image_1120_Poster">
+        <value condition="!String.IsEmpty(Container(7100).ListItem.Icon)">$INFO[Container(7100).ListItem.Icon]</value>
+        <value>$INFO[Window.Property(crew_poster)]</value>
+    </variable>
+
+    <variable name="Image_1114_Icon">
+        <value condition="$EXP[Exp_DialogCustomPlot_List_HasFocus]">$INFO[Container.ListItem.Icon]</value>
+        <value>$INFO[Window.Property(icon)]</value>
+    </variable>
+
+    <variable name="Image_1114_Clearlogo">
+        <value condition="$EXP[Exp_DialogCustomPlot_List_HasFocus]">$INFO[Container.ListItem.Art(clearlogo)]</value>
+        <value>$INFO[Window.Property(clearlogo)]</value>
+    </variable>
+
+    <variable name="Image_VolumeIcon">
+        <value condition="Player.Muted">special://skin/extras/icons/volume-xmark.png</value>
+        <value>special://skin/extras/icons/volume-low.png</value>
+    </variable>
+
+    <variable name="Image_Reviews">
+        <value condition="!String.IsEmpty(ListItem.Property(special_icon))">$INFO[ListItem.Property(special_icon)]</value>
+        <value>special://skin/extras/icons/comment.png</value>
+    </variable>
+
+    <variable name="Image_Settings_Level">
+        <value condition="String.IsEqual(Control.GetLabel(20),$LOCALIZE[10039])">special://skin/extras/icons/settings-expert.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(20),$LOCALIZE[10038])">special://skin/extras/icons/settings-advanced.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(20),$LOCALIZE[10037])">special://skin/extras/icons/settings-standard.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(20),$LOCALIZE[10036])">special://skin/extras/icons/settings-basic.png</value>
+    </variable>
+
+
+    <expression name="Exp_ListItem_IsPerson">[String.IsEqual(ListItem.DBType,actor) | String.IsEqual(ListItem.DBType,director) | String.IsEqual(ListItem.Property(tmdb_type),person)]</expression>
+
+    <!-- Generic tile icon: keeps a specific icon and replaces the plain folder with one for the item's type -->
+    <variable name="Image_Generic_Icon">
+        <value condition="!String.IsEmpty(ListItem.Icon) + !String.IsEqual(ListItem.Icon,DefaultFolder.png)">$INFO[ListItem.Icon]</value>
+        <value condition="String.IsEqual(ListItem.DBType,director)">DefaultDirector.png</value>
+        <value condition="$EXP[Exp_ListItem_IsPerson]">DefaultActor.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,artist)">DefaultArtist.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,album)">DefaultAlbumCover.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,song)">DefaultMusicSongs.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,musicvideo)">DefaultMusicVideos.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie)">DefaultMovies.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,set)">DefaultSets.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)">DefaultTVShows.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,tag)">DefaultTags.png</value>
+        <value condition="String.IsEqual(ListItem.DBType,year)">DefaultYear.png</value>
+        <value>DefaultFolder.png</value>
+    </variable>
+
+    <variable name="Image_Widget_Style">
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Landscape)">special://skin/extras/icons/view-landscape.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Square)">special://skin/extras/icons/view-square.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Board)">special://skin/extras/icons/window-maximize-regular.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Flyer)">special://skin/extras/icons/window-maximize-regular.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Circle)">special://skin/extras/icons/view-circle.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Poster)">special://skin/extras/icons/view-poster.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Banner)">special://skin/extras/icons/window-maximize-regular.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Card)">special://skin/extras/icons/window-maximize-regular.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Ranked)">special://skin/extras/icons/view-poster.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Stack)">special://skin/extras/icons/view-poster.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Disc)">special://skin/extras/icons/view-circle.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Shelf)">special://skin/extras/icons/lines-leaning.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Timeline)">special://skin/extras/icons/timeline.png</value>
+        <value condition="String.IsEqual(ListItem.Property(widget_style),Gatefold)">special://skin/extras/icons/book-open.png</value>
+        <value>special://skin/extras/icons/window-maximize-regular.png</value>
+    </variable>
+
+    <variable name="Image_VideoVersion_Poster">
+        <value condition="Control.IsVisible(50) + !String.IsEmpty(Container(50).ListItem.Art(poster))">$INFO[Container(50).ListItem.Art(poster)]</value>
+        <value condition="Control.IsVisible(6) + !String.IsEmpty(Container(6).ListItem.Art(poster))">$INFO[Container(6).ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(Window.Property(poster))">$INFO[Window.Property(poster)]</value>
+    </variable>
+
+    <variable name="Image_ButtonMenu_NowPlayingThumb">
+        <value condition="!String.IsEmpty(Pvr.EPGEventIcon)">$INFO[Pvr.EPGEventIcon]</value>
+        <value condition="!String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
+        <value condition="!String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty(Player.Art(thumb))">$INFO[Player.Art(thumb)]</value>
+        <value>$VAR[Image_ProfileThumb]</value>
+    </variable>
+
+    <variable name="Image_OSD_Landscape">
+        <value condition="!String.IsEmpty(Pvr.EPGEventIcon)">$INFO[Pvr.EPGEventIcon]</value>
+        <value condition="!String.IsEmpty(Player.Art(thumb)) + PVR.IsPlayingRecording">$INFO[Player.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Art(landscape))">$INFO[VideoPlayer.Art(landscape)]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Art(tvshow.landscape))">$INFO[VideoPlayer.Art(tvshow.landscape)]</value>
+        <value condition="!String.IsEmpty(Player.Art(landscape))">$INFO[Player.Art(landscape)]</value>
+        <value condition="!String.IsEmpty(Player.Art(tvshow.landscape))">$INFO[Player.Art(tvshow.landscape)]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Art(fanart))">$INFO[VideoPlayer.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Art(tvshow.fanart))">$INFO[VideoPlayer.Art(tvshow.fanart)]</value>
+        <value condition="!String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(Player.Art(tvshow.fanart))">$INFO[Player.Art(tvshow.fanart)]</value>
+        <value>$INFO[Player.Art(icon)]</value>
+    </variable>
+
+    <variable name="Image_LandscapeOnly_Container">
+        <value condition="[String.IsEqual(Container.ListItem.DBType,episode) | String.IsEqual(Container.ListItem.DBType,video) | String.IsEqual(Container.ListItem.DBType,musicvideo)] + !String.IsEmpty(Container.ListItem.Art(thumb)) + !String.IsEqual(Container.ListItem.Icon,Container.ListItem.Art(fanart)) + !String.IsEqual(Container.ListItem.Icon,OverlaySpoiler.png) + !String.IsEqual(Container.ListItem.Art(thumb),Container.ListItem.Art(poster)) + !String.IsEqual(Container.ListItem.Art(thumb),Container.ListItem.Art(tvshow.poster))">$INFO[Container.ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Art(landscape)) + !Skin.HasSetting(DisableLandscapeArt)">$INFO[Container.ListItem.Art(landscape)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Art(season.landscape)) + !Skin.HasSetting(DisableLandscapeArt)">$INFO[Container.ListItem.Art(season.landscape)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Art(tvshow.landscape)) + !Skin.HasSetting(DisableLandscapeArt)">$INFO[Container.ListItem.Art(tvshow.landscape)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(Container.ListItem.Art(tvshow.fanart))">$INFO[Container.ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+
+    <variable name="Image_AddonStatus">
+        <value condition="!String.IsEmpty(ListItem.AddonBroken)">indicator/broken.png</value>
+        <value condition="ListItem.Property(addon.orphaned)">indicator/orphaned.png</value>
+        <value condition="ListItem.Property(addon.downloading)">indicator/download.png</value>
+        <value condition="ListItem.Property(addon.isinstalled) + !ListItem.Property(addon.isenabled)">indicator/disabled.png</value>
+        <value condition="ListItem.Property(addon.hasupdate)">indicator/update.png</value>
+        <value condition="ListItem.Property(addon.isinstalled)">indicator/library.png</value>
+    </variable>
+
+    <variable name="Image_ProfileIcon">
+        <value condition="!String.IsEqual(ListItem.Icon,DefaultUser.png) + !String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+        <value>$INFO[ListItem.CurrentItem,special://skin/extras/profiles/Mountains (,).jpg]</value>
+    </variable>
+
+    <variable name="Image_ProfileThumb">
+        <value condition="!String.IsEmpty(Skin.String(SkinVariables.SkinUser.Icon))">$INFO[Skin.String(SkinVariables.SkinUser.Icon)]</value>
+        <value condition="!String.IsEmpty(Skin.String(SkinVariables.SkinUser.Name)) + !String.IsEmpty(Window(Home).Property(System.ProfileNumber))">$INFO[Window(Home).Property(System.ProfileNumber),special://skin/extras/profiles/Mountains (,).jpg]</value>
+        <value condition="!String.IsEqual(System.ProfileThumb,DefaultUser.png) + !String.IsEmpty(System.ProfileThumb)">$INFO[System.ProfileThumb]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(System.ProfileNumber))">$INFO[Window(Home).Property(System.ProfileNumber),special://skin/extras/profiles/Mountains (,).jpg]</value>
+        <value>special://skin/extras/profiles/Mountains (1).jpg</value>
+    </variable>
+
+    <variable name="Image_Player_Status">
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value>flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+    </variable>
+
+    <variable name="Image_ListItem_Status">
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Returning Series)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Post Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Ended)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),In Production)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Status),Planned)">flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+        <value>flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+    </variable>
+
+    <variable name="Image_C7000_Status">
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Canceled)">flags/$VAR[Color_Directory]/status/calendar-xmark.png</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Ended) | String.IsEqual(Container(7000).ListItem.Status,Released)">flags/$VAR[Color_Directory]/status/calendar-check.png</value>
+        <value>flags/$VAR[Color_Directory]/status/calendar-day.png</value>
+    </variable>
+
+    <variable name="Image_SimpleDialogBackground">
+        <value condition="Skin.String(Background.DialogImage,Blue)">special://skin/extras/backgrounds/dialogs/blue_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Purple)">special://skin/extras/backgrounds/dialogs/purple_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Pink)">special://skin/extras/backgrounds/dialogs/pink_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Green)">special://skin/extras/backgrounds/dialogs/green_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Slate)">special://skin/extras/backgrounds/dialogs/slate_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Blush)">special://skin/extras/backgrounds/dialogs/blush_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Coal)">special://skin/extras/backgrounds/dialogs/coal_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Chalk)">special://skin/extras/backgrounds/dialogs/chalk_blur.png</value>
+        <value condition="Skin.String(Background.DialogImage,Onyx)">special://skin/extras/backgrounds/dialogs/onyx_blur.png</value>
+        <value>special://skin/extras/backgrounds/dialogs/classic_blur.png</value>
+    </variable>
+
+    <variable name="Image_SimpleBackground">
+        <value condition="Skin.String(Background.Image,special://skin/extras/backgrounds/pink_blur.jpg)">special://skin/extras/backgrounds/blur/pink_blur.jpg</value>
+        <value condition="!String.IsEmpty(Skin.String(Background.Image))">$INFO[Skin.String(Background.Image)]</value>
+        <value>special://skin/extras/backgrounds/blur/purple_blur.jpg</value>
+    </variable>
+
+    <variable name="Image_OSD_Poster">
+        <value condition="!String.IsEmpty(VideoPlayer.Art(poster))">$INFO[VideoPlayer.Art(poster)]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Art(tvshow.poster))">$INFO[VideoPlayer.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
+        <value condition="!String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
+    </variable>
+
+    <variable name="Image_OSD_7000_Poster">
+        <value condition="!String.IsEmpty(Container(7000).ListItem.Art(poster))">$INFO[Container(7000).ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(Container(7000).ListItem.Art(tvshow.poster))">$INFO[Container(7000).ListItem.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty(Container(7000).ListItem.Icon)">$INFO[Container(7000).ListItem.Icon]</value>
+    </variable>
+
+    <variable name="Image_Current_Background">
+        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(TMDbHelper.SimpleBackground.BlurImage)]</value>
+        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage)]</value>
+    </variable>
+
+    <variable name="Image_Background">
+        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(TMDbHelper.SimpleBackground.BlurImage)]</value>
+        <value condition="!String.IsEmpty(Window.Property(TMDbHelper.ListItem.BlurImage))">$INFO[Window.Property(TMDbHelper.ListItem.BlurImage)]</value>
+        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage)]</value>
+    </variable>
+
+    <variable name="Image_Foreground_NoService">
+        <value condition="!String.IsEmpty(Container.ListItem.Art(fanart))">$INFO[Container.ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),301)">$INFO[Container(301).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),501)">$INFO[Container(501).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),502)">$INFO[Container(502).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),503)">$INFO[Container(503).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),504)">$INFO[Container(504).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),505)">$INFO[Container(505).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),506)">$INFO[Container(506).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),507)">$INFO[Container(507).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),508)">$INFO[Container(508).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),509)">$INFO[Container(509).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),510)">$INFO[Container(510).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),511)">$INFO[Container(511).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),512)">$INFO[Container(512).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),513)">$INFO[Container(513).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),514)">$INFO[Container(514).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),515)">$INFO[Container(515).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),516)">$INFO[Container(516).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),517)">$INFO[Container(517).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),518)">$INFO[Container(518).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),519)">$INFO[Container(519).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),520)">$INFO[Container(520).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),521)">$INFO[Container(521).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),522)">$INFO[Container(522).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),523)">$INFO[Container(523).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),524)">$INFO[Container(524).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),525)">$INFO[Container(525).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),526)">$INFO[Container(526).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),527)">$INFO[Container(527).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),528)">$INFO[Container(528).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),529)">$INFO[Container(529).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),530)">$INFO[Container(530).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),531)">$INFO[Container(531).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),532)">$INFO[Container(532).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),533)">$INFO[Container(533).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),534)">$INFO[Container(534).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),535)">$INFO[Container(535).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),536)">$INFO[Container(536).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),537)">$INFO[Container(537).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),538)">$INFO[Container(538).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),539)">$INFO[Container(539).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),540)">$INFO[Container(540).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),541)">$INFO[Container(541).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),542)">$INFO[Container(542).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),543)">$INFO[Container(543).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),544)">$INFO[Container(544).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),545)">$INFO[Container(545).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),546)">$INFO[Container(546).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),547)">$INFO[Container(547).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),548)">$INFO[Container(548).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),549)">$INFO[Container(549).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),550)">$INFO[Container(550).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),560)">$INFO[Container(560).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),561)">$INFO[Container(561).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),562)">$INFO[Container(562).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),563)">$INFO[Container(563).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),564)">$INFO[Container(564).ListItem.Art(fanart)]</value>
+        <value condition="Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),566)">$INFO[Container(566).ListItem.Art(fanart)]</value>
+    </variable>
+
+    <variable name="Image_Foreground">
+        <value condition="$EXP[Exp_BackgroundArtwork_IsSimple]">$INFO[Window(Home).Property(TMDbHelper.SimpleBackground.BlurImage.Original)]</value>
+        <value condition="!$EXP[Exp_TMDbHelper_IsBlur]">$VAR[Image_Foreground_NoService]</value>
+        <value condition="!String.IsEmpty(Window.Property(TMDbHelper.ListItem.BlurImage.Original))">$INFO[Window.Property(TMDbHelper.ListItem.BlurImage.Original)]</value>
+        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.BlurImage.Original)]</value>
+    </variable>
+
+    <variable name="Image_OtherIcon">
+        <value condition="$EXP[Exp_IsStudio]">$INFO[ListItem.Label,resource://resource.images.studios.white/,.png]</value>
+        <value condition="$EXP[Exp_IsCountry]">$INFO[ListItem.Label,resource://resource.images.moviecountryicons.maps/,.png]</value>
+    </variable>
+
+    <variable name="Image_DialogInfo_Fanart">
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value>special://skin/media/fallback/no-results-landscape.png</value>
+    </variable>
+
+
+    <variable name="Image_ResourceIcon">
+        <value condition="$EXP[Exp_IsGenre]">$VAR[Image_GenreIcon]</value>
+        <value>$VAR[Image_OtherIcon]</value>
+    </variable>
+
+    <variable name="Image_StartUp">
+        <value condition="$EXP[Exp_StartUp_CustomImage]">$INFO[Skin.String(Startup.ImageFolder)]</value>
+        <!-- The built-in splash is composited by Background_StartUp_Layered. -->
+        <value>$VAR[Image_StartUp_Layer_Sky]</value>
+    </variable>
+
+    <!-- Calendar-month seasons; the selected Kodi region determines the hemisphere. -->
+    <variable name="Image_StartUp_Season">
+        <value condition="$EXP[Exp_StartUp_Season_spring]">spring</value>
+        <value condition="$EXP[Exp_StartUp_Season_summer]">summer</value>
+        <value condition="$EXP[Exp_StartUp_Season_autumn]">autumn</value>
+        <value>winter</value>
+    </variable>
+
+    <!-- System.Time conditions use local 24-hour time regardless of the clock display format. -->
+    <variable name="Image_StartUp_Hour">
+        <value condition="System.Time(00:00,01:00)">0000</value>
+        <value condition="System.Time(01:00,02:00)">0100</value>
+        <value condition="System.Time(02:00,03:00)">0200</value>
+        <value condition="System.Time(03:00,04:00)">0300</value>
+        <value condition="System.Time(04:00,05:00)">0400</value>
+        <value condition="System.Time(05:00,06:00)">0500</value>
+        <value condition="System.Time(06:00,07:00)">0600</value>
+        <value condition="System.Time(07:00,08:00)">0700</value>
+        <value condition="System.Time(08:00,09:00)">0800</value>
+        <value condition="System.Time(09:00,10:00)">0900</value>
+        <value condition="System.Time(10:00,11:00)">1000</value>
+        <value condition="System.Time(11:00,12:00)">1100</value>
+        <value condition="System.Time(12:00,13:00)">1200</value>
+        <value condition="System.Time(13:00,14:00)">1300</value>
+        <value condition="System.Time(14:00,15:00)">1400</value>
+        <value condition="System.Time(15:00,16:00)">1500</value>
+        <value condition="System.Time(16:00,17:00)">1600</value>
+        <value condition="System.Time(17:00,18:00)">1700</value>
+        <value condition="System.Time(18:00,19:00)">1800</value>
+        <value condition="System.Time(19:00,20:00)">1900</value>
+        <value condition="System.Time(20:00,21:00)">2000</value>
+        <value condition="System.Time(21:00,22:00)">2100</value>
+        <value condition="System.Time(22:00,23:00)">2200</value>
+        <value>2300</value>
+    </variable>
+
+    <variable name="Image_GenreIcon">
+        <value condition="System.HasAddon(resource.images.moviegenreicons.transparent)">$INFO[ListItem.Label,genres/,.png]</value>
+    </variable>
+
+    <variable name="Image_DiscArt">
+        <value condition="!String.IsEmpty(ListItem.Art(discart))">$INFO[ListItem.Art(discart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(album.discart))">$INFO[ListItem.Art(album.discart)]</value>
+    </variable>
+
+    <variable name="Image_FullscreenWidget_PlayButton">
+        <value condition="Container(301).ListItem.IsFolder + !String.StartsWith(Container(301).ListItem.FolderPath,videodb://)">special://skin/extras/icons/folder.png</value>
+        <value>special://skin/extras/icons/play2.png</value>
+    </variable>
+
+    <variable name="Image_FullscreenWidget_InfoButton">
+        <value condition="Skin.HasSetting(Spotlight.UseMenuButton) + $EXP[Exp_Hubs_Spotlight_HasItems]">special://skin/extras/icons/indent.png</value>
+        <value>special://skin/extras/icons/info2.png</value>
+    </variable>
+
+    <variable name="Image_ArtistFanartVis">
+        <value condition="System.HasAddon(script.artistslideshow) + !Skin.HasSetting(ArtistSlideShow.Disabled) + !String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))">$INFO[Window(Visualisation).Property(ArtistSlideshow.Image)]</value>
+        <value condition="[!System.HasAddon(script.artistslideshow) | Skin.HasSetting(ArtistSlideShow.Disabled) | String.IsEmpty(Window(Visualisation).Property(ArtistSlideshow.Image))] + !String.IsEmpty(Player.Art(fanart))">$INFO[Player.Art(fanart)]</value>
+        <value>common/_none.png</value>
+    </variable>
+
+    <variable name="Image_OSD_Repeat">
+        <value condition="Playlist.IsRepeatOne">special://skin/extras/icons/repeat-one.png</value>
+        <value condition="Playlist.IsRepeat">special://skin/extras/icons/repeat.png</value>
+        <value>special://skin/extras/icons/repeat-off.png</value>
+    </variable>
+
+    <variable name="Image_OSD_Shuffle">
+        <value condition="Playlist.IsRandom">special://skin/extras/icons/shuffle.png</value>
+        <value>special://skin/extras/icons/shuffle-off.png</value>
+    </variable>
+
+    <variable name="Image_UpNext">
+        <value condition="!String.IsEmpty(Window.Property(landscape))">$INFO[Window.Property(landscape)]</value>
+        <value condition="!String.IsEmpty(Window.Property(fanart))">$INFO[Window.Property(fanart)]</value>
+        <value condition="!String.IsEmpty(Window.Property(thumb))">$INFO[Window.Property(thumb)]</value>
+    </variable>
+
+    <variable name="Image_JellyfinSkip">
+        <value condition="!String.IsEmpty(Window.Property(segment_image))">$INFO[Window.Property(segment_image)]</value>
+        <value>$VAR[Image_OSD_Landscape]</value>
+    </variable>
+
+    <variable name="Image_Trailer_PlayPause">
+        <value condition="Player.Paused">special://skin/extras/icons/play2.png</value>
+        <value>special://skin/extras/icons/pause.png</value>
+    </variable>
+
+    <variable name="Image_OSD_PausePlay">
+        <value condition="Player.Playing">special://skin/extras/icons/pause.png</value>
+        <value>special://skin/extras/icons/play2.png</value>
+    </variable>
+
+    <variable name="Image_OSD_PlayPause">
+        <value condition="[Window.IsActive(musicosd) | Window.IsActive(videoosd)] + !$EXP[Exp_OSD_HideControls]">$VAR[Image_OSD_PausePlay]</value>
+        <value condition="Player.Paused">special://skin/extras/icons/pause.png</value>
+        <value condition="Player.Forwarding">special://skin/extras/icons/forward.png</value>
+        <value condition="Player.Rewinding">special://skin/extras/icons/backward.png</value>
+        <value>special://skin/extras/icons/play2.png</value>
+    </variable>
+
+    <variable name="Image_NowPlaying_PlayPause">
+        <value condition="Player.Paused">special://skin/extras/icons/pause.png</value>
+        <value condition="Player.Forwarding">special://skin/extras/icons/forward.png</value>
+        <value condition="Player.Rewinding">special://skin/extras/icons/backward.png</value>
+        <value>special://skin/extras/icons/play2.png</value>
+    </variable>
+
+    <variable name="Image_CombinedStudio">
+        <value condition="!String.IsEmpty(ListItem.Studio) + !String.Contains(ListItem.Studio,/)">$INFO[ListItem.Studio,resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_first_studio))">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_first_studio),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Network.1.Name))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Network.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio.1.Name))">$INFO[Window(Home).Property(TMDbHelper.ListItem.Studio.1.Name),resource://resource.images.studios.coloured/,.png]</value>
+    </variable>
+
+    <variable name="Image_DirectorIcon">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.1.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.1.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.2.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.2.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.3.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.3.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.4.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.4.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director.5.job)) + String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Director.5.job),Director)">$INFO[Window(Home).Property(TMDbHelper.ListItem.Director.5.Thumb)]</value>
+    </variable>
+
+    <variable name="Image_WriterIcon">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.1.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.1.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.1.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.2.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.2.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.2.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.3.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.3.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.3.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.4.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.4.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.4.Thumb)]</value>
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.5.Name)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job)) + [String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job),Writer) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Writer.5.job),Screenplay)]">$INFO[Window(Home).Property(TMDbHelper.ListItem.Writer.5.Thumb)]</value>
+    </variable>
+
+    <variable name="Image_Card_Fanart">
+        <value condition="!String.IsEmpty(ListItem.Art(fanart1)) + !String.IsEqual(ListItem.Art(fanart1),ListItem.Art(fanart))">$INFO[ListItem.Art(fanart1)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart1)) + !String.IsEqual(ListItem.Art(tvshow.fanart1),ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart1)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(artist.fanart1)) + !String.IsEqual(ListItem.Art(artist.fanart1),ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart1)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart2)) + !String.IsEqual(ListItem.Art(fanart2),ListItem.Art(fanart))">$INFO[ListItem.Art(fanart2)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart2)) + !String.IsEqual(ListItem.Art(tvshow.fanart2),ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart2)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(artist.fanart2)) + !String.IsEqual(ListItem.Art(artist.fanart2),ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart2)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart)]</value>
+        <value>$VAR[Image_Landscape]</value>
+    </variable>
+
+    <!-- Shelf spine: spine art has the title embedded; keyart and fanart get the title overlay (Layout_Shelf) -->
+    <variable name="Image_Shelf_Spine">
+        <value condition="!String.IsEmpty(ListItem.Art(spine))">$INFO[ListItem.Art(spine)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(keyart))">$INFO[ListItem.Art(keyart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart)]</value>
+        <value>$VAR[Image_Landscape]</value>
+    </variable>
+
+    <variable name="Image_PVRGrpMgr_HideGroup">
+        <value condition="String.IsEqual(Control.GetLabel(25),_ (*))">special://skin/extras/icons/watched-hide.png</value>
+        <value>special://skin/extras/icons/watched-show.png</value>
+    </variable>
+
+    <variable name="Image_AddonInfo_Enable">
+        <value condition="String.IsEqual(Control.GetLabel(7),$LOCALIZE[24021])">special://skin/extras/icons/enabled.png</value>
+        <value>special://skin/extras/icons/disabled.png</value>
+    </variable>
+
+    <variable name="Image_AddonInfo_Install">
+        <value condition="String.IsEqual(Control.GetLabel(6),$LOCALIZE[24037])">special://skin/extras/icons/uninstall.png</value>
+        <value>special://skin/extras/icons/download.png</value>
+    </variable>
+
+    <variable name="Image_Watched">
+        <value condition="System.Setting(hidewatched)">special://skin/extras/icons/watched-hide.png</value>
+        <value>special://skin/extras/icons/watched-show.png</value>
+    </variable>
+
+    <variable name="Image_SortDirection">
+        <value condition="!String.IsEmpty(Window.Property(MediaFilter.SortHow)) + Window.IsMedia + String.IsEqual(Container.FolderName,Skin Variables) + !String.IsEmpty(Window.Property(MediaFilter.BaseDir.Name))">special://skin/extras/icons/arrow-down-z-a.png</value>
+        <value condition="String.IsEmpty(Window.Property(MediaFilter.SortHow)) + Window.IsMedia + String.IsEqual(Container.FolderName,Skin Variables) + !String.IsEmpty(Window.Property(MediaFilter.BaseDir.Name))">special://skin/extras/icons/arrow-up-z-a.png</value>
+        <value condition="Container.SortDirection(Descending)">special://skin/extras/icons/arrow-down-z-a.png</value>
+        <value>special://skin/extras/icons/arrow-up-z-a.png</value>
+    </variable>
+
+    <variable name="Image_Player_RottenTomatoes">
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Image),certified)">certified.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Image),fresh)">rtfresh.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Image),rotten)">rtrotten.png</value>
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_Rating),59)">rtfresh.png</value>
+        <value>rtrotten.png</value>
+    </variable>
+
+    <variable name="Image_ListItem_RottenTomatoes">
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Image),certified)">certified.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Image),fresh)">rtfresh.png</value>
+        <value condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Image),rotten)">rtrotten.png</value>
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_Rating),59)">rtfresh.png</value>
+        <value>rtrotten.png</value>
+    </variable>
+
+    <variable name="Image_Player_RottenTomatoes_UserMeter">
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_UserMeter),59) | String.IsEmpty(Window(Home).Property(TMDbHelper.Player.RottenTomatoes_UserMeter))">popcorn.png</value>
+        <value>popcorn_spilt.png</value>
+    </variable>
+
+    <variable name="Image_ListItem_RottenTomatoes_UserMeter">
+        <value condition="Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter),59) | String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.RottenTomatoes_UserMeter))">popcorn.png</value>
+        <value>popcorn_spilt.png</value>
+    </variable>
+
+    <variable name="Image_C7000_RottenTomatoes">
+        <value condition="String.IsEqual(Container(7000).ListItem.Property(RottenTomatoes_Image),certified)">certified.png</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Property(RottenTomatoes_Image),fresh)">rtfresh.png</value>
+        <value condition="String.IsEqual(Container(7000).ListItem.Property(RottenTomatoes_Image),rotten)">rtrotten.png</value>
+        <value condition="Integer.IsGreater(Container(7000).ListItem.Property(RottenTomatoes_Rating),59)">rtfresh.png</value>
+        <value>rtrotten.png</value>
+    </variable>
+
+    <variable name="Image_C7000_RottenTomatoes_UserMeter">
+        <value condition="Integer.IsGreater(Container(7000).ListItem.Property(RottenTomatoes_UserMeter),59) | String.IsEmpty(Container(7000).ListItem.Property(RottenTomatoes_UserMeter))">popcorn.png</value>
+        <value>popcorn_spilt.png</value>
+    </variable>
+
+    <variable name="Image_Overlay_List">
+        <value condition="ListItem.IsPlaying">indicator/play.png</value>
+        <value condition="$EXP[Exp_HasWatchedProgress]" />
+        <value condition="!Skin.HasSetting(Indicator.DisableWatched) + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | [!Integer.IsEqual(ListItem.PlayCount,0) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode)]]]">indicator/checkmark-fo.png</value>
+        <value condition="!String.IsEmpty(ListItem.Property(Item.Info)) + !String.IsEmpty(ListItem.DBID) + !Skin.HasSetting(Indicator.DisableLibrary)">indicator/library.png</value>
+        <value condition="ListItem.IsCollection + !Skin.HasSetting(Indicator.DisableCollection)">indicator/movieset.png</value>
+        <value condition="ListItem.IsFolder">indicator/folder.png</value>
+        <value condition="!String.IsEmpty(ListItem.DBID)">indicator/library.png</value>
+        <value>indicator/dot.png</value>
+    </variable>
+
+    <variable name="Image_PVRGuide_Indicator">
+        <value condition="ListItem.IsRecording">indicator/record.png</value>
+        <value condition="ListItem.HasTimer">indicator/timer.png</value>
+        <value condition="ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)">indicator/library.png</value>
+    </variable>
+
+    <variable name="Image_OSD_UpNext_Playlist_Landscape">
+        <value condition="!Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">$VAR[Image_Landscape_LIA_C450_0]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,1)">$VAR[Image_Landscape_LIA_C450_1]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,2)">$VAR[Image_Landscape_LIA_C450_2]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,3)">$VAR[Image_Landscape_LIA_C450_3]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,4)">$VAR[Image_Landscape_LIA_C450_4]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,5)">$VAR[Image_Landscape_LIA_C450_5]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,6)">$VAR[Image_Landscape_LIA_C450_6]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,7)">$VAR[Image_Landscape_LIA_C450_7]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,8)">$VAR[Image_Landscape_LIA_C450_8]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,9)">$VAR[Image_Landscape_LIA_C450_9]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,10)">$VAR[Image_Landscape_LIA_C450_10]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,11)">$VAR[Image_Landscape_LIA_C450_11]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,12)">$VAR[Image_Landscape_LIA_C450_12]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,13)">$VAR[Image_Landscape_LIA_C450_13]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,14)">$VAR[Image_Landscape_LIA_C450_14]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,15)">$VAR[Image_Landscape_LIA_C450_15]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,16)">$VAR[Image_Landscape_LIA_C450_16]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,17)">$VAR[Image_Landscape_LIA_C450_17]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,18)">$VAR[Image_Landscape_LIA_C450_18]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,19)">$VAR[Image_Landscape_LIA_C450_19]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,20)">$VAR[Image_Landscape_LIA_C450_20]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,21)">$VAR[Image_Landscape_LIA_C450_21]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,22)">$VAR[Image_Landscape_LIA_C450_22]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,23)">$VAR[Image_Landscape_LIA_C450_23]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,24)">$VAR[Image_Landscape_LIA_C450_24]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,25)">$VAR[Image_Landscape_LIA_C450_25]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,26)">$VAR[Image_Landscape_LIA_C450_26]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,27)">$VAR[Image_Landscape_LIA_C450_27]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,28)">$VAR[Image_Landscape_LIA_C450_28]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,29)">$VAR[Image_Landscape_LIA_C450_29]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,30)">$VAR[Image_Landscape_LIA_C450_30]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,31)">$VAR[Image_Landscape_LIA_C450_31]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,32)">$VAR[Image_Landscape_LIA_C450_32]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,33)">$VAR[Image_Landscape_LIA_C450_33]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,34)">$VAR[Image_Landscape_LIA_C450_34]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,35)">$VAR[Image_Landscape_LIA_C450_35]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,36)">$VAR[Image_Landscape_LIA_C450_36]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,37)">$VAR[Image_Landscape_LIA_C450_37]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,38)">$VAR[Image_Landscape_LIA_C450_38]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,39)">$VAR[Image_Landscape_LIA_C450_39]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,40)">$VAR[Image_Landscape_LIA_C450_40]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,41)">$VAR[Image_Landscape_LIA_C450_41]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,42)">$VAR[Image_Landscape_LIA_C450_42]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,43)">$VAR[Image_Landscape_LIA_C450_43]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,44)">$VAR[Image_Landscape_LIA_C450_44]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,45)">$VAR[Image_Landscape_LIA_C450_45]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,46)">$VAR[Image_Landscape_LIA_C450_46]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,47)">$VAR[Image_Landscape_LIA_C450_47]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,48)">$VAR[Image_Landscape_LIA_C450_48]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,49)">$VAR[Image_Landscape_LIA_C450_49]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.PlaylistPosition,50)">$VAR[Image_Landscape_LIA_C450_50]</value>
+    </variable>
+
+
+    <variable name="Image_DialogConfirm_10">
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[222])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[15067])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[106])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[107])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[186])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[31032])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[13007])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[571])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[409])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[1024])">special://skin/extras/icons/circle-plus.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[15019])">special://skin/extras/icons/circle-plus.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(10),$LOCALIZE[31032])">special://skin/extras/icons/circle-plus.png</value>
+        <value>special://skin/extras/icons/circle-dot.png</value>
+    </variable>
+    <variable name="Image_DialogConfirm_11">
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[222])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[15067])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[106])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[107])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[186])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[31032])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[13007])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[571])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[409])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[1024])">special://skin/extras/icons/circle-plus.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[15019])">special://skin/extras/icons/circle-plus.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(11),$LOCALIZE[31032])">special://skin/extras/icons/circle-plus.png</value>
+        <value>special://skin/extras/icons/circle-dot.png</value>
+    </variable>
+    <variable name="Image_DialogConfirm_12">
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[222])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[15067])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[106])">special://skin/extras/icons/circle-xmark.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[107])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[186])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[31032])">special://skin/extras/icons/circle-check.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[13007])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[571])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[409])">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[1024])">special://skin/extras/icons/circle-plus.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[15019])">special://skin/extras/icons/circle-plus.png</value>
+        <value condition="String.IsEqual(Control.GetLabel(12),$LOCALIZE[31032])">special://skin/extras/icons/circle-plus.png</value>
+        <value>special://skin/extras/icons/circle-dot.png</value>
+    </variable>
+
+    <variable name="Image_GameManuals_Finder_State">
+        <value condition="String.IsEqual(Window.Property(state),noproviders)">special://skin/extras/icons/puzzle-piece.png</value>
+        <value condition="String.IsEqual(Window.Property(state),failed)">special://skin/extras/icons/triangle-exclamation.png</value>
+        <value>special://skin/extras/icons/magnifying-glass.png</value>
+    </variable>
+
+</includes>

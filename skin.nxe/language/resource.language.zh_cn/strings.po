@@ -1,0 +1,3541 @@
+# Kodi Media Center language file
+# Addon Name: NXE Reborn
+# Addon Name: skin.nxe
+# Addon Provider: jurialmunkey
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: wabisabi926\n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.6\n"
+
+msgctxt "#31000"
+msgid "Live TV / PVR"
+msgstr "电视直播 / PVR"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31001"
+msgid "In-Progress Episodes"
+msgstr "正在观看的剧集"
+
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31002"
+msgid "Combined Square"
+msgstr "混合：方形"
+
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31003"
+msgid "Combined Landscape"
+msgstr "混合：横版"
+
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31004"
+msgid "Combined Poster"
+msgstr "混合：海报"
+
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31005"
+msgid "Combined Circle"
+msgstr "混合：圆形"
+
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31006"
+msgid "Combined Board"
+msgstr "混合：看板"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31007"
+msgid "Row"
+msgstr "行"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31008"
+msgid "Wall"
+msgstr "墙"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31009"
+msgid "Widget Customisation"
+msgstr "小组件自定义"
+
+#: /1080i/Includes_Hubs.xml
+msgctxt "#31010"
+msgid "Program"
+msgstr "节目"
+
+#: /1080i/Includes_Hubs.xml
+msgctxt "#31011"
+msgid "Picture"
+msgstr "图片"
+
+#: /1080i/Includes_Hubs.xml
+msgctxt "#31012"
+msgid "Recent"
+msgstr "最近"
+
+#: /1080i/Includes_Views_PVR.xml
+msgctxt "#31013"
+msgid "List Standard"
+msgstr "列表：标准"
+
+#: /1080i/Includes_Views_PVR.xml
+msgctxt "#31014"
+msgid "List Info"
+msgstr "列表：信息"
+
+msgctxt "#31015"
+msgid "Order"
+msgstr "排序"
+
+msgctxt "#31016"
+msgid "Sort by"
+msgstr "排序方式"
+
+#: /1080i/Includes_Views_PVR.xml
+msgctxt "#31017"
+msgid "List Details"
+msgstr "列表：详情"
+
+msgctxt "#31018"
+msgid "Recommendations"
+msgstr "推荐"
+
+#: /1080i/Includes_Views_PVR.xml
+msgctxt "#31019"
+msgid "List Planner"
+msgstr "列表：节目单"
+
+#: /1080i/Includes_Views_PVR.xml
+msgctxt "#31020"
+msgid "List Outline"
+msgstr "列表：大纲"
+
+#: /1080i/Includes_Views_Combined.xml
+msgctxt "#31021"
+msgid "Combined Expanded"
+msgstr "混合：展开"
+
+msgctxt "#31022"
+msgid "items"
+msgstr "项"
+
+msgctxt "#31023"
+msgid "Loading"
+msgstr "正在加载"
+
+msgctxt "#31024"
+msgid "Critics Consensus"
+msgstr "影评人共识"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31025"
+msgid "Item"
+msgstr "项目"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31026"
+msgid "Hub"
+msgstr "分类中心"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31027"
+msgid "Focus widgets on startup"
+msgstr "启动时聚焦小组件"
+
+msgctxt "#31028"
+msgid "Outline"
+msgstr "概要"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31029"
+msgid "Images"
+msgstr "图像"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31030"
+msgid "Critics"
+msgstr "影评人"
+
+#: /1080i/DialogPVRChannelManager.xml
+msgctxt "#31032"
+msgid "Apply"
+msgstr "应用"
+
+msgctxt "#31033"
+msgid "People"
+msgstr "人物"
+
+msgctxt "#31034"
+msgid "Cast member"
+msgstr "演员"
+
+msgctxt "#31035"
+msgid "Crew member"
+msgstr "剧组成员"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31036"
+msgid "Show more item"
+msgstr "显示更多项目"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31037"
+msgid "Side submenu"
+msgstr "侧边栏子菜单"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31038"
+msgid "Directing"
+msgstr "导演"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31039"
+msgid "Writing"
+msgstr "编剧"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31040"
+msgid "List Flixart 2"
+msgstr "列表：Flixart 2"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31041"
+msgid "Similar"
+msgstr "相似"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31042"
+msgid "Jump to widget"
+msgstr "跳转到小组件"
+
+#: /1080i/Custom_1115_Window_Shortcuts.xml
+msgctxt "#31043"
+msgid "Tray"
+msgstr "托盘"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31044"
+msgid "Viewtypes"
+msgstr "视图类型"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31045"
+msgid "Landscape"
+msgstr "横版"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31046"
+msgid "No Results"
+msgstr "无结果"
+
+#: /1080i/Custom_1154_Dialog_SearchDiscover_Sort.xml
+msgctxt "#31047"
+msgid "Popularity"
+msgstr "热度"
+
+#: /1080i/Custom_1115_Window_Shortcuts.xml
+msgctxt "#31048"
+msgid "tiles"
+msgstr "磁贴"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31049"
+msgid "Edit menu"
+msgstr "编辑菜单"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31050"
+msgid "Crew"
+msgstr "剧组"
+
+#: /1080i/Custom_1153_Dialog_SearchDiscover_Actors.xml
+msgctxt "#31051"
+msgid "Person"
+msgstr "人物"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31052"
+msgid "Sound"
+msgstr "音效"
+
+msgctxt "#31053"
+msgid "Profile"
+msgstr "配置文件"
+
+msgctxt "#31054"
+msgid "Liked by"
+msgstr "喜欢："
+
+msgctxt "#31055"
+msgid "out of"
+msgstr "共"
+
+msgctxt "#31056"
+msgid "critics"
+msgstr "影评人"
+
+msgctxt "#31057"
+msgid "Years Old"
+msgstr "岁"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31058"
+msgid "Wrap"
+msgstr "循环滚动"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31059"
+msgid "Side"
+msgstr "侧边"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31060"
+msgid "Slide"
+msgstr "滑动"
+
+#: /shortcuts/template.xml
+msgctxt "#31061"
+msgid "User rating"
+msgstr "用户评分"
+
+#: /shortcuts/template.xml
+msgctxt "#31062"
+msgid "Playlist order"
+msgstr "播放列表顺序"
+
+#: /shortcuts/template.xml
+msgctxt "#31063"
+msgid "Watched episodes"
+msgstr "已观看剧集"
+
+msgctxt "#31064"
+msgid "Awards"
+msgstr "奖项"
+
+msgctxt "#31065"
+msgid "Creator"
+msgstr "主创"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31067"
+msgid "Cinematography"
+msgstr "摄影"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31068"
+msgid "Experimental"
+msgstr "实验性"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31069"
+msgid "Background video"
+msgstr "背景视频"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31070"
+msgid "Fixed aspect ratio"
+msgstr "固定宽高比"
+
+msgctxt "#31071"
+msgid "Playback Speed"
+msgstr "播放速度"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31072"
+msgid "Art Department"
+msgstr "美术设计"
+
+msgctxt "#31073"
+msgid "mins"
+msgstr "分钟"
+
+msgctxt "#31074"
+msgid "hr"
+msgstr "小时"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31075"
+msgid "Editing"
+msgstr "剪辑"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31076"
+msgid "Starring"
+msgstr "主演"
+
+msgctxt "#31077"
+msgid "More Information"
+msgstr "更多信息"
+
+#: /1080i/Dialog_DialogCustom.xml
+msgctxt "#31080"
+msgid "Button"
+msgstr "按钮"
+
+#: /1080i/Dialog_DialogCustom.xml
+msgctxt "#31081"
+msgid "Others"
+msgstr "其他"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31083"
+msgid "Combined Row"
+msgstr "混合：行"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31084"
+msgid "Preload hubs"
+msgstr "预加载分类中心"
+
+msgctxt "#31085"
+msgid "Live TV"
+msgstr "电视直播"
+
+msgctxt "#31086"
+msgid "Customise options"
+msgstr "自定义选项"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31087"
+msgid "Game Saves"
+msgstr "游戏存档"
+
+#: /1080i/VideoOSDBookmarks.xml
+msgctxt "#31088"
+msgid "No bookmarks"
+msgstr "无书签"
+
+#: /1080i/VideoOSDBookmarks.xml
+msgctxt "#31089"
+msgid "Add a bookmark here"
+msgstr "在此添加书签"
+
+msgctxt "#31090"
+msgid "In-Progress"
+msgstr "正在观看"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31091"
+msgid "In-Game Saves"
+msgstr "游戏内存档"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31092"
+msgid "Detailed information"
+msgstr "详细信息"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31094"
+msgid "Pointer size"
+msgstr "指针大小"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31095"
+msgid "Translations"
+msgstr "翻译"
+
+#: /1080i/Dialog_DialogPictureInfo.xml
+msgctxt "#31096"
+msgid "plays"
+msgstr "播放次数"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31097"
+msgid "File details"
+msgstr "文件详情"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Items.xml
+msgctxt "#31098"
+msgid "Gallery"
+msgstr "图库"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31099"
+msgid "Last aired"
+msgstr "上次播出"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31100"
+msgid "Row Board"
+msgstr "行：看板"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31101"
+msgid "Wall Board"
+msgstr "墙：看板"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31102"
+msgid "Extension"
+msgstr "扩展名"
+
+msgctxt "#31103"
+msgid "Widgets"
+msgstr "小组件"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31104"
+msgid "Position"
+msgstr "位置"
+
+msgctxt "#31105"
+msgid "Spotlight"
+msgstr "精选推荐"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31106"
+msgid "Top"
+msgstr "顶部"
+
+#: /1080i/Dialog_DialogGameControllers.xml
+msgctxt "#31107"
+msgid "Edit buttons"
+msgstr "编辑按钮"
+
+msgctxt "#31108"
+msgid "Collections"
+msgstr "合集"
+
+#: /1080i/Dialog_DialogPVRGroupManager.xml
+msgctxt "#31109"
+msgid "Edit group"
+msgstr "编辑分组"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31110"
+msgid "Starts at"
+msgstr "开始于"
+
+msgctxt "#31111"
+msgid "Row Poster"
+msgstr "行：海报"
+
+msgctxt "#31112"
+msgid "Row Landscape"
+msgstr "行：横版"
+
+msgctxt "#31113"
+msgid "Row Square"
+msgstr "行：方形"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31114"
+msgid "Hubs"
+msgstr "分类中心"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31115"
+msgid "Australian summer"
+msgstr "澳洲夏日风"
+
+#: /1080i/DialogPlayerProcessInfo.xml
+msgctxt "#31117"
+msgid "RAM"
+msgstr "内存"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31118"
+msgid "Expanded"
+msgstr "展开"
+
+#: /1080i/DialogPlayerProcessInfo.xml
+msgctxt "#31119"
+msgid "EOTF and Gamut"
+msgstr "EOTF 与 色域"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31120"
+msgid "List Basic"
+msgstr "列表：基础"
+
+#: /1080i/Dialog_FileBrowser.xml
+msgctxt "#31121"
+msgid "Mirror"
+msgstr "镜像"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31122"
+msgid "Watchlist"
+msgstr "待看列表"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31123"
+msgid "Plot line"
+msgstr "剧情简介"
+
+msgctxt "#31124"
+msgid "Indicator"
+msgstr "指示器"
+
+msgctxt "#31125"
+msgid "Invert Text Colour"
+msgstr "反转文本颜色"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31126"
+msgid "Plotline"
+msgstr "剧情简介"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31127"
+msgid "EPG genre colours"
+msgstr "节目指南类型配色"
+
+#: /1080i/Includes_MediaFilter.xml
+msgctxt "#31128"
+msgid "Trending"
+msgstr "趋势"
+
+msgctxt "#31129"
+msgid "Up next in"
+msgstr "即将播放，剩余"
+
+msgctxt "#31130"
+msgid "seconds"
+msgstr "秒"
+
+msgctxt "#31131"
+msgid "Continue watching in"
+msgstr "继续观看，剩余"
+
+#: /shortcuts/skinvariables-splash.json
+msgctxt "#31132"
+msgid "Preloading Hubs"
+msgstr "正在预加载分类中心"
+
+#: /shortcuts/skinvariables-splash.json
+msgctxt "#31133"
+msgid "Loading Widgets"
+msgstr "正在加载小组件"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31134"
+msgid "Playing"
+msgstr "正在播放"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31135"
+msgid "Page"
+msgstr "页"
+
+#: /1080i/Includes_Labels.xml For Spotlight to allow shorter labels which fit
+msgctxt "#31136"
+msgid "Browse"
+msgstr "浏览"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Labels.xml
+msgctxt "#31137"
+msgid "Detailed"
+msgstr "详细"
+
+msgctxt "#31138"
+msgid "Aqua Classic"
+msgstr "水蓝经典"
+
+msgctxt "#31139"
+msgid "Tropical Sunset"
+msgstr "热带日落"
+
+msgctxt "#31140"
+msgid "Miami Vaporwave"
+msgstr "迈阿密蒸汽波"
+
+msgctxt "#31141"
+msgid "Plain Monochrome"
+msgstr "纯单色"
+
+msgctxt "#31142"
+msgid "Total Duration"
+msgstr "总时长"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31143"
+msgid "Classic"
+msgstr "经典"
+
+#: /1080i/Includes_Labels.xml For Spotlight to allow shorter labels which fit
+msgctxt "#31144"
+msgid "Play"
+msgstr "播放"
+
+msgctxt "#31145"
+msgid "Initialising Skin"
+msgstr "正在初始化皮肤"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31146"
+msgid "Onyx"
+msgstr "缟玛瑙"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31147"
+msgid "More"
+msgstr "更多"
+
+#: /1080i/Dialog_DialogCustom.xml
+msgctxt "#31148"
+msgid "Black Onyx"
+msgstr "黑缟玛瑙"
+
+#: /1080i/Settings.xml /1080i/SettingsSystemInfo.xml
+msgctxt "#31149"
+msgid "Used memory"
+msgstr "已用内存"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31150"
+msgid "Categories"
+msgstr "类别"
+
+#: /1080i/Settings.xml
+msgctxt "#31151"
+msgid "Customise video info"
+msgstr "自定义视频信息"
+
+#: /1080i/AddonBrowser.xml
+msgctxt "#31152"
+msgid "Running add-ons"
+msgstr "正在运行的插件"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31153"
+msgid "Results for"
+msgstr "搜索结果："
+
+msgctxt "#31154"
+msgid "Misc options"
+msgstr "杂项选项"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31155"
+msgid "Decades"
+msgstr "年代"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31156"
+msgid "Row Flyer"
+msgstr "行：横版海报"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31157"
+msgid "Wall Flyer"
+msgstr "墙：横版海报"
+
+#: /1080i/Includes_Keyboard_Mini.xml
+msgctxt "#31158"
+msgid "Layout"
+msgstr "布局"
+
+msgctxt "#31160"
+msgid "REC"
+msgstr "录制"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31161"
+msgid "Flyer"
+msgstr "横版海报"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31162"
+msgid "Hide"
+msgstr "隐藏"
+
+#: /shortcuts/skinviewtypes.json
+msgctxt "#31163"
+msgid "Combined Flyer"
+msgstr "混合：横版海报"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31165"
+msgid "On pause"
+msgstr "暂停时"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31166"
+msgid "Back action"
+msgstr "返回动作"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31167"
+msgid "Logo"
+msgstr "徽标"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31169"
+msgid "Birthday"
+msgstr "生日"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts_Window.xml
+msgctxt "#31170"
+msgid "Note"
+msgstr "备注"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31171"
+msgid "On-screen keyboard size"
+msgstr "屏幕键盘大小"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31173"
+msgid "Scroll"
+msgstr "滚动"
+
+msgctxt "#31174"
+msgid "Navigation"
+msgstr "导航"
+
+#: /1080i/Dialog_Lists.xml
+msgctxt "#31175"
+msgid "Player"
+msgstr "播放器"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31176"
+msgid "Create a new save"
+msgstr "创建新存档"
+
+msgctxt "#31177"
+msgid "Menus"
+msgstr "菜单"
+
+#: /1080i/Dialog_DialogGameControllers.xml
+msgctxt "#31178"
+msgid "Cheats available"
+msgstr "可用金手指"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31179"
+msgid "Keyword"
+msgstr "关键词"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31180"
+msgid "Garbage"
+msgstr "极差"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31181"
+msgid "Scheduled"
+msgstr "已排程"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31182"
+msgid "Bad"
+msgstr "差"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31183"
+msgid "times"
+msgstr "次"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31184"
+msgid "Ends"
+msgstr "结束"
+
+msgctxt "#31185"
+msgid "Autoscroll"
+msgstr "自动滚动"
+
+msgctxt "#31187"
+msgid "Autoscroll interval"
+msgstr "自动滚动间隔"
+
+msgctxt "#31188"
+msgid "Limit"
+msgstr "限制"
+
+msgctxt "#31189"
+msgid "Timeout"
+msgstr "超时时间"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31190"
+msgid "Average"
+msgstr "一般"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31191"
+msgid "Good"
+msgstr "好"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31192"
+msgid "Great"
+msgstr "很好"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31193"
+msgid "Amazing"
+msgstr "惊艳"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31194"
+msgid "Album duration"
+msgstr "专辑时长"
+
+msgctxt "#31196"
+msgid "Up Next"
+msgstr "下个播放"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31197"
+msgid "Skin theme"
+msgstr "皮肤主题"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31198"
+msgid "Track duration"
+msgstr "曲目时长"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31199"
+msgid "Date and time"
+msgstr "日期与时间"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31200"
+msgid "Added on"
+msgstr "添加于"
+
+#: /1080i/Dialog_DialogPlot.xml
+msgctxt "#31201"
+msgid "Excellent"
+msgstr "完美"
+
+msgctxt "#31202"
+msgid "Ratings"
+msgstr "评分"
+
+msgctxt "#31203"
+msgid "Customise"
+msgstr "自定义"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31204"
+msgid "Customise dialog background"
+msgstr "自定义对话框背景"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31205"
+msgid "Codecs and providers"
+msgstr "编解码器与媒体源"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31206"
+msgid "Item count"
+msgstr "项目数量"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31207"
+msgid "Codecs"
+msgstr "编解码器"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31208"
+msgid "Header"
+msgstr "页眉"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31209"
+msgid "Boxes"
+msgstr "边框"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31210"
+msgid "Series Premiere"
+msgstr "剧集首播"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31211"
+msgid "Season Premiere"
+msgstr "季首映"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31212"
+msgid "Mid-Season Premiere"
+msgstr "季中首映"
+
+msgctxt "#31213"
+msgid "Visualisation settings"
+msgstr "可视化设置"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31214"
+msgid "Series Finale"
+msgstr "电视剧完结"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31215"
+msgid "Season Finale"
+msgstr "本季完结"
+
+msgctxt "#31216"
+msgid "Video decoder"
+msgstr "视频解码器"
+
+msgctxt "#31217"
+msgid "Pixel format"
+msgstr "像素格式"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31218"
+msgid "Mid-Season Finale"
+msgstr "季中完结"
+
+#: /1080i/Settings.xml
+msgctxt "#31219"
+msgid "Recently Watched"
+msgstr "最近观看"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31220"
+msgid "Purple"
+msgstr "紫色"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31221"
+msgid "Slate"
+msgstr "板岩色"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31222"
+msgid "Coal"
+msgstr "炭黑色"
+
+msgctxt "#31223"
+msgid "Gridlines"
+msgstr "网格线"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31224"
+msgid "Pink"
+msgstr "粉红色"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31225"
+msgid "Chalk"
+msgstr "粉笔白"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31226"
+msgid "Blush"
+msgstr "脂粉色"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31227"
+msgid "Premiere"
+msgstr "首映"
+
+#: /1080i/Custom_1115_Dialog_ColourPresets.xml
+msgctxt "#31228"
+msgid "Aqua"
+msgstr "水蓝色"
+
+#: /1080i/Custom_1115_Dialog_ColourPresets.xml
+msgctxt "#31229"
+msgid "Vaporwave"
+msgstr "蒸汽波色系"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31230"
+msgid "Calendar"
+msgstr "节目日历"
+
+#: /1080i/Custom_1111_Dialog_ColourPicker.xml
+msgctxt "#31232"
+msgid "Gradient"
+msgstr "渐变"
+
+msgctxt "#31233"
+msgid "Seek to"
+msgstr "跳转到"
+
+msgctxt "#31234"
+msgid "Customise indicators"
+msgstr "自定义指示器"
+
+msgctxt "#31235"
+msgid "Indicators"
+msgstr "指示器"
+
+msgctxt "#31236"
+msgid "Collection"
+msgstr "合集"
+
+msgctxt "#31237"
+msgid "Progress"
+msgstr "进度"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31238"
+msgid "Coral"
+msgstr "珊瑚红色"
+
+msgctxt "#31239"
+msgid "Footer"
+msgstr "页脚"
+
+#: /1080i/Custom_1115_Dialog_ColourPresets.xml
+msgctxt "#31240"
+msgid "Tropical"
+msgstr "热带色"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31241"
+msgid "Colour scheme"
+msgstr "配色方案"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31242"
+msgid "Blue Slate"
+msgstr "蓝板岩"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31243"
+msgid "Midnight Purple"
+msgstr "午夜紫"
+
+msgctxt "#31244"
+msgid "Now playing"
+msgstr "正在播放"
+
+msgctxt "#31245"
+msgid "Scroll labels"
+msgstr "滚动标签"
+
+msgctxt "#31246"
+msgid "Scroll textboxes"
+msgstr "滚动文本框"
+
+#: /1080i/Includes_Settings.xml
+msgctxt "#31247"
+msgid "Networks"
+msgstr "电视网"
+
+#: /1080i/Includes_Settings.xml
+msgctxt "#31248"
+msgid "Certifications"
+msgstr "分级认证"
+
+msgctxt "#31249"
+msgid "Waiting for PVR"
+msgstr "正在等待 PVR"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31250"
+msgid "Highlight"
+msgstr "高亮"
+
+#: /1080i/Settings.xml
+msgctxt "#31251"
+msgid "Statistics"
+msgstr "统计"
+
+msgctxt "#31252"
+msgid "Catch-up"
+msgstr "回看"
+
+#: /1080i/Settings.xml
+msgctxt "#31253"
+msgid "Daily"
+msgstr "每日"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31254"
+msgid "Performance"
+msgstr "性能"
+
+msgctxt "#31255"
+msgid "Startup image"
+msgstr "启动图像"
+
+msgctxt "#31256"
+msgid "Resource Usage"
+msgstr "资源使用情况"
+
+msgctxt "#31257"
+msgid "Memory"
+msgstr "内存"
+
+msgctxt "#31258"
+msgid "CPU"
+msgstr "处理器"
+
+msgctxt "#31259"
+msgid "FPS"
+msgstr "FPS"
+
+msgctxt "#31260"
+msgid "AR"
+msgstr "AR"
+
+msgctxt "#31261"
+msgid "px"
+msgstr "px"
+
+msgctxt "#31262"
+msgid "Hz"
+msgstr "Hz"
+
+msgctxt "#31263"
+msgid "bits"
+msgstr "bits"
+
+msgctxt "#31264"
+msgid "Revenue"
+msgstr "票房"
+
+msgctxt "#31265"
+msgid "Budget"
+msgstr "预算"
+
+#: /1080i/Settings.xml
+msgctxt "#31266"
+msgid "Monthly"
+msgstr "每月"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31267"
+msgid "Last"
+msgstr "最近"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31268"
+msgid "Fallback"
+msgstr "备用背景"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31269"
+msgid "days"
+msgstr "天"
+
+msgctxt "#31270"
+msgid "Single image"
+msgstr "单张图像"
+
+msgctxt "#31271"
+msgid "Image folder"
+msgstr "图像文件夹"
+
+msgctxt "#31273"
+msgid "Label"
+msgstr "标签"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31274"
+msgid "Icon"
+msgstr "图标"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31275"
+msgid "Customise search"
+msgstr "自定义搜索"
+
+msgctxt "#31279"
+msgid "Studio icons"
+msgstr "制作公司图标"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31281"
+msgid "Welcome"
+msgstr "欢迎"
+
+#: /1080i/Includes_Shortcuts_Pallette.xml
+msgctxt "#31282"
+msgid "Widget"
+msgstr "小组件"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31283"
+msgid "Played"
+msgstr "已播放"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31284"
+msgid "Discover movies and tvshows on TMDb."
+msgstr "在 TMDb 上探索电影和电视剧。"
+
+msgctxt "#31285"
+msgid "Classification (MPAA)"
+msgstr "分级 (MPAA)"
+
+msgctxt "#31286"
+msgid "Won"
+msgstr "获奖"
+
+msgctxt "#31287"
+msgid "Nominated for"
+msgstr "获提名"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31288"
+msgid "Explore now."
+msgstr "立即探索。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31289"
+msgid "Touch mode"
+msgstr "触控模式"
+
+#: /1080i/script-wikipedia.xml
+msgctxt "#31290"
+msgid "Attribution"
+msgstr "署名"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31291"
+msgid "Search for movies$COMMA tvshows$COMMA and more."
+msgstr "搜索电影$COMMA 电视剧$COMMA 等更多内容。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31292"
+msgid "Text labels"
+msgstr "文本标签"
+
+msgctxt "#31293"
+msgid "Cast and more info"
+msgstr "演员表及更多信息"
+
+msgctxt "#31294"
+msgid "Bookmarks and chapters"
+msgstr "书签与章节"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31297"
+msgid "Extra fanart"
+msgstr "额外背景图"
+
+msgctxt "#31298"
+msgid "Movies and tv shows starring this actor"
+msgstr "该演员主演的电影和电视剧"
+
+msgctxt "#31299"
+msgid "Information is loading"
+msgstr "信息正在加载"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31300"
+msgid "Window"
+msgstr "窗口"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31303"
+msgid "Customise fallback image folder"
+msgstr "自定义备用图像文件夹"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31304"
+msgid "lists"
+msgstr "列表"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31307"
+msgid "Instrument"
+msgstr "乐器"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31308"
+msgid "Mood"
+msgstr "氛围"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31309"
+msgid "Glass"
+msgstr "玻璃"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31310"
+msgid "Expand"
+msgstr "展开"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31311"
+msgid "Weekly"
+msgstr "每周"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31320"
+msgid "Square"
+msgstr "方形"
+
+#: /1080i/Includes_SkinSettings.xml /1080i/Settings.xml
+msgctxt "#31321"
+msgid "Customise viewtypes"
+msgstr "自定义视图类型"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Labels.xml
+msgctxt "#31322"
+msgid "Age"
+msgstr "年龄"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31324"
+msgid "Content"
+msgstr "内容"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31328"
+msgid "Edit widgets"
+msgstr "编辑小组件"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31329"
+msgid "Text"
+msgstr "文本"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31330"
+msgid "Crop"
+msgstr "裁剪"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31331"
+msgid "Background style"
+msgstr "背景样式"
+
+msgctxt "#31334"
+msgid "Comments"
+msgstr "评论"
+
+#: /1080i/GameOSD.xml
+msgctxt "#31335"
+msgid "Game menu"
+msgstr "游戏菜单"
+
+#: /1080i/GameOSD.xml
+msgctxt "#31336"
+msgid "Select + X"
+msgstr "Select + X"
+
+#: /1080i/GameOSD.xml
+msgctxt "#31337"
+msgid "Select + Start"
+msgstr "Select + 开始"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31338"
+msgid "Select + Right Stick"
+msgstr "Select + 右摇杆"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31340"
+msgid "Reset skin to defaults"
+msgstr "重置皮肤为默认值"
+
+msgctxt "#31346"
+msgid "More by this artist"
+msgstr "该艺术家的更多作品"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31347"
+msgid "Photography"
+msgstr "摄影"
+
+msgctxt "#31348"
+msgid "Channel EPG"
+msgstr "频道节目指南"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31349"
+msgid "Up action"
+msgstr "向上动作"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31353"
+msgid "Elapsed"
+msgstr "已播时长"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31354"
+msgid "Remaining"
+msgstr "剩余时长"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31355"
+msgid "Time display"
+msgstr "时间显示"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31356"
+msgid "Use online cast"
+msgstr "使用在线演员表"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Items.xml
+msgctxt "#31357"
+msgid "Artwork Overlay"
+msgstr "封面叠加层"
+
+msgctxt "#31358"
+msgid "Waiting for plugins"
+msgstr "正在等待插件"
+
+#: /shortcuts/generator/data/setup/powermenu_item.xml
+msgctxt "#31359"
+msgid "Switch user"
+msgstr "切换用户"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31362"
+msgid "Side items"
+msgstr "侧边栏项目"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31363"
+msgid "Menu items"
+msgstr "菜单项目"
+
+#: /shortcuts/powersubmenu.DATA.xml
+msgctxt "#31364"
+msgid "Reload"
+msgstr "重新载入"
+
+#: /1080i/DialogContextMenu.xml
+msgctxt "#31365"
+msgid "Node"
+msgstr "节点"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31366"
+msgid "Uncropped"
+msgstr "未裁剪"
+
+#: /1080i/Includes_Search_View.xml
+msgctxt "#31368"
+msgid "Searching for"
+msgstr "正在搜索"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31369"
+msgid "Video file"
+msgstr "视频文件"
+
+#: /1080i/Custom_1172_Dialog_SideMenu.xml
+msgctxt "#31370"
+msgid "Switch profile"
+msgstr "切换配置文件"
+
+msgctxt "#31371"
+msgid "Sorted by"
+msgstr "排序方式"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31372"
+msgid "Options tray"
+msgstr "选项托盘"
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31373"
+msgid "from"
+msgstr "来自"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31374"
+msgid "Reset settings"
+msgstr "重置设置"
+
+msgctxt "#31375"
+msgid "Install zip"
+msgstr "安装 zip"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31376"
+msgid "Reset discover search history"
+msgstr "清除探索与搜索历史记录"
+
+#: /1080i/Includes_Shortcuts_Window.xml
+msgctxt "#31377"
+msgid "Next window"
+msgstr "下一个窗口"
+
+msgctxt "#31378"
+msgid "Foreign"
+msgstr "外语"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31379"
+msgid "Edit categories"
+msgstr "编辑类别"
+
+msgctxt "#31380"
+msgid "Forecast"
+msgstr "预报"
+
+msgctxt "#31381"
+msgid "Returning"
+msgstr "回归"
+
+msgctxt "#31382"
+msgid "All items"
+msgstr "所有项目"
+
+msgctxt "#31383"
+msgid "Production"
+msgstr "制作"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31384"
+msgid "Tray labels"
+msgstr "托盘标签"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31385"
+msgid "Secondary"
+msgstr "次要"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31386"
+msgid "Primary"
+msgstr "主要"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31387"
+msgid "Contextual"
+msgstr "上下文"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31388"
+msgid "Seed"
+msgstr "随机推荐偏好库"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31389"
+msgid "Parent widget"
+msgstr "父级小组件"
+
+msgctxt "#31390"
+msgid "Release Year"
+msgstr "发行年份"
+
+#: /1080i/Includes_Items.xml Shorter label for use in info dialog buttons
+msgctxt "#31393"
+msgid "Trailer"
+msgstr "预告片"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31394"
+msgid "Picture-in-picture video"
+msgstr "画中画视频"
+
+msgctxt "#31396"
+msgid "Recent Movies"
+msgstr "最近电影"
+
+msgctxt "#31397"
+msgid "Recent Tv Shows"
+msgstr "最近电视剧"
+
+msgctxt "#31398"
+msgid "New Movies"
+msgstr "最近添加的电影"
+
+msgctxt "#31399"
+msgid "New TV Shows"
+msgstr "最近添加的电视剧"
+
+msgctxt "#31400"
+msgid "New Episodes"
+msgstr "最近添加的剧集"
+
+msgctxt "#31401"
+msgid "New Artists"
+msgstr "最近添加的艺术家"
+
+msgctxt "#31402"
+msgid "New Albums"
+msgstr "最近添加的专辑"
+
+msgctxt "#31403"
+msgid "In-Progress TV Shows"
+msgstr "正在观看的电视剧"
+
+msgctxt "#31404"
+msgid "In-Progress Movies"
+msgstr "正在观看的电影"
+
+msgctxt "#31405"
+msgid "Top Albums"
+msgstr "热门专辑"
+
+msgctxt "#31406"
+msgid "Top Rated Movies"
+msgstr "高分电影"
+
+msgctxt "#31407"
+msgid "Top Rated TV Shows"
+msgstr "高分电视剧"
+
+msgctxt "#31408"
+msgid "Random Movies"
+msgstr "随机电影"
+
+msgctxt "#31409"
+msgid "Random TV Shows"
+msgstr "随机电视剧"
+
+msgctxt "#31410"
+msgid "Random Episodes"
+msgstr "随机剧集"
+
+msgctxt "#31411"
+msgid "Random Songs"
+msgstr "随机歌曲"
+
+msgctxt "#31412"
+msgid "Random Albums"
+msgstr "随机专辑"
+
+msgctxt "#31413"
+msgid "All Movies"
+msgstr "全部电影"
+
+msgctxt "#31414"
+msgid "All TV Shows"
+msgstr "全部电视剧"
+
+msgctxt "#31415"
+msgid "Movies and TV Shows"
+msgstr "电影与电视剧"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31416"
+msgid "Secondary button"
+msgstr "辅助功能按钮"
+
+msgctxt "#31417"
+msgid "Random Artists"
+msgstr "随机艺术家"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31418"
+msgid "Row Circle"
+msgstr "行：圆形"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31419"
+msgid "Overview"
+msgstr "概要"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31420"
+msgid "Apps"
+msgstr "应用"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31423"
+msgid "Card"
+msgstr "卡片"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31424"
+msgid "Board"
+msgstr "看板"
+
+#: /1080i/Home.xml
+msgctxt "#31427"
+msgid "Initialising"
+msgstr "正在初始化"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31428"
+msgid "Wait for widgets"
+msgstr "等待小组件"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31429"
+msgid "Chapters"
+msgstr "章节"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31430"
+msgid "Customise style"
+msgstr "自定义样式"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Views_Row.xml
+msgctxt "#31431"
+msgid "Circle"
+msgstr "圆形"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31432"
+msgid "Adaptive"
+msgstr "自适应"
+
+#: /1080i/Includes_SkinSettings.xml /1080i/Settings.xml
+msgctxt "#31434"
+msgid "Customise video OSD"
+msgstr "自定义视频 OSD"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31435"
+msgid "PVR lookups"
+msgstr "PVR 查询"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31438"
+msgid "Simple"
+msgstr "简洁"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31439"
+msgid "Large"
+msgstr "大"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31440"
+msgid "Extra Large"
+msgstr "超大"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31441"
+msgid "FlixArt Size"
+msgstr "FlixArt 尺寸"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31442"
+msgid "Parent"
+msgstr "父级"
+
+#: /1080i/Settings.xml
+msgctxt "#31444"
+msgid "Customisation"
+msgstr "自定义"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31448"
+msgid "This category contains customisation options for"
+msgstr "此分类包含以下内容的自定义选项："
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31450"
+msgid "Text only"
+msgstr "仅文本"
+
+#: /1080i/Custom_1180_Wizard.xml
+msgctxt "#31451"
+msgid "Compound"
+msgstr "复合"
+
+#: /1080i/Custom_1180_Wizard.xml
+msgctxt "#31452"
+msgid "Composite"
+msgstr "合成"
+
+#: /1080i/Custom_1115_Dialog_WideSettings.xml
+msgctxt "#31456"
+msgid "Prebuilt"
+msgstr "预置"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31457"
+msgid "Scrollbar"
+msgstr "滚动条"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31458"
+msgid "Monochrome"
+msgstr "单色"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31459"
+msgid "Letter"
+msgstr "字母"
+
+#: /1080i/SkinSettings.xml /1080i/MusicOSD.xml
+msgctxt "#31460"
+msgid "Customise visualisation"
+msgstr "自定义可视化效果"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31461"
+msgid "Choose preset"
+msgstr "选择预设"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31462"
+msgid "Wall Banner"
+msgstr "墙：横幅"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31465"
+msgid "Rain chance"
+msgstr "降雨概率"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31467"
+msgid "Tiles configuration"
+msgstr "磁贴配置"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31468"
+msgid "Tile layout"
+msgstr "磁贴布局"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31469"
+msgid "Choose shortcut"
+msgstr "选择快捷方式"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31470"
+msgid "Wind gusts"
+msgstr "阵风"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31471"
+msgid "Fire danger"
+msgstr "火险等级"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31472"
+msgid "Rain since 9am"
+msgstr "自上午 9 点起的降雨量"
+
+#: /1080i/Custom_1161_Dialog_Weather.xml
+msgctxt "#31473"
+msgid "Radar"
+msgstr "雷达"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31476"
+msgid "This category contains acknowledgements, contributions, and thanks."
+msgstr "此分类包含致谢、贡献者与鸣谢信息。"
+
+#: /1080i/SkinSettings.xml /1080i/Includes_Items.xml
+msgctxt "#31477"
+msgid "Progress percentage"
+msgstr "进度百分比"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31478"
+msgid "by"
+msgstr "由"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31479"
+msgid "List Media"
+msgstr "列表：媒体"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31480"
+msgid "List Flixart"
+msgstr "列表：Flixart"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31482"
+msgid "Trailers"
+msgstr "预告片"
+
+#: /1080i/Custom_1123_Dialog_Trailer.xml
+msgctxt "#31483"
+msgid "Replay"
+msgstr "重播"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31484"
+msgid "Pause"
+msgstr "暂停"
+
+#: /1080i/Custom_1123_Dialog_Trailer.xml
+msgctxt "#31485"
+msgid "Stop"
+msgstr "停止"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31486"
+msgid "Dialog"
+msgstr "对话框"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31490"
+msgid "Cancelled"
+msgstr "已取消"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31491"
+msgid "Miscellaneous"
+msgstr "杂项"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31492"
+msgid "Add-ons hub"
+msgstr "插件分类中心"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31493"
+msgid "Ended"
+msgstr "已完结"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31494"
+msgid "Rebuild"
+msgstr "重新生成"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31495"
+msgid "Unlocked"
+msgstr "已解锁"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31496"
+msgid "Customise widgets"
+msgstr "自定义小组件"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31497"
+msgid "Minimise menu"
+msgstr "最小化菜单"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31498"
+msgid "Released"
+msgstr "已发行"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31499"
+msgid "In-Production"
+msgstr "制作中"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31500"
+msgid "There were no search results found"
+msgstr "未找到搜索结果"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31501"
+msgid "Please try another search"
+msgstr "请尝试其他搜索关键词"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31502"
+msgid "More Options"
+msgstr "更多选项"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31504"
+msgid "Planned"
+msgstr "计划中"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31506"
+msgid "Skin users"
+msgstr "皮肤用户"
+
+#: /1080i/Custom_1195_SkinUserLoginScreen.xml
+msgctxt "#31508"
+msgid "Loading skin user profiles"
+msgstr "正在加载皮肤用户配置文件"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31509"
+msgid "Holiday"
+msgstr "节日"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31510"
+msgid "Holiday themes"
+msgstr "节日主题"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31511"
+msgid "Shortcut"
+msgstr "快捷方式"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31515"
+msgid "Main Items"
+msgstr "主项目"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31516"
+msgid "Edit items"
+msgstr "编辑项目"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31517"
+msgid "Reverse order"
+msgstr "反向排序"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31519"
+msgid "Empty widgets"
+msgstr "空小组件"
+
+#: /1080i/Includes_Weather_Radar.xml
+msgctxt "#31520"
+msgid "Cloudiness"
+msgstr "云量"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31522"
+msgid "Hiding empty widgets may cause positioning issues after video playback."
+msgstr "隐藏空小组件可能会导致视频播放后界面布局错位。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31523"
+msgid "It is recommended to delete any unused widgets from your configuration instead of hiding them."
+msgstr "建议从配置中删除未使用的小组件，而非隐藏它们。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31524"
+msgid "There is also an overhead refresh cost to performance associated with hiding empty widgets."
+msgstr "隐藏空小组件还会带来额外的刷新开销，影响性能。"
+
+#: /1080i/Includes_Weather_Radar.xml
+msgctxt "#31525"
+msgid "Visibility"
+msgstr "能见度"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31526"
+msgid "Hour"
+msgstr "小时"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31527"
+msgid "Later"
+msgstr "稍后"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31528"
+msgid "Particulate"
+msgstr "颗粒物"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31529"
+msgid "Ozone"
+msgstr "臭氧"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31530"
+msgid "Solar radiation"
+msgstr "太阳辐射"
+
+#: /1080i/Includes_Weather_Forecast.xml
+msgctxt "#31531"
+msgid "Carbon monoxide"
+msgstr "一氧化碳"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31533"
+msgid "Add list"
+msgstr "添加列表"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31535"
+msgid "Restore"
+msgstr "还原"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31536"
+msgid "Choose fallback image folder"
+msgstr "选择备用图像文件夹"
+
+#: /1080i/Custom_1115_Dialog_Shortcuts.xml
+msgctxt "#31537"
+msgid "Edit submenu items"
+msgstr "编辑子菜单项目"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31539"
+msgid "Use online gallery"
+msgstr "使用在线图库"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31540"
+msgid "Use online collection"
+msgstr "使用在线合集"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31541"
+msgid "Next episode"
+msgstr "下一集"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31542"
+msgid "Last episode"
+msgstr "上一集"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31543"
+msgid "Anticipated"
+msgstr "备受期待"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31544"
+msgid "Airing"
+msgstr "播出中"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31545"
+msgid "Premiering"
+msgstr "首映中"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31554"
+msgid "Wall Poster"
+msgstr "墙：海报"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31555"
+msgid "Wall Landscape"
+msgstr "墙：横版"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31556"
+msgid "Wall Square"
+msgstr "墙：方形"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31557"
+msgid "Wall Circle"
+msgstr "墙：圆形"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31560"
+msgid "Bright White"
+msgstr "亮白"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31563"
+msgid "Row Card"
+msgstr "行：卡片"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31567"
+msgid "Add a single item or a list of several items?"
+msgstr "添加单个项目，还是添加包含多个项目的列表？"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31568"
+msgid "Add new item(s)"
+msgstr "添加新项目"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31569"
+msgid "Add item"
+msgstr "添加项目"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31570"
+msgid "Delete item(s)"
+msgstr "删除项目"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31571"
+msgid "Delete a single item or a list of several items?"
+msgstr "删除单个项目，还是删除包含多个项目的列表？"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31572"
+msgid "Delete item"
+msgstr "删除项目"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31573"
+msgid "Delete list"
+msgstr "删除列表"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31576"
+msgid "Pause delay"
+msgstr "暂停延迟"
+
+#: /1080i/Includes_ButtonMenu.xml
+msgctxt "#31579"
+msgid "Prev"
+msgstr "上一屏"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31580"
+msgid "Combined List"
+msgstr "混合：列表"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31581"
+msgid "List Expanded"
+msgstr "列表：展开"
+
+#: /1080i/Custom_1116_Dialog_Shortcuts.xml
+msgctxt "#31583"
+msgid "Prevent reload"
+msgstr "禁止重新加载"
+
+#: /1080i/Includes_Items.xml
+msgctxt "#31585"
+msgid "Overlay"
+msgstr "叠加层"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31586"
+msgid "Customise shortcuts"
+msgstr "自定义快捷方式"
+
+#: /1080i/Includes_OSD.xml
+msgctxt "#31594"
+msgid "Press down"
+msgstr "按“下键”"
+
+#: /1080i/Includes_OSD.xml
+msgctxt "#31595"
+msgid "Press right"
+msgstr "按“右键”"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31596"
+msgid "Additional icons"
+msgstr "附加图标"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31597"
+msgid "Confirmation"
+msgstr "确认"
+
+#: /1080i/Dialogs_DialogGameControllers.xml
+msgctxt "#31598"
+msgid "Controllers"
+msgstr "控制器"
+
+#: /1080i/Dialogs_DialogPVRGroupManager.xml
+msgctxt "#31599"
+msgid "Ungrouped"
+msgstr "未分组"
+
+#: /1080i/Includes_Info.xml
+msgctxt "#31600"
+msgid "Ends at"
+msgstr "结束于"
+
+#: /1080i/Custom_1115_Window_Shortcuts.xml
+msgctxt "#31601"
+msgid "Edit tray"
+msgstr "编辑托盘"
+
+#: /1080i/Dialog_DialogContextMenu.xml
+msgctxt "#31602"
+msgid "Add shortcut"
+msgstr "添加快捷方式"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31604"
+msgid "Additional"
+msgstr "更多"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31605"
+msgid "Next aired"
+msgstr "下次播出"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31610"
+msgid "Seasonal Themes"
+msgstr "季节主题"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31611"
+msgid "Christmas"
+msgstr "圣诞节"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31613"
+msgid "Winter Frost"
+msgstr "冬日寒霜风"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31614"
+msgid "Aussie Christmas"
+msgstr "澳洲圣诞节"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31615"
+msgid "Summer"
+msgstr "夏季"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31617"
+msgid "Halloween"
+msgstr "万圣节"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31620"
+msgid "Atmosphere"
+msgstr "氛围"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31621"
+msgid "Fly-bys"
+msgstr "掠过动画"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31622"
+msgid "Falling props"
+msgstr "飘落道具"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31623"
+msgid "Off"
+msgstr "关闭"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31624"
+msgid "Normal"
+msgstr "正常"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31625"
+msgid "High"
+msgstr "高"
+
+#: /shortcuts/skinviewtypes.json
+msgctxt "#31626"
+msgid "Combined Wall"
+msgstr "混合墙"
+
+#: /1080i/Includes_Views_Combined_Wall.xml
+msgctxt "#31627"
+msgid "Combined Wall Square"
+msgstr "混合墙：方形"
+
+#: /1080i/Includes_Views_Combined_Wall.xml
+msgctxt "#31628"
+msgid "Combined Wall Landscape"
+msgstr "混合墙：横版"
+
+#: /1080i/Includes_Views_Combined_Wall.xml
+msgctxt "#31629"
+msgid "Combined Wall Poster"
+msgstr "混合墙：海报"
+
+#: /1080i/Includes_Views_Combined_Wall.xml
+msgctxt "#31630"
+msgid "Combined Wall Circle"
+msgstr "混合墙：圆形"
+
+#: /1080i/Includes_Views_Combined_Wall.xml
+msgctxt "#31631"
+msgid "Combined Wall Board"
+msgstr "混合墙：看板"
+
+#: /1080i/Includes_Views_Combined_Wall.xml
+msgctxt "#31632"
+msgid "Combined Wall Flyer"
+msgstr "混合墙：横版海报"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31633"
+msgid "Fallback style"
+msgstr "备用样式"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31635"
+msgid "List Poster"
+msgstr "列表：海报"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31636"
+msgid "List Square"
+msgstr "列表：方形"
+
+#: /1080i/Dialog_DialogCustom.xml
+msgctxt "#31637"
+msgid "Trailer source"
+msgstr "预告片来源"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31638"
+msgid "Hub type"
+msgstr "分类中心类型"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31639"
+msgid "Custom"
+msgstr "自定义"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31640"
+msgid "Calendar source"
+msgstr "日历来源"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31642"
+msgid "Outlined"
+msgstr "描边"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31643"
+msgid "Solid"
+msgstr "实心"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31644"
+msgid "This category contains the settings for the home menu, spotlight, startup and skin users."
+msgstr "此分类包含主菜单、精选推荐、启动与皮肤用户的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31645"
+msgid "This category contains the settings for the colour scheme and backgrounds."
+msgstr "此分类包含配色方案与背景的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31646"
+msgid "This category contains the settings for the header, footer, context menu, text and mouse pointer."
+msgstr "此分类包含页眉、页脚、上下文菜单、文字与鼠标指针的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31647"
+msgid "This category contains the settings for viewtypes, indicators, navigation and Live TV."
+msgstr "此分类包含视图类型、指示器、导航与电视直播的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31648"
+msgid "This category contains the settings for widget behaviour and the information dialog widgets and buttons."
+msgstr "此分类包含小组件行为以及信息对话框中小组件与按钮的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31649"
+msgid "This category contains the settings for TMDbHelper, ratings, plotlines and other media details."
+msgstr "此分类包含 TMDbHelper、评分、剧情简介及其他媒体详情的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31650"
+msgid "This category contains the settings for the video OSD, seekbar and background video."
+msgstr "此分类包含视频 OSD、进度条与背景视频的设置。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31651"
+msgid "This category contains the settings for seasonal themes and their effects."
+msgstr "此分类包含季节主题及其效果的设置。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31653"
+msgid "Open the editor to customise the home menu shortcuts and the widgets shown for each item."
+msgstr "打开编辑器，自定义主菜单的快捷方式以及每个项目显示的小组件。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31654"
+msgid "When enabled, the first widget is focused when the home screen loads instead of the menu."
+msgstr "启用后，主界面加载时将聚焦第一个小组件，而不是菜单。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31655"
+msgid "Select whether the home menu is shown along the top of the screen or down the side."
+msgstr "选择主菜单显示在屏幕顶部还是侧边。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31656"
+msgid "Select whether the items in the top menu are shown as text or icons."
+msgstr "选择顶部菜单中的项目显示为文字还是图标。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31657"
+msgid "Select what is shown in the header above the top menu: the date, the profile, or nothing."
+msgstr "选择顶部菜单上方页眉中显示的内容：日期、配置文件或空白。"
+
+#: /1080i/SkinSettings.xml
+msgctxt "#31658"
+msgid "Select whether pressing up on the top menu opens the submenu or the options menu."
+msgstr "选择在顶部菜单按上键时打开子菜单还是选项菜单。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31659"
+msgid "When enabled, the spotlight slides down and dims while the top menu is shown."
+msgstr "启用后，显示顶部菜单时精选推荐会下滑并变暗。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31660"
+msgid "Select whether the spotlight button opens the information dialog or the spotlight menu."
+msgstr "选择精选推荐按钮打开信息对话框还是精选推荐菜单。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31661"
+msgid "Select a preset colour scheme for highlights, backgrounds and dialogs."
+msgstr "为高亮、背景与对话框选择一个预设配色方案。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31665"
+msgid "Choose the image shown on the splash screen while the skin starts."
+msgstr "选择皮肤启动时启动画面显示的图像。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31667"
+msgid "Select the background shown for genres, studios and people that have no artwork of their own."
+msgstr "选择类型、制作公司及人物在自身无封面时显示的背景。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31669"
+msgid "Select whether rating icons are shown in colour or monochrome."
+msgstr "选择评分图标以彩色还是单色显示。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31670"
+msgid "Choose which viewtypes are available for each type of content."
+msgstr "为每种内容类型选择可用的视图类型。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31671"
+msgid "Select whether list views show simple or detailed text labels."
+msgstr "选择列表视图显示简洁还是详细的文字标签。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31672"
+msgid "Choose which status indicators are shown on items."
+msgstr "选择项目上显示哪些状态指示器。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31673"
+msgid "Choose the widgets shown in the video OSD."
+msgstr "选择视频 OSD 中显示的小组件。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31674"
+msgid "Choose the widgets shown in the information dialog."
+msgstr "选择信息对话框中显示的小组件。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31675"
+msgid "Choose the buttons shown in the information dialog."
+msgstr "选择信息对话框中显示的按钮。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31676"
+msgid "Show the currently playing item in the footer."
+msgstr "在页脚显示当前正在播放的项目。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31677"
+msgid "Show the studio logo of the focused item in the footer."
+msgstr "在页脚显示聚焦项目的制作公司图标。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31678"
+msgid "Show the current weather conditions in the header."
+msgstr "在页眉显示当前天气状况。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31679"
+msgid "Show the tray of quick action buttons in the context menu."
+msgstr "在上下文菜单中显示快捷操作按钮托盘。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31680"
+msgid "Show the artwork of the focused item in the context menu."
+msgstr "在上下文菜单中显示聚焦项目的封面。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31681"
+msgid "Set how often widgets with autoscroll enabled move to the next item."
+msgstr "设置启用了自动滚动的小组件切换到下一项目的间隔时间。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31682"
+msgid "When enabled, widgets with a limited number of items end with a Show more item that opens the full folder."
+msgstr "启用后，项目数量受限的小组件末尾会以“显示更多”项目结尾，用于打开完整文件夹。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31683"
+msgid "Select whether widgets with no items show a placeholder or are hidden. Hiding empty widgets can cause positioning issues and reduce performance."
+msgstr "选择无项目的小组件是显示占位符还是隐藏。隐藏空小组件可能导致定位问题并降低性能。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31684"
+msgid "Cycle through the extra fanart of the focused item in the background."
+msgstr "在背景中循环显示聚焦项目的额外剧照。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31685"
+msgid "Select whether pressing back in a media window returns to the previous window or to the parent folder."
+msgstr "选择在媒体窗口按返回键时返回上一窗口还是上一级文件夹。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31686"
+msgid "Select whether the scrollbar jumps by letter when content is sorted alphabetically, or by page."
+msgstr "选择内容按字母排序时滚动条按字母跳转，还是按页跳转。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31688"
+msgid "Automatically scroll long text in textboxes, such as plots."
+msgstr "自动滚动文本框中的长文本，例如剧情简介。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31689"
+msgid "Automatically scroll labels that are too long to fit."
+msgstr "自动滚动过长而无法完整显示的标签。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31690"
+msgid "Set the number of seconds before the video OSD closes automatically."
+msgstr "设置视频 OSD 自动关闭前的秒数。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31691"
+msgid "Select whether the seekbar stays visible, shows information, or hides after playback has been paused for a while."
+msgstr "选择播放暂停一段时间后进度条是保持可见、显示信息还是隐藏。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31692"
+msgid "Set how long playback must be paused before the seekbar behaviour is applied."
+msgstr "设置播放暂停多久之后才应用上述进度条行为。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31693"
+msgid "Select which times are shown on either side of the seekbar."
+msgstr "选择进度条两侧显示的时间。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31694"
+msgid "Show the currently playing video in the background of the interface."
+msgstr "在界面背景中显示当前正在播放的视频。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31695"
+msgid "Enable the TMDbHelper service, which provides extra details, ratings and artwork for the focused item."
+msgstr "启用 TMDbHelper 服务，为聚焦项目提供额外详情、评分与封面。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31696"
+msgid "Choose which ratings are shown for movies."
+msgstr "选择电影显示的评分来源。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31697"
+msgid "Choose which ratings are shown for TV shows."
+msgstr "选择电视剧显示的评分来源。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31698"
+msgid "Select the detail shown above the plot for movies: tagline, genre, director, or nothing."
+msgstr "选择电影剧情简介上方显示的详情：宣传语、类型、导演或空白。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31699"
+msgid "Select the detail shown above the plot for TV shows: tagline, genre, episodes, or nothing."
+msgstr "选择电视剧剧情简介上方显示的详情：宣传语、类型、集数或空白。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31700"
+msgid "Show the rating as stars in the item information."
+msgstr "在项目信息中以星形显示评分。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31701"
+msgid "Show the number of audio channels in the item information."
+msgstr "在项目信息中显示音频声道数。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31702"
+msgid "Show the HDR type in the item information."
+msgstr "在项目信息中显示 HDR 类型。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31703"
+msgid "Select the size of the mouse pointer. The skin reloads to apply the change."
+msgstr "选择鼠标指针的大小。皮肤将重新加载以应用更改。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31704"
+msgid "Keep the splash screen visible until the home screen widgets have loaded."
+msgstr "保持启动画面可见，直到主界面小组件加载完成。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31705"
+msgid "Load hub widgets in the background during startup so that hubs open faster."
+msgstr "启动时在后台加载分类中心小组件，使分类中心打开更快。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31706"
+msgid "Allow each skin user to have their own shortcut and widget configuration, like a lightweight profile."
+msgstr "允许每位皮肤用户拥有自己的快捷方式与小组件配置，类似轻量级配置文件。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31707"
+msgid "Show the skin user selection screen each time the skin starts."
+msgstr "每次皮肤启动时显示皮肤用户选择界面。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31708"
+msgid "Colour the programmes in the EPG grid by genre."
+msgstr "在节目指南网格中按类型为节目配色。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31709"
+msgid "Use TMDbHelper to look up extra details and artwork for PVR programmes."
+msgstr "使用 TMDbHelper 为 PVR 节目查询额外详情与封面。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31710"
+msgid "Decorate the interface with seasonal themes during the dates listed for each theme."
+msgstr "在每个主题所列的日期范围内用季节主题装饰界面。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31711"
+msgid "Select the style of the Christmas theme, shown from Dec 7 to Jan 7, or turn it off."
+msgstr "选择圣诞节主题的样式（12 月 7 日至 1 月 7 日显示），或将其关闭。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31712"
+msgid "Show the Summer Breeze theme from Jun 21 to Aug 15."
+msgstr "在 6 月 21 日至 8 月 15 日显示夏日微风主题。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31713"
+msgid "Show the Halloween Spook theme from Oct 1 to Nov 1."
+msgstr "在 10 月 1 日至 11 月 1 日显示万圣节幽灵主题。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31714"
+msgid "Show the seasonal overlay on top of the background."
+msgstr "在背景上方显示季节叠加层。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31715"
+msgid "Show the looping seasonal animation in the background."
+msgstr "在背景中显示循环播放的季节动画。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31716"
+msgid "Show seasonal animations that occasionally fly across the screen."
+msgstr "显示偶尔飞过屏幕的季节动画。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31717"
+msgid "Select how many seasonal props fall down the screen."
+msgstr "选择屏幕上飘落的季节道具数量。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31718"
+msgid "Reset all skin settings to their default values. This cannot be undone."
+msgstr "将所有皮肤设置重置为默认值。此操作无法撤销。"
+
+#: /1080i/Custom_1115_Window_Shortcuts.xml
+msgctxt "#31719"
+msgid "This category contains the settings for the search hub layout, widgets and discover lists."
+msgstr "此分类包含搜索分类中心的布局、小组件与探索列表的设置。"
+
+#: /1080i/Custom_1115_Window_Shortcuts.xml
+msgctxt "#31720"
+msgid "This category contains the settings for the shortcut, submenu and widgets of this hub."
+msgstr "此分类包含该分类中心的快捷方式、子菜单与小组件的设置。"
+
+#: /1080i/Custom_1115_Window_Shortcuts.xml
+msgctxt "#31721"
+msgid "This category contains the settings for the options menu tiles, power menu and tray."
+msgstr "此分类包含选项菜单磁贴、电源菜单与托盘的设置。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31722"
+msgid "Select how the widgets in the search hub are laid out."
+msgstr "选择搜索分类中心中小组件的排列方式。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31723"
+msgid "Choose the widgets shown in the search hub."
+msgstr "选择搜索分类中心显示的小组件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31724"
+msgid "Show the discover lists in the search hub."
+msgstr "在搜索分类中心显示探索列表。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31725"
+msgid "Include the movie decades list in discover."
+msgstr "在探索中包含电影年代列表。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31726"
+msgid "Include the movie keywords list in discover."
+msgstr "在探索中包含电影关键词列表。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31727"
+msgid "Include MDbList lists in discover."
+msgstr "在探索中包含 MDbList 列表。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31728"
+msgid "Select the type of hub: custom, next aired, Live TV, or add-ons."
+msgstr "选择分类中心类型：自定义、下次播出、电视直播或插件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31730"
+msgid "Customise the submenu items shown for this hub."
+msgstr "自定义该分类中心显示的子菜单项目。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31731"
+msgid "Select how the widgets in this hub are laid out."
+msgstr "选择该分类中心中小组件的排列方式。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31732"
+msgid "Configure the spotlight shown at the top of this hub."
+msgstr "配置该分类中心顶部显示的精选推荐。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31733"
+msgid "Choose the widgets shown in this hub."
+msgstr "选择该分类中心显示的小组件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31734"
+msgid "Select whether the next aired calendar uses your library or Trakt."
+msgstr "选择下次播出日历使用你的媒体库还是 Trakt。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31735"
+msgid "Select whether channels in this hub are shown as square or landscape tiles."
+msgstr "选择该分类中心的频道以方形还是横向磁贴显示。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31736"
+msgid "Show the search or last played section in this hub, depending on the layout."
+msgstr "在该分类中心显示搜索或最近播放区域（取决于布局）。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31737"
+msgid "Show the channels section in this hub."
+msgstr "在该分类中心显示频道区域。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31738"
+msgid "Show the channel groups section in this hub."
+msgstr "在该分类中心显示频道组区域。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31739"
+msgid "Show the recordings section in this hub."
+msgstr "在该分类中心显示录像区域。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31740"
+msgid "Show video add-ons in this hub."
+msgstr "在该分类中心显示视频插件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31741"
+msgid "Show music add-ons in this hub."
+msgstr "在该分类中心显示音乐插件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31742"
+msgid "Show picture add-ons in this hub."
+msgstr "在该分类中心显示图片插件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31743"
+msgid "Show program add-ons in this hub."
+msgstr "在该分类中心显示程序插件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31744"
+msgid "Show game add-ons in this hub."
+msgstr "在该分类中心显示游戏插件。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31745"
+msgid "Select how many tiles are shown in the options menu."
+msgstr "选择选项菜单中显示的磁贴数量。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31746"
+msgid "Select what this tile shows. Choose Custom to set your own shortcut."
+msgstr "选择该磁贴显示的内容。选择“自定义”可设置自己的快捷方式。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31747"
+msgid "Choose the shortcut opened by this custom tile."
+msgstr "选择该自定义磁贴打开的快捷方式。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31748"
+msgid "Set the label shown on this custom tile."
+msgstr "设置该自定义磁贴显示的标签。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31749"
+msgid "Choose the icon shown on this custom tile."
+msgstr "选择该自定义磁贴显示的图标。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31750"
+msgid "Customise the items in the power menu."
+msgstr "自定义电源菜单中的项目。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31751"
+msgid "Customise the buttons in the tray of the options menu."
+msgstr "自定义选项菜单托盘中显示的按钮。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31752"
+msgid "Setup wizard"
+msgstr "设置向导"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31753"
+msgid "Run the setup wizard to choose the home layout, widgets, colours and backgrounds."
+msgstr "运行设置向导，选择主界面布局、小组件、配色与背景。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31754"
+msgid "Welcome to NXE Reborn"
+msgstr "欢迎使用 NXE Reborn"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31755"
+msgid "Choose a recommended setup to get started straight away, or use the steps on the left to set things up yourself. You can change any of these later in Skin settings."
+msgstr "选择推荐的设置方案即可立即开始，或使用左侧的步骤自行设置。之后可在皮肤设置中随时更改这些选项。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31756"
+msgid "Use recommended defaults (library)"
+msgstr "使用推荐默认值（媒体库）"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31757"
+msgid "Skip setup"
+msgstr "跳过设置"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31758"
+msgid "Home layout"
+msgstr "主界面布局"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31759"
+msgid "Choose how the main menu is arranged and what is shown at the top of Home."
+msgstr "选择主菜单的排列方式以及主界面顶部显示的内容。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31760"
+msgid "Replace the Home widgets with a ready-made set. Kodi asks before your current widgets are overwritten. Customise them later in Skin settings."
+msgstr "用现成的一组小组件替换主界面小组件。覆盖当前小组件前 Kodi 会先询问。之后可在皮肤设置中自定义。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31761"
+msgid "My library"
+msgstr "我的媒体库"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31762"
+msgid "Discover"
+msgstr "探索"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31763"
+msgid "Minimal"
+msgstr "极简"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31764"
+msgid "Movies, TV and music hubs with in progress, new and recent items from your library"
+msgstr "电影、剧集和音乐分类中心，包含媒体库中的正在观看、最近添加与最近项目"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31765"
+msgid "Library hubs plus trending items and next aired from TMDb"
+msgstr "媒体库分类中心，加上 TMDb 的趋势项目与下次播出"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31766"
+msgid "Continue watching on home with only the add-ons hub"
+msgstr "主界面仅显示插件分类中心的继续观看"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31768"
+msgid "A colour scheme sets the highlight colour, window background and dialog background together. Adjust each one afterwards if you like."
+msgstr "配色方案会同时设置高亮颜色、窗口背景与对话框背景。之后可分别调整每一项。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31769"
+msgid "Backgrounds"
+msgstr "背景"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31770"
+msgid "Choose the window and dialog backgrounds and how artwork backgrounds are blurred."
+msgstr "选择窗口与对话框背景，以及封面背景的模糊方式。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31771"
+msgid "Finish"
+msgstr "完成"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31772"
+msgid "Select a choice to go back to that step. Select Finish on the left to save, rebuild the widgets and reload the skin."
+msgstr "选择某一项可返回该步骤。选择左侧的“完成”以保存、重建小组件并重新加载皮肤。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31773"
+msgid "Hide parent folder items"
+msgstr "隐藏上一级文件夹项目"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31775"
+msgid "Back"
+msgstr "上一步"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31776"
+msgid "Exit setup"
+msgstr "退出设置"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31777"
+msgid "Step"
+msgstr "步骤"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31780"
+msgid "Choose how to get started"
+msgstr "选择入门方式"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31781"
+msgid "How the main menu is arranged"
+msgstr "主菜单的排列方式"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31782"
+msgid "A starting set of widgets for Home"
+msgstr "主界面的初始小组件组"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31783"
+msgid "Colour scheme and highlight colour"
+msgstr "配色方案与高亮颜色"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31784"
+msgid "Window and dialog backgrounds"
+msgstr "窗口与对话框背景"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31785"
+msgid "Review your choices"
+msgstr "查看你的选择"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31786"
+msgid "Top menu"
+msgstr "顶部菜单"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31787"
+msgid "Top menu with icons"
+msgstr "图标顶部菜单"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31788"
+msgid "Side menu"
+msgstr "侧边菜单"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31789"
+msgid "Text menu across the top"
+msgstr "顶部横向文字菜单"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31790"
+msgid "Icon buttons across the top"
+msgstr "顶部横向图标按钮"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31791"
+msgid "Vertical menu on the left"
+msgstr "左侧垂直菜单"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31792"
+msgid "Highlight colour"
+msgstr "高亮颜色"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31793"
+msgid "Window background"
+msgstr "窗口背景"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31794"
+msgid "Menu style"
+msgstr "菜单样式"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31796"
+msgid "Use recommended defaults (TMDb Helper)"
+msgstr "使用推荐默认值（TMDb Helper）"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31797"
+msgid "Default settings with movies, TV and music hubs and widgets from your library"
+msgstr "默认设置，电影、剧集和音乐分类中心与小组件均来自媒体库"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31798"
+msgid "Default settings with movies, TV and next aired hubs and widgets from TMDb"
+msgstr "默认设置，电影、剧集和下次播出分类中心与小组件均来自 TMDb"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31799"
+msgid "Keep the current settings. Run this wizard again from Skin settings."
+msgstr "保留当前设置。可从皮肤设置中再次运行此向导。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31800"
+msgid "TMDb Helper"
+msgstr "TMDb Helper"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31801"
+msgid "Movies, TV and next aired hubs with trending, popular and new items from TMDb"
+msgstr "电影、剧集和下次播出分类中心，包含 TMDb 的趋势、热门与最新项目"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31803"
+msgid "Review"
+msgstr "确认"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31802"
+msgid "Home screen preset"
+msgstr "主界面预设"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31804"
+msgid "A row for each widget"
+msgstr "每个小组件一行"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31805"
+msgid "One row with a selector to switch widgets"
+msgstr "单行，带切换小组件的选择器"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31806"
+msgid "A grid of items with a selector to switch widgets"
+msgstr "网格排列，带切换小组件的选择器"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31808"
+msgid "Views"
+msgstr "视图"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31809"
+msgid "Seasonal"
+msgstr "季节"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31810"
+msgid "Tools"
+msgstr "工具"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31813"
+msgid "Users"
+msgstr "用户"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31814"
+msgid "Button action"
+msgstr "按钮动作"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31817"
+msgid "Seekbar"
+msgstr "进度条"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31818"
+msgid "Effects"
+msgstr "特效"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31821"
+msgid "Focus widgets"
+msgstr "聚焦小组件"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31822"
+msgid "This category contains the seasonal themes and their effects, the add-ons the skin depends on, the debugging tools and the option to reset skin settings."
+msgstr "此分类包含季节主题及其特效、皮肤所依赖的插件、调试工具以及重置皮肤设置的选项。"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31823"
+msgid "Install the add-on, enable it, or open its settings."
+msgstr "安装插件、启用插件或打开其设置。"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31825"
+msgid "Use recommended defaults (discover)"
+msgstr "使用推荐默认值（探索）"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31826"
+msgid "Default settings with library hubs and widgets plus trending items from TMDb"
+msgstr "默认设置，媒体库分类中心与小组件，加上 TMDb 的趋势项目"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31827"
+msgid "Ranked"
+msgstr "排行"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31828"
+msgid "Stack"
+msgstr "堆叠"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31829"
+msgid "Disc"
+msgstr "光盘"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31830"
+msgid "Shelf"
+msgstr "层架"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31831"
+msgid "Timeline"
+msgstr "时间轴"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31832"
+msgid "Gatefold"
+msgstr "折页"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31833"
+msgid "Show or hide this item in the hubs menu."
+msgstr "在分类中心菜单中显示或隐藏此项目。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31834"
+msgid "Choose the shortcut opened by this item."
+msgstr "选择此项目打开的快捷方式。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31835"
+msgid "Enter the path or action opened by this item directly."
+msgstr "直接输入此项目打开的路径或操作。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31836"
+msgid "Set the label shown for this item."
+msgstr "设置此项目显示的标签。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31837"
+msgid "Choose the icon shown for this item."
+msgstr "选择此项目显示的图标。"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31843"
+msgid "Left"
+msgstr "左侧"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31844"
+msgid "Right"
+msgstr "右侧"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31845"
+msgid "Combined"
+msgstr "混合"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31846"
+msgid "Add hub"
+msgstr "添加分类中心"
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31847"
+msgid "Window and dialog"
+msgstr "窗口与对话框"
+
+#: /1080i/Includes_Actions.xml
+msgctxt "#31848"
+msgid "This replaces your home screen hubs, menus, widgets and spotlights with this preset. Any changes you have made to them will be lost. Continue?"
+msgstr "此预设将替换你的主界面分类中心、菜单、小组件和精选推荐。你对其所做的任何更改都将丢失。是否继续？"
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31849"
+msgid "Search all skin settings by name, section or description."
+msgstr "按名称、分区或说明搜索所有皮肤设置。"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31850"
+msgid "Results"
+msgstr "结果"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31851"
+msgid "Sources"
+msgstr "来源"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31852"
+msgid "Decade"
+msgstr "年代"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31853"
+msgid "Bauhaus"
+msgstr "包豪斯"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31854"
+msgid "Golden Age"
+msgstr "黄金时代"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31855"
+msgid "Expressionist"
+msgstr "表现主义"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31856"
+msgid "Faceted"
+msgstr "棱面"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31857"
+msgid "Mosaic"
+msgstr "马赛克"
+
+#: /1080i/Dialog_DialogShortcuts.xml
+msgctxt "#31858"
+msgid "Also search TMDb discover results for movies and tvshows alongside the search widgets."
+msgstr "除搜索小组件外，同时搜索 TMDb 探索中的电影和剧集结果。"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31859"
+msgid "Japanese Watercolour"
+msgstr "日本水彩"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31860"
+msgid "Surrealist"
+msgstr "超现实"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31861"
+msgid "No results"
+msgstr "无结果"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31863"
+msgid "Search for"
+msgstr "搜索"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31864"
+msgid "movies, TV shows, people and more"
+msgstr "电影、剧集、人物等"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31865"
+msgid "Enter a search term to begin."
+msgstr "输入搜索词即可开始。"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31866"
+msgid "Selector"
+msgstr "选择器"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31867"
+msgid "Standard shows the results of each content type in its own row. Combined shows a single results row with a selector to choose all results or a content type or source."
+msgstr "标准模式将每种内容类型的结果分别显示在各自的行中。混合模式只显示一行结果，并通过选择器在全部结果、某种内容类型或某个来源之间切换。"
+
+#: /1080i/Includes_Search.xml
+msgctxt "#31868"
+msgid "Choose whether the combined selector lists each content type or each source alongside all results."
+msgstr "选择混合模式下的选择器在“全部结果”之外列出各内容类型还是各来源。"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31869"
+msgid "Couture"
+msgstr "高级定制"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31870"
+msgid "Masquerade"
+msgstr "假面舞会"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31872"
+msgid "Logo position"
+msgstr "标志位置"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31873"
+msgid "Move the logo, text and profile selector on the splash and login screens upwards."
+msgstr "将启动画面和登录界面上的标志、文字与用户选择器整体上移。"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31875"
+msgid "Show the splash screen with the current position. Press any button, click or move the mouse to close the preview."
+msgstr "按当前位置预览启动画面。按任意键、点击或移动鼠标即可关闭预览。"
+
+msgctxt "#31876"
+msgid "Filter the skin settings by tag."
+msgstr "按标签筛选皮肤设置。"
+
+msgctxt "#31877"
+msgid "Choose the style of the search results of each content type. Content types set to Default and results without a content type use the Default style."
+msgstr "选择每种内容类型搜索结果的样式。设为「默认」的内容类型以及没有内容类型的结果，均使用默认样式。"
+
+msgctxt "#31878"
+msgid "Decoder"
+msgstr "解码器"
+
+msgctxt "#31879"
+msgid "Output"
+msgstr "输出"
+
+msgctxt "#31880"
+msgid "Adjust"
+msgstr "调整"
+
+msgctxt "#31881"
+msgid "Select whether the item details are shown as plain text or as pills."
+msgstr "选择项目详情以纯文本还是胶囊标签显示。"
+
+msgctxt "#31882"
+msgid "Pill"
+msgstr "胶囊标签"
+
+msgctxt "#31883"
+msgid "Choose which ratings are shown for episodes."
+msgstr "选择剧集显示的评分来源。"
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31884"
+msgid "Anime"
+msgstr "动漫"
+
+#: /1080i/Dialog_DialogSubtitles.xml
+msgctxt "#31885"
+msgid "Change service"
+msgstr "更换服务"
+
+#: /1080i/Includes_Weather_Trend_UV.xml
+msgctxt "#31887"
+msgid "Very high"
+msgstr "很高"
+
+#: /1080i/Includes_Weather_Trend_UV.xml
+msgctxt "#31888"
+msgid "Moderate"
+msgstr "中等"

@@ -1,0 +1,55 @@
+{
+    "folder": "1080i",
+    "output": "script-skinvariables-generator-includes-{skinuser}.xml",
+    "header": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<includes>",
+    "footer": "</includes>",
+    "buildv": "0.3.27",
+    "skinid": "skin.nxe",
+    "getnfo": {},
+    "global": {
+        "parts_visible": {
+            "template": "True"
+        },
+        "widget_category_visible": {
+            "template": "True"
+        }
+    },
+    "genxml": [
+        {
+            "datafile": "generator/data/base/home_widgets.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_submenu.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_hubs.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_hubs_controllist.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_hubs_variables.xml"
+        },
+        {
+            "datafile": "generator/data/base/power_main.xml"
+        },
+        {
+            "datafile": "generator/data/base/power_tray.xml"
+        },
+        {
+            "datafile": "generator/data/base/power_load.xml"
+        },
+        {
+            "datafile": "generator/data/base/ratings_includes.xml"
+        },
+        {
+            "datafile": "generator/data/base/ratings_monitor.xml"
+        },
+        {
+            "datafile": "generator/data/base/nxe_sections.xml"
+        },
+        {
+            "datafile": "generator/data/base/nxe_boxes_lists.xml"
+        }
+    ]
+}

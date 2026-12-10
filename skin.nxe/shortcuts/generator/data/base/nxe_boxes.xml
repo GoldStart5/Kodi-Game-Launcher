@@ -1,0 +1,19 @@
+<contents>
+    <value name="comments">NXE boxes: submenu items of each section, shown only while their section is focused</value>
+    <template>generator/data/parts/basic_include.xmltemplate</template>
+    <value name="includes_name">skinvariables-nxe-{item}-boxes</value>
+    <value name="includes_part">
+        <items menu="{item}">
+            <item>
+                <template>generator/data/parts/menu_item.xmltemplate</template>
+                <datafile>generator/data/setup/onclick_path.xml</datafile>
+                <condition>{item_disabled}!=True</condition>
+                <condition>{item_label}!=</condition>
+                <value name="parts_visible">String.IsEqual(Container(9000).ListItem.Property(boxmenu),{item_menu})</value>
+                <value name="parts_additional"><![CDATA[
+                <property name="boxmenu">{item_menu}</property>
+                ]]></value>
+            </item>
+        </items>
+    </value>
+</contents>

@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn 2.3.9 (new skin):** Xbox 360 NXE style home screen on top of Arctic Fuse 3 by jurialmunkey. Needs the Jurialmunkey repository for its dependencies. The repository now also publishes add-on screenshots, so they show on the add-on information page.
 - **NXE Reborn UI Sounds 1.0.1:** adds a sound for going back.
 - **NXE Reborn UI Sounds 1.0.0 (new):** Xbox 360 NXE style navigation, select, context menu, notification and startup sounds. Choose it in Settings > Interface > Sound > UI sounds.
 - **Game Launcher 1.7.2:** the "Trigger file name" setting is removed. A game is always started by a file named `Play.avi`, the same name the Games importer creates, so the two add-ons can no longer disagree. If you changed the name before, rename your trigger files to `Play.avi`.

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <defaultcontrol always="true">5</defaultcontrol>
     <onload>CancelAlarm(osd_timeout,true)</onload>
     <controls>

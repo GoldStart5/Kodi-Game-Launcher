@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <zorder>0</zorder>
     <defaultcontrol always="true">11</defaultcontrol>
     <include>Animation_OSD_Dialog_WindowChange</include>

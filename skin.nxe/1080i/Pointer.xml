@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Foundation -->
 <window id="105">
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
 
 
     <controls>

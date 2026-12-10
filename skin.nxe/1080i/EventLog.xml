@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <include content="Action_SettingsCategories_Onload">
         <param name="defaultcontrol">8000</param>
     </include>

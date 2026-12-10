@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <views>500,501,503,502</views>
     <defaultcontrol always="true">500</defaultcontrol>
     <menucontrol>67</menucontrol>

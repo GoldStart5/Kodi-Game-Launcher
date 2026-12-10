@@ -3,6 +3,8 @@
      using the template controls below, configures the search box and tags button in place, sets the description in textbox 6, and removes the
      template controls from the generated window. -->
 <window>
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <include content="Action_SettingsCategories_Onload">
         <param name="defaultcontrol">3</param>
     </include>

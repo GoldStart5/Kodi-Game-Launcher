@@ -6,6 +6,7 @@
         <param name="label2">ListItem.Label2</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <left>40</left>
                 <right>40</right>
                 <control type="group">
@@ -180,6 +181,7 @@
         <param name="icon">$INFO[ListItem.Icon]</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <left>-740</left>
                 <right>740</right>
                 <control type="group">
@@ -240,6 +242,7 @@
         <param name="preview">Wireframe_Preview</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <left>-740</left>
                 <right>740</right>
                 <control type="group">
@@ -261,6 +264,7 @@
         <param name="current">ListItem.IsSelected</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <left>-740</left>
                 <right>740</right>
                 <control type="group">
@@ -508,6 +512,7 @@
         <param name="include_hintlabel">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <right>20</right>
                 <control type="group">
                     <width>40</width>
@@ -599,6 +604,7 @@
         <param name="right">20</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <right>$PARAM[right]</right>
                 <left>20</left>
                 <bottom>$PARAM[bottom]</bottom>
@@ -672,6 +678,7 @@
         <param name="channelwidth">480</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[channelwidth]</width>
                 <include content="Layout_PVRGuide_Channels">
                     <param name="detailed">$PARAM[detailed]</param>
@@ -1139,6 +1146,7 @@
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <right>$PARAM[right]</right>
                 <visible>$PARAM[visible]</visible>
                 <control type="group">
@@ -1177,6 +1185,7 @@
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <left>$PARAM[misc]</left>
                 <right>$PARAM[misc]</right>
 
@@ -1305,6 +1314,7 @@
         <param name="diffuse">diffuse/landscape_w249_h140.png</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <height>$PARAM[item_h]</height>
 
                 <control type="group">
@@ -1581,6 +1591,7 @@
         <param name="selected">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <include content="Object_Control" condition="$PARAM[selected]">
@@ -1663,6 +1674,7 @@
         <param name="selected">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <right>$PARAM[right]</right>
                 <width>$PARAM[width]</width>
                 <centertop>50%</centertop>
@@ -1765,6 +1777,7 @@
         <param name="misc">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <visible>$PARAM[selected] | $PARAM[misc]</visible>
                 <include content="Object_Control">
                     <param name="control">image</param>
@@ -1882,6 +1895,7 @@
         <param name="detailed">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <include content="Object_Control" condition="$PARAM[selected]">
@@ -2036,6 +2050,7 @@
         <param name="affix" />
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <include content="NxeReflectBelow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$VAR[Image_Card_Fanart]</param></include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
@@ -2127,6 +2142,7 @@
         <param name="diffuse">diffuse/landscape_w1680_h670.png</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <control type="group">
@@ -2164,6 +2180,7 @@
         <param name="filmstrip_axis">Vertical</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <include content="NxeReflectBelow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$PARAM[icon]</param></include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
@@ -2246,6 +2263,7 @@
         <param name="poster_left">0</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <include content="$PARAM[behind]">
@@ -2319,6 +2337,7 @@
         <param name="selected">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <top>10</top>
                 <right>0</right>
                 <width>290</width>
@@ -2421,6 +2440,7 @@
         <param name="selected">false</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <include content="Layout_Timeline_Track" condition="$PARAM[selected]">
@@ -2511,6 +2531,7 @@
         <param name="icon">$VAR[Image_Reviews]</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <control type="group">
@@ -2557,6 +2578,7 @@
         <param name="font">font_main</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <control type="group">
@@ -2615,6 +2637,7 @@
         <param name="affix" />
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <include content="NxeReflectBelow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$PARAM[icon]</param></include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
@@ -2673,6 +2696,7 @@
         <param name="affix" />
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
                 <control type="group">
@@ -2861,6 +2885,7 @@
         <param name="misc">true</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
 
@@ -2949,6 +2974,7 @@
         <param name="include_generic">true</param>
         <definition>
             <control type="group">
+                <include condition="$PARAM[selected]">NxeFocusLift</include>
                 <include content="NxeReflectBelow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$PARAM[icon]</param></include>
 
                 <width>$PARAM[item_w]</width>

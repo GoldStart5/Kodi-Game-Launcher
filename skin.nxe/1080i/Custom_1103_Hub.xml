@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window" id="1103">
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <include>skinvariables-1103widgets-standard-onunload</include>
     <include content="Hub_Onload">
         <param name="window_id">1103</param>

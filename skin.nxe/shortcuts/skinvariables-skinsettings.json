@@ -1824,6 +1824,21 @@
             "tags": [
                 "NXE"
             ]
+        },
+        "nxe_no_lib_anim": {
+            "label": "Library focus animation",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "Focused items in libraries and other screens move forward a little (not used on Home or Settings)",
+            "selected": "!Skin.HasSetting(nxe_no_lib_anim)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_no_lib_anim)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
         }
     }
 }

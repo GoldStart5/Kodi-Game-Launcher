@@ -10,6 +10,8 @@
      sets the local TMDbHelper.WidgetContainer to the shown all results container. In the combined layout the selected
      item of source list 200 decides the results of the all results container and the content type lists are left out. -->
 <window>
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <onload>ClearProperty(Background.ShowOverlay,Home)</onload>
     <include>Action_Blur_Onload</include>
 

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window">
+    <onunload condition="$EXP[NxeFloorHidden]">SetProperty(nxefloor,hidden,home)</onunload>
+    <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <defaultcontrol always="true">52</defaultcontrol>
     <onunload>SetProperty(System.ProfileNumber,$INFO[Container(52).CurrentItem],Home)</onunload>
     <controls>

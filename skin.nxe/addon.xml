@@ -1,4 +1,4 @@
-<addon id="skin.nxe" name="NXE Reborn" provider-name="NXE fork of Arctic Fuse 3 by jurialmunkey" version="2.3.9">
+<addon id="skin.nxe" name="NXE Reborn" provider-name="GoldStart5" version="2.3.10">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
@@ -26,11 +26,11 @@
         <summary lang="de">Ein minimalistisches, zeilenbasiertes Skin</summary>
         <summary lang="zh">简约行式布局皮肤</summary>
         <summary lang="ar">سكن مخفف بقوائم افقية</summary>
-        <description lang="en">NXE Reborn gives Kodi the look of the Xbox 360 "New Xbox Experience" dashboard. The home screen is a carousel of sections and boxes with an optional stage floor, plus library enter and exit animations. Everything else is Arctic Fuse 3.
+        <description lang="en">NXE Reborn, by GoldStart5, gives Kodi the look of the Xbox 360 "New Xbox Experience" dashboard. The home screen is a carousel of sections and boxes with an optional stage floor, plus library enter and exit animations. Everything else is Arctic Fuse 3.
 
 IMPORTANT: NXE Reborn is built on Arctic Fuse 3 and needs the same add-ons that skin needs: Skin Variables, Texture Maker, TMDb Helper, and the Arctic splash, studio logo, weather icon and Inter font resource add-ons. They are not in this repository. Install the Jurialmunkey repository first (repository.jurialmunkey), then install NXE Reborn so Kodi can install those dependencies for you.
 
-Credits: NXE Reborn is a fork of Arctic Fuse 3 by jurialmunkey (https://github.com/jurialmunkey/skin.arctic.fuse.3), and all the credit for the skin underneath goes to him. The reflection mask and contact shadow textures come from Arctic: Zephyr (martian) by jurialmunkey, beatmasterrs and martian89. Licensed CC BY-NC-SA 4.0, like the original: free to use and share with credit, not for commercial use.</description>
+Credits: NXE Reborn is a fork of Arctic Fuse 3, a skin created by jurialmunkey (https://github.com/jurialmunkey/skin.arctic.fuse.3), and all the credit for the skin underneath goes to him. The NXE changes (the Xbox 360 style home screen) are by GoldStart5. The reflection mask and contact shadow textures come from Arctic: Zephyr (martian) by jurialmunkey, beatmasterrs and martian89. Licensed CC BY-NC-SA 4.0, like the original: free to use and share with credit, not for commercial use.</description>
         <description lang="es">NXE Reborn es una skin minimalista de diseño horizontal con widgets personalizables</description>
         <description lang="de">NXE Reborn ist ein minimalistisches, zeilenbasiertes Skin mit anpassbaren Widgets</description>
         <description lang="zh">NXE Reborn 是一款采用简约行式布局的 Kodi 皮肤，支持小组件自定义功能</description>

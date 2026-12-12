@@ -22,6 +22,10 @@
             "label": "$LOCALIZE[480]",
             "description": "$LOCALIZE[31645]"
         },
+        "nxe": {
+            "label": "NXE",
+            "description": "Xbox 360 dashboard look: stage floor, haze and profile picture"
+        },
         "interface": {
             "label": "$LOCALIZE[14206]",
             "description": "$LOCALIZE[31646]"
@@ -45,10 +49,6 @@
         "tools": {
             "label": "$LOCALIZE[31810]",
             "description": "$LOCALIZE[31822]"
-        },
-        "nxe": {
-            "label": "NXE",
-            "description": "Xbox 360 dashboard look: stage floor"
         }
     },
     "groups": {
@@ -1780,6 +1780,21 @@
                 }
             ]
         },
+        "nxe_no_lib_anim": {
+            "label": "Library focus animation",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "Focused items in libraries and other screens move forward a little (not used on Home or Settings)",
+            "selected": "!Skin.HasSetting(nxe_no_lib_anim)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_no_lib_anim)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
         "nxe_no_floor": {
             "label": "Stage floor on every screen",
             "control": "radiobutton",
@@ -1795,15 +1810,48 @@
                 "NXE"
             ]
         },
+        "nxe_xbox_floor": {
+            "label": "$VAR[NxeDim_nxe_xbox_floor]",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "Replace the default floor with the original Xbox stage floor image",
+            "selected": "Skin.HasSetting(nxe_xbox_floor)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_xbox_floor)",
+                    "condition": "!Skin.HasSetting(nxe_no_floor)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_dark_floor": {
+            "label": "$VAR[NxeDim_nxe_dark_floor]",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "Use a dark floor instead of the light one (takes priority over the Xbox floor)",
+            "selected": "Skin.HasSetting(nxe_dark_floor)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_dark_floor)",
+                    "condition": "!Skin.HasSetting(nxe_no_floor)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
         "nxe_no_haze": {
-            "label": "Horizon haze",
+            "label": "$VAR[NxeDim_nxe_no_haze]",
             "control": "radiobutton",
             "group": "nxe_look",
             "description": "Soft haze along the floor horizon; moves with the floor",
             "selected": "!Skin.HasSetting(nxe_no_haze)",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(nxe_no_haze)"
+                    "action": "Skin.ToggleSetting(nxe_no_haze)",
+                    "condition": "!Skin.HasSetting(nxe_no_floor)"
                 }
             ],
             "tags": [
@@ -1811,29 +1859,30 @@
             ]
         },
         "nxe_haze_dark": {
-            "label": "Dark horizon haze",
+            "label": "$VAR[NxeDim_nxe_haze_dark]",
             "control": "radiobutton",
             "group": "nxe_look",
             "description": "Use a deep shadow haze instead of the light one",
             "selected": "Skin.HasSetting(nxe_haze_dark)",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(nxe_haze_dark)"
+                    "action": "Skin.ToggleSetting(nxe_haze_dark)",
+                    "condition": "![Skin.HasSetting(nxe_no_floor) | Skin.HasSetting(nxe_no_haze)]"
                 }
             ],
             "tags": [
                 "NXE"
             ]
         },
-        "nxe_no_lib_anim": {
-            "label": "Library focus animation",
+        "nxe_no_profile": {
+            "label": "Profile picture on Home",
             "control": "radiobutton",
             "group": "nxe_look",
-            "description": "Focused items in libraries and other screens move forward a little (not used on Home or Settings)",
-            "selected": "!Skin.HasSetting(nxe_no_lib_anim)",
+            "description": "Show your profile picture with a soft reflection at the bottom right of Home",
+            "selected": "!Skin.HasSetting(nxe_no_profile)",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(nxe_no_lib_anim)"
+                    "action": "Skin.ToggleSetting(nxe_no_profile)"
                 }
             ],
             "tags": [

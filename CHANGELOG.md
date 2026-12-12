@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn 2.5.0:** updated skin files.
 - **Video Background 1.0.5:** two sliders (0 to 3000 ms): the delay before the video stops and the delay before it starts, for the library and the movie/TV show information screen.
 - **Theme & Trailer Grabber 1.0.7:** the video length is now shown in front of each title in the results list (for example `[3:45] Title`), so it is visible in every skin.
 - **NXE Reborn 2.4.0:** updated skin files. Version 2.3.9 was removed from the repository (2.3.10 stays).

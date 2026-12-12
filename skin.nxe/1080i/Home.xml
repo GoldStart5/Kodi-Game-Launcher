@@ -100,5 +100,9 @@
 <control type="label"><right>140</right><top>36</top><width>400</width><height>36</height><align>right</align><aligny>center</aligny><font>font_main_bold</font><textcolor>main_fg_100</textcolor><label>$INFO[System.Time(h:mm xx)]</label></control>
 <control type="label"><right>140</right><top>68</top><width>400</width><height>30</height><align>right</align><aligny>center</aligny><font>font_tiny</font><textcolor>main_fg_70</textcolor><label>$INFO[System.Date(DDD d mmm)]</label></control>
 </control>
+<control type="group"><visible>!Skin.HasSetting(nxe_no_profile)</visible><animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="220"/></animation>
+<control type="image"><left>1677</left><top>875</top><width>90</width><height>90</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="diffuse/circle/circle_120.png" background="true">$VAR[Image_ProfileThumb]</texture></control>
+<control type="image"><left>1677</left><top>965</top><width>90</width><height>90</height><aspectratio scalediffuse="false">scale</aspectratio><texture flipy="true" diffuse="nxe/profile_reflect.png" background="true">$VAR[Image_ProfileThumb]</texture></control>
+</control>
 </controls>
 </window>

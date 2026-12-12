@@ -313,7 +313,8 @@ def _show_entries(entries, kind, ident):
         else:
             l2 = '%s%s' % (r['channel'], ('  -  %s' % r['duration']) if r['duration'] else '')
             thumb = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % r['id']
-            _add(r['title'], _url(action='pick', vid=r['id'], t=r['title'], kind=kind, **ident),
+            label = ('[%s] %s' % (r['duration'], r['title'])) if r['duration'] else r['title']
+            _add(label, _url(action='pick', vid=r['id'], t=r['title'], kind=kind, **ident),
                  folder=False, art={'thumb': thumb, 'icon': thumb}, label2=l2)
 
 

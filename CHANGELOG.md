@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Theme & Trailer Grabber 1.0.7:** the video length is now shown in front of each title in the results list (for example `[3:45] Title`), so it is visible in every skin.
 - **NXE Reborn 2.4.0:** updated skin files. Version 2.3.9 was removed from the repository (2.3.10 stays).
 - **NXE Reborn 2.3.10:** the add-on information now names GoldStart5 as the author of NXE Reborn and credits jurialmunkey as the creator of Arctic Fuse 3, which it is built on (previously the wording could be read as jurialmunkey making the fork).
 - **NXE Reborn 2.3.9 (new skin):** Xbox 360 NXE style home screen on top of Arctic Fuse 3 by jurialmunkey. Needs the Jurialmunkey repository for its dependencies. The repository now also publishes add-on screenshots, so they show on the add-on information page.

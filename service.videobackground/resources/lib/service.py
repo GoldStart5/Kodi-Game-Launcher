@@ -31,7 +31,8 @@ from .prepare import FINAL_EXT, Preparer, cache_key
 from .themes_link import ThemesLink, data_dir as themes_data_dir
 
 TICK = 0.5
-FAST_TICK = 0.05             # while a screen delay runs, so it is exact
+REPEAT_AFTER = 2.0           # set repeat only after Kodi has finished opening the video
+TARGET_EVERY = 5.0           # how often the prepared-file checks (disk) run
 R_LIBRARY = 'library'
 R_INFO = 'movie or TV show information'
 START_SETTLE = 3.0           # seconds after login before the first start
@@ -150,7 +151,9 @@ class BackgroundService(object):
         self.fs_next = 0.0
         self.started_at = 0.0
         self.screen_enter = None        # when the library / information screen was entered
-        self.fast_until = 0.0
+        self.wake_at = 0.0              # a delay ends then: wake up exactly once, no polling
+        self.target_checked = 0.0
+        self.settings_just_changed = False
 
     # -- helpers ---------------------------------------------------------
     def _on_av_started(self, path):
@@ -333,6 +336,7 @@ class BackgroundService(object):
                 self.preparer.cancel()
                 self.preparer.failed.clear()
             self.warned.clear()
+            self.settings_just_changed = True
             self.errors = 0
             self.hold_until = min(self.hold_until, now + 0.5)
 
@@ -368,7 +372,7 @@ class BackgroundService(object):
         if not playing:
             self.other_file = None
 
-        if ours and not self.repeat_set:
+        if ours and not self.repeat_set and now - self.started_at >= REPEAT_AFTER:
             self.repeat_set = set_repeat('one')
             if self.repeat_set:
                 self.errors = 0
@@ -390,7 +394,11 @@ class BackgroundService(object):
             elif not src:
                 self.stop('no video set')
             else:
-                target = self.target_file(src)
+                if now - self.target_checked >= TARGET_EVERY or self.settings_just_changed:
+                    self.target_checked, self.settings_just_changed = now, False
+                    target = self.target_file(src)
+                else:
+                    target = self.playing        # nothing to look at right now
                 if not target:
                     # e.g. the video was changed and the new one is still being prepared
                     self.stop('the video changed')
@@ -417,14 +425,15 @@ class BackgroundService(object):
         if reason in (R_LIBRARY, R_INFO):
             if self.screen_enter is None:
                 self.screen_enter = now
-                self.fast_until = now + c.stop_delay + 0.2
+                if c.stop_delay:
+                    self.wake_at = now + c.stop_delay
             if ours and now - self.screen_enter < c.stop_delay:
                 return True, ''                    # not yet: keep playing
         elif self.screen_enter is not None:
             self.screen_enter = None
             if want and not ours and c.start_delay:
                 self.hold_until = max(self.hold_until, now + c.start_delay)
-                self.fast_until = now + c.start_delay + 0.2
+                self.wake_at = now + c.start_delay
                 debug('Left the library/information: starting in %d ms' % int(c.start_delay * 1000))
         return want, reason
 
@@ -441,7 +450,11 @@ class BackgroundService(object):
                 self.tick()
             except Exception:
                 log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
-            if self.monitor.waitForAbort(FAST_TICK if time.monotonic() < self.fast_until else TICK):
+            wait = TICK
+            left = self.wake_at - time.monotonic()
+            if 0 < left < TICK:
+                wait = left + 0.005      # sleep right up to the end of a delay, then check once
+            if self.monitor.waitForAbort(wait):
                 break
         self.preparer.cancel()
         self.themes.release('Kodi is closing')

@@ -44,6 +44,8 @@ class Config(object):
         self.video = gs('video_path').strip()
         self.show_in_library = gb('show_in_library')
         self.show_in_info = gb('show_in_info')
+        self.stop_delay = max(0, min(3000, gi('stop_delay_ms'))) / 1000.0
+        self.start_delay = max(0, min(3000, gi('start_delay_ms'))) / 1000.0
 
         self.stop_unfocused = gb('stop_unfocused')
         self.idle_minutes = max(0, gi('idle_stop_minutes'))

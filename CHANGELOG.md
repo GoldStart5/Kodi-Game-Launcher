@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Video Background 1.0.7:** the delays are now exact (about 0.1 s). The library and information screen are noticed within 100 ms by a very light check, and the start delay counts the time Kodi needs to open the video, so the picture shows at the set time.
 - **NXE Reborn 2.5.0:** new dark stage floor theme and original Xbox stage floor theme. The icons are now animated while you navigate, and the boxes have better textures.
 - **Video Background 1.0.5:** two sliders (0 to 3000 ms): the delay before the video stops and the delay before it starts, for the library and the movie/TV show information screen.
 - **Theme & Trailer Grabber 1.0.7:** the video length is now shown in front of each title in the results list (for example `[3:45] Title`), so it is visible in every skin.

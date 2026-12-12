@@ -31,7 +31,10 @@ from .prepare import FINAL_EXT, Preparer, cache_key
 from .themes_link import ThemesLink, data_dir as themes_data_dir
 
 TICK = 0.5
-FAST_TICK = 0.05             # while a screen delay runs, so it is exact
+WATCH = 0.1                  # light screen watcher: one cheap window check
+DEFAULT_LATENCY = 0.6        # until the real time Kodi needs to open the video is known
+REPEAT_AFTER = 2.0           # set repeat only after Kodi has finished opening the video
+TARGET_EVERY = 5.0           # how often the prepared-file checks (disk) run
 R_LIBRARY = 'library'
 R_INFO = 'movie or TV show information'
 START_SETTLE = 3.0           # seconds after login before the first start
@@ -149,13 +152,21 @@ class BackgroundService(object):
         self.cleaned_for = None
         self.fs_next = 0.0
         self.started_at = 0.0
-        self.screen_enter = None        # when the library / information screen was entered
-        self.fast_until = 0.0
+        self.wake_at = 0.0              # a delay ends then: wake up exactly once, no polling
+        self.in_screen = False          # library / information screen (where the video is hidden)
+        self.screen_change_at = 0.0     # when the last change was seen
+        self.left_pending = False
+        self.latency = DEFAULT_LATENCY  # learned: start request -> first picture
+        self.av_at = 0.0
+        self.target_checked = 0.0
+        self.settings_just_changed = False
 
     # -- helpers ---------------------------------------------------------
     def _on_av_started(self, path):
         """Kodi callback thread: real media started -> Cinema Themes back to normal."""
-        if not (self.playing and same_file(path, self.playing)):
+        if self.playing and same_file(path, self.playing):
+            self.av_at = time.monotonic()
+        else:
             self.themes.release('other media started')
 
     def _on_encode_start(self, enc):
@@ -272,6 +283,7 @@ class BackgroundService(object):
         pl.add(path, self._blank_item(path))
         self.playing = path
         self.started_at = time.monotonic()
+        self.av_at = 0.0
         self.repeat_set = False
         self.stopping = False
         if self.cfg.keep_themes:
@@ -333,6 +345,7 @@ class BackgroundService(object):
                 self.preparer.cancel()
                 self.preparer.failed.clear()
             self.warned.clear()
+            self.settings_just_changed = True
             self.errors = 0
             self.hold_until = min(self.hold_until, now + 0.5)
 
@@ -368,11 +381,18 @@ class BackgroundService(object):
         if not playing:
             self.other_file = None
 
-        if ours and not self.repeat_set:
+        if ours and self.av_at and self.av_at >= self.started_at:
+            took = min(3.0, self.av_at - self.started_at)
+            self.latency = took if self.latency == DEFAULT_LATENCY else 0.5 * self.latency + 0.5 * took
+            debug('Kodi needed %d ms to show the video' % int(took * 1000))
+            self.av_at = 0.0
+
+        if ours and not self.repeat_set and now - self.started_at >= REPEAT_AFTER:
             self.repeat_set = set_repeat('one')
             if self.repeat_set:
                 self.errors = 0
 
+        self.watch(now)
         want, reason = self.wanted()
         want, reason = self._screen_delays(want, reason, ours, now)
         if not self.cfg.enabled or not self.cfg.keep_themes:
@@ -390,7 +410,11 @@ class BackgroundService(object):
             elif not src:
                 self.stop('no video set')
             else:
-                target = self.target_file(src)
+                if now - self.target_checked >= TARGET_EVERY or self.settings_just_changed:
+                    self.target_checked, self.settings_just_changed = now, False
+                    target = self.target_file(src)
+                else:
+                    target = self.playing        # nothing to look at right now
                 if not target:
                     # e.g. the video was changed and the new one is still being prepared
                     self.stop('the video changed')
@@ -409,23 +433,50 @@ class BackgroundService(object):
 
         self._clear_resume(now)
 
+    def _screen_reason(self):
+        c = self.cfg
+        if not c.show_in_info and xbmc.getCondVisibility(VIDEO_INFO):
+            return R_INFO
+        if not c.show_in_library and xbmc.getCondVisibility(LIBRARY):
+            return R_LIBRARY
+        return None
+
+    def watch(self, now):
+        """One cheap window check. Remembers the moment the library / information screen is
+        entered or left, so the delays are counted from the real moment, not from the next
+        full check. Returns True when it changed."""
+        inside = self._screen_reason() is not None
+        if inside == self.in_screen:
+            return False
+        self.in_screen = inside
+        self.screen_change_at = now
+        c = self.cfg
+        if inside:
+            self.left_pending = False
+            if c.stop_delay:
+                self.wake_at = now + c.stop_delay
+        else:
+            self.left_pending = True
+        return True
+
     def _screen_delays(self, want, reason, ours, now):
         """Custom delays for the library and the movie/TV show information screen:
         the video keeps playing for `stop_delay` after you enter, and after you leave it
-        waits `start_delay` before it starts again."""
+        waits `start_delay` (minus the time Kodi needs to open the video, so the picture
+        shows up at the set time) before it starts again."""
         c = self.cfg
         if reason in (R_LIBRARY, R_INFO):
-            if self.screen_enter is None:
-                self.screen_enter = now
-                self.fast_until = now + c.stop_delay + 0.2
-            if ours and now - self.screen_enter < c.stop_delay:
+            if ours and self.in_screen and now + 0.002 - self.screen_change_at < c.stop_delay:
                 return True, ''                    # not yet: keep playing
-        elif self.screen_enter is not None:
-            self.screen_enter = None
+        if self.left_pending:
+            self.left_pending = False
             if want and not ours and c.start_delay:
-                self.hold_until = max(self.hold_until, now + c.start_delay)
-                self.fast_until = now + c.start_delay + 0.2
-                debug('Left the library/information: starting in %d ms' % int(c.start_delay * 1000))
+                due = self.screen_change_at + max(0.0, c.start_delay - self.latency)
+                if due > now:
+                    self.hold_until = max(self.hold_until, due)
+                    self.wake_at = due
+                debug('Left the library/information: video starts in %d ms (Kodi needs about %d ms)'
+                      % (int(c.start_delay * 1000), int(self.latency * 1000)))
         return want, reason
 
     def run(self):
@@ -436,13 +487,32 @@ class BackgroundService(object):
                 break
             if self.monitor.waitForAbort(0.5):
                 break
+        next_full = 0.0
         while not self.monitor.abortRequested():
-            try:
-                self.tick()
-            except Exception:
-                log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
-            if self.monitor.waitForAbort(FAST_TICK if time.monotonic() < self.fast_until else TICK):
+            now = time.monotonic()
+            if now >= next_full or (self.wake_at and now >= self.wake_at):
+                try:
+                    self.tick()
+                except Exception:
+                    log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
+                now = time.monotonic()
+                next_full = now + TICK
+                if self.wake_at and now >= self.wake_at:
+                    self.wake_at = 0.0
+            c = self.cfg
+            # only while it can matter: the video plays, or we are inside the screen
+            watching = bool(self.playing or self.in_screen)
+            wait = min(WATCH if watching else TICK, max(0.0, next_full - now))
+            if self.wake_at:
+                wait = min(wait, max(0.0, self.wake_at - now) + 0.005)
+            if self.monitor.waitForAbort(max(wait, 0.005)):
                 break
+            if watching:
+                try:
+                    if self.watch(time.monotonic()):
+                        next_full = 0.0            # act on it right now
+                except Exception:
+                    pass
         self.preparer.cancel()
         self.themes.release('Kodi is closing')
         if self.playing:

@@ -36,7 +36,7 @@
           <default>0</default>
           <constraints>
             <minimum>0</minimum>
-            <step>100</step>
+            <step>10</step>
             <maximum>3000</maximum>
           </constraints>
           <control type="slider" format="integer">
@@ -48,7 +48,7 @@
           <default>0</default>
           <constraints>
             <minimum>0</minimum>
-            <step>100</step>
+            <step>10</step>
             <maximum>3000</maximum>
           </constraints>
           <control type="slider" format="integer">

@@ -161,3 +161,19 @@ msgstr ""
 msgctxt "#30207"
 msgid "On: the video also plays behind the information screen of movies, TV shows and episodes. Off: it stops when you open that screen and starts again when you close it."
 msgstr ""
+
+msgctxt "#30109"
+msgid "Delay before the video stops (ms)"
+msgstr ""
+
+msgctxt "#30209"
+msgid "When the video is set to stop in the library or on the movie and TV show information screen, it keeps playing this long after you open that screen before it stops. 0 stops it at once."
+msgstr ""
+
+msgctxt "#30114"
+msgid "Delay before the video starts (ms)"
+msgstr ""
+
+msgctxt "#30214"
+msgid "After you leave the library or the movie and TV show information screen, wait this long before the video starts again. 0 starts it at once."
+msgstr ""

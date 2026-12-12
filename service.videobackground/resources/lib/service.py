@@ -31,6 +31,9 @@ from .prepare import FINAL_EXT, Preparer, cache_key
 from .themes_link import ThemesLink, data_dir as themes_data_dir
 
 TICK = 0.5
+FAST_TICK = 0.05             # while a screen delay runs, so it is exact
+R_LIBRARY = 'library'
+R_INFO = 'movie or TV show information'
 START_SETTLE = 3.0           # seconds after login before the first start
 ERROR_PAUSE = 60.0           # pause after the video failed to play several times
 START_GRACE = 10.0           # Kodi may take a moment to open the file after play()
@@ -146,6 +149,8 @@ class BackgroundService(object):
         self.cleaned_for = None
         self.fs_next = 0.0
         self.started_at = 0.0
+        self.screen_enter = None        # when the library / information screen was entered
+        self.fast_until = 0.0
 
     # -- helpers ---------------------------------------------------------
     def _on_av_started(self, path):
@@ -230,9 +235,9 @@ class BackgroundService(object):
         if xbmc.getCondVisibility('System.ScreenSaverActive'):
             return False, 'screensaver'
         if not c.show_in_info and xbmc.getCondVisibility(VIDEO_INFO):
-            return False, 'movie or TV show information'
+            return False, R_INFO
         if not c.show_in_library and xbmc.getCondVisibility(LIBRARY):
-            return False, 'library'
+            return False, R_LIBRARY
         for wid in (xbmcgui.getCurrentWindowDialogId(), xbmcgui.getCurrentWindowId()):
             if 13000 <= wid <= 13099:          # windows made by addons (Game Launcher splash)
                 return False, 'addon window'
@@ -369,6 +374,7 @@ class BackgroundService(object):
                 self.errors = 0
 
         want, reason = self.wanted()
+        want, reason = self._screen_delays(want, reason, ours, now)
         if not self.cfg.enabled or not self.cfg.keep_themes:
             self.themes.release('switched off')
         if reason != self.last_reason:
@@ -403,6 +409,25 @@ class BackgroundService(object):
 
         self._clear_resume(now)
 
+    def _screen_delays(self, want, reason, ours, now):
+        """Custom delays for the library and the movie/TV show information screen:
+        the video keeps playing for `stop_delay` after you enter, and after you leave it
+        waits `start_delay` before it starts again."""
+        c = self.cfg
+        if reason in (R_LIBRARY, R_INFO):
+            if self.screen_enter is None:
+                self.screen_enter = now
+                self.fast_until = now + c.stop_delay + 0.2
+            if ours and now - self.screen_enter < c.stop_delay:
+                return True, ''                    # not yet: keep playing
+        elif self.screen_enter is not None:
+            self.screen_enter = None
+            if want and not ours and c.start_delay:
+                self.hold_until = max(self.hold_until, now + c.start_delay)
+                self.fast_until = now + c.start_delay + 0.2
+                debug('Left the library/information: starting in %d ms' % int(c.start_delay * 1000))
+        return want, reason
+
     def run(self):
         log('Service started')
         # wait for the home screen before the first start
@@ -416,7 +441,7 @@ class BackgroundService(object):
                 self.tick()
             except Exception:
                 log('Unexpected error:\n%s' % traceback.format_exc(), xbmc.LOGERROR)
-            if self.monitor.waitForAbort(TICK):
+            if self.monitor.waitForAbort(FAST_TICK if time.monotonic() < self.fast_until else TICK):
                 break
         self.preparer.cancel()
         self.themes.release('Kodi is closing')

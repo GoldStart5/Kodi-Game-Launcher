@@ -101,7 +101,14 @@ class ThemeService(object):
 
     def _reload(self):
         self.settings_dirty = False
-        self.cfg = Config()
+        new_cfg = Config()
+        if vars(new_cfg) == vars(self.cfg):
+            # Kodi sends "settings changed" for other reasons too (for example when the Game
+            # Launcher's external player starts). Nothing of ours changed: keep everything,
+            # including the sticky theme, so the movie's theme is still there afterwards.
+            debug('Settings notification ignored: none of this add-on\'s settings changed')
+            return
+        self.cfg = new_cfg
         set_debug(self.cfg.debug)
         self.finder.clear()
         self.library.clear()

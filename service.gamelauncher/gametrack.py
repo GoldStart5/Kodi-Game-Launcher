@@ -16,7 +16,7 @@ import re
 CHECK_EVERY = 0.25     # seconds between looks
 MATCH_WAIT = 30.0      # how long to look for a name match before using the focused program
 START_TIMEOUT = 180.0  # give up when nothing was ever found or left Kodi (game never started)
-MIN_NAME = 4           # shortest name that is compared (shorter ones match far too much)
+MIN_NAME = 3           # shortest name that is compared
 IGNORED = ("explorer", "cmd", "conhost", "powershell", "pwsh", "kodi", "python", "svchost",
            "searchhost", "startmenuexperiencehost", "shellexperiencehost", "applicationframehost")
 

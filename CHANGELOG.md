@@ -2,6 +2,8 @@
 
 ## Addon updates since 3.0.0
 
+- **Cinema Themes 1.2.9:** a settings reload no longer makes it forget the movie or show you are on: the theme is looked up again with the new settings instead of being dropped, so the movie's theme is still playing when you come back from a game. The log now says which setting changed, and every ignored "settings changed" notice is logged too.
+- **Game Launcher 2.0.3:** the game is also matched by name when its process name has only 3 letters (for example `re4.exe`).
 - **Cinema Themes 1.2.8:** fix: Kodi sends a "settings changed" notice when the Game Launcher's external player starts. Cinema Themes took it for a settings edit, reloaded, and forgot the movie's theme, so the root theme played when you came back from the game. It now reloads only when its own settings actually changed.
 - **Cinema Themes 1.2.7:** fix: while the Game Launcher's `Play.avi` is the playing item (the game is starting or running), the theme of the game you pressed Play on keeps playing and no longer jumps to the root theme. Kodi "playing" no longer mutes it; it only fades out while Kodi is not in focus. Any other video or file name behaves as before.
 - **Game Launcher 2.0.2:** the game is now found reliably: the running programs are noted before the shortcut starts (a shortcut that points straight at the game's exe created the game process before the old snapshot, so it was never matched). Only programs started after the launch can be taken as the game when nothing matches by name, the log lists them, and Kodi is brought back in front when the game closes (if the minimise/restore settings are on).

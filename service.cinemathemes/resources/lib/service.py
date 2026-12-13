@@ -106,17 +106,41 @@ class ThemeService(object):
             # Kodi sends "settings changed" for other reasons too (for example when the Game
             # Launcher's external player starts). Nothing of ours changed: keep everything,
             # including the sticky theme, so the movie's theme is still there afterwards.
-            debug('Settings notification ignored: none of this add-on\'s settings changed')
+            log('Settings notification ignored: none of this add-on\'s settings changed')
             return
+        old_vars, new_vars = vars(self.cfg), vars(new_cfg)
+        changed = sorted(k for k in new_vars if new_vars[k] != old_vars.get(k))
+        old_sticky = self._sticky
         self.cfg = new_cfg
         set_debug(self.cfg.debug)
         self.finder.clear()
         self.library.clear()
         self._last_root.clear()
-        self._sticky = None
         self._global_cache = None
+        # A reload must not make the add-on forget the movie or show you are on (for example
+        # when Kodi's settings change while a game runs): its theme is looked up again with
+        # the new settings instead of being dropped.
+        self._sticky = self._refresh_sticky(old_sticky)
         self._committed_sig = None          # force the theme to be resolved again
-        log('Settings reloaded')
+        log('Settings reloaded (changed: %s)' % (', '.join(changed) or '-'))
+
+    def _refresh_sticky(self, sticky):
+        """The sticky theme again, from the current settings (None when it no longer applies)."""
+        if not sticky:
+            return None
+        try:
+            info = self.library.item_info(sticky.dbtype, sticky.dbid)
+            if not (info and info.folder):
+                return None
+            files = self.finder.find(info.folder, self.cfg.keyword)
+            if not files:
+                return None
+            key, playable = self._finish(paths.norm(info.folder), files)
+            if key is None:
+                return None
+            return Sticky(sticky.dbtype, sticky.dbid, key, playable)
+        except Exception:
+            return None
 
     def _on_player_error(self, message):
         self._notice = message

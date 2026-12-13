@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Game Launcher 2.0.0:** new first tab **Kodi patch**, on by default. It patches `playercorefactory.xml` (restart Kodi once) so pressing Play on a `Play.avi` never plays a video: the fanart and logo splash shows with the usual animations and timing, then the game shortcut starts. Kodi keeps showing "playing" while the game runs and stops the moment it closes. The game is followed by process name (shortcut or folder name); if nothing matches within 30 seconds the focused program is followed; if nothing can be followed, Kodi plays until it gets the focus back. There is no grace period.
 - **Video Background 1.0.7:** the delays are now exact (about 0.1 s). The library and information screen are noticed within 100 ms by a very light check, and the start delay counts the time Kodi needs to open the video, so the picture shows at the set time.
 - **NXE Reborn 2.5.0:** new dark stage floor theme and original Xbox stage floor theme. The icons are now animated while you navigate, and the boxes have better textures.
 - **Video Background 1.0.5:** two sliders (0 to 3000 ms): the delay before the video stops and the delay before it starts, for the library and the movie/TV show information screen.

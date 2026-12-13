@@ -448,6 +448,13 @@ class GamePlayer(xbmc.Player):
         playback as a watch."""
         playercore.signal_done(playercore.profile_dir())
         gametrack.end_helpers(os.getpid())      # Kodi stops "playing" at once
+        try:
+            a = xbmcaddon.Addon()
+            if (reason == "game closed" and a.getSetting("minimize_unfocused") == "true"
+                    and a.getSetting("restore_on_exit") != "false"):
+                restore_kodi_window()           # Kodi comes back in front, as the setting says
+        except Exception:
+            pass
         if mark and mark[0] is not None:
             self.deferred_marks = [m for m in self.deferred_marks if m[1] != mark[0]]
             self.deferred_marks.append((_now() + 3.0, mark[0], mark[1]))
@@ -654,9 +661,15 @@ def launch(player, path, from_intro=False, external=False):
     if external and not splash and not keep:
         playercore.signal_done(playercore.profile_dir())
     log("Launching %s" % lnk)
+    if keep:
+        # Note the running programs BEFORE the shortcut starts: a shortcut that points straight
+        # at the game's exe creates the game process before startfile() returns.
+        names = [os.path.splitext(os.path.basename(lnk))[0], os.path.basename(folder.rstrip('\\/'))]
+        player.tracker.start(names=names)
     try:
         os.startfile(lnk)  # Windows only
     except Exception as exc:
+        player.tracker.stop()
         log("Launch failed: %s" % exc, xbmc.LOGERROR)
         xbmcgui.Dialog().notification("Game Launcher", str(exc),
                                       xbmcgui.NOTIFICATION_ERROR, 5000)
@@ -665,9 +678,6 @@ def launch(player, path, from_intro=False, external=False):
             splash.close()
         return
     launched_at = _now()
-    if keep:
-        names = [os.path.splitext(os.path.basename(lnk))[0], os.path.basename(folder.rstrip('\\/'))]
-        player.tracker.start(names=names)
 
     if splash:
         waited = 0.0

@@ -123,6 +123,15 @@ class ThemeService(object):
     def _tick(self):
         cfg = self.cfg
         now = time.monotonic()
+        if self._game_launcher_playing():
+            # Game Launcher: Kodi "plays" Play.avi while the game starts and runs. The screen
+            # (splash, game, Kodi coming back) says nothing about what to play, so the theme of
+            # the game stays; it only follows the focus (faded out while the game is in front).
+            focused = self.focus.has_focus() if cfg.pause_on_focus_loss else True
+            key, files = self._target
+            self.player.set_target(key, files, bool(focused), self._is_global_key(key),
+                                   self._is_root_key(key))
+            return
         ui = self._read_ui()
         sig = ('other',) if ui.kind == 'other' else tuple(ui)
 
@@ -157,6 +166,18 @@ class ThemeService(object):
 
         key, files = self._target
         self.player.set_target(key, files, audible, self._is_global_key(key), self._is_root_key(key))
+
+    @staticmethod
+    def _game_launcher_playing():
+        """True while Kodi's "playing" item is the Game Launcher's Play.avi (the game is running
+        or starting). Only that exact file name is ignored; every other video still counts."""
+        try:
+            if not xbmc.getCondVisibility('Player.HasMedia'):
+                return False
+            path = xbmc.getInfoLabel('Player.Filenameandpath') or xbmc.getInfoLabel('Player.Filename')
+            return path.replace('\\', '/').rsplit('/', 1)[-1].lower() == 'play.avi'
+        except Exception:
+            return False
 
     @staticmethod
     def _is_global_key(key):

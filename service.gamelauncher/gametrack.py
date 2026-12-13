@@ -109,9 +109,15 @@ class GameTracker(object):
 
         # 2. the focused program, once the name match had its time
         if self.game is None and not self.focus_mode and elapsed >= MATCH_WAIT:
-            if pid and not is_shell and pid != self._kodi_pid and self._alive(pid):
+            new = sorted(set(exe for p, exe in self._processes() if p not in self.before))
+            self._log("No name match. Programs started since the launch: %s"
+                      % (", ".join(new[:30]) or "-"))
+            # Only a program that started after the launch can be the game: one that was already
+            # running (a browser, a store client) would never end the playback.
+            if (pid and not is_shell and pid != self._kodi_pid and pid not in self.before
+                    and self._alive(pid)):
                 self.game = pid
-                self._log("No name match - tracking the focused process %s" % pid)
+                self._log("Tracking the focused process %s" % pid)
             else:
                 self.focus_mode = True
                 self._log("Nothing to follow - playing until Kodi gets the focus back")

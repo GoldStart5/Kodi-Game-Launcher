@@ -791,8 +791,8 @@ class FocusMinimizer(object):
     always works.
     """
 
-    CHECK_EVERY = 0.5
-    GONE_GRACE = 1.5      # seconds the tracked app must be gone before Kodi is restored
+    CHECK_EVERY = 0.2
+    GONE_GRACE = 0.0      # no delay: Kodi is restored the moment the tracked app is gone
 
     def __init__(self):
         self._reset()

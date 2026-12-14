@@ -8,6 +8,14 @@
           <default>true</default>
           <control type="toggle"/>
         </setting>
+        <setting id="keep_playing" type="boolean" label="30064">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+          <dependencies>
+            <dependency type="enable" setting="use_playercore">true</dependency>
+          </dependencies>
+        </setting>
       </group>
     </category>
     <category id="general" label="30000">

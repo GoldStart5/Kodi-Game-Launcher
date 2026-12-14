@@ -102,14 +102,13 @@ class ThemeService(object):
     def _reload(self):
         self.settings_dirty = False
         new_cfg = Config()
-        if vars(new_cfg) == vars(self.cfg):
-            # Kodi sends "settings changed" for other reasons too (for example when the Game
-            # Launcher's external player starts). Nothing of ours changed: keep everything,
-            # including the sticky theme, so the movie's theme is still there afterwards.
-            log('Settings notification ignored: none of this add-on\'s settings changed')
-            return
         old_vars, new_vars = vars(self.cfg), vars(new_cfg)
         changed = sorted(k for k in new_vars if new_vars[k] != old_vars.get(k))
+        if not changed:
+            # Kodi also sends "settings changed" for other reasons (for example when an
+            # external player starts). Nothing of ours changed: keep everything as it is.
+            log('Settings notification ignored: none of this add-on\'s settings changed')
+            return
         old_sticky = self._sticky
         self.cfg = new_cfg
         set_debug(self.cfg.debug)
@@ -117,12 +116,11 @@ class ThemeService(object):
         self.library.clear()
         self._last_root.clear()
         self._global_cache = None
-        # A reload must not make the add-on forget the movie or show you are on (for example
-        # when Kodi's settings change while a game runs): its theme is looked up again with
-        # the new settings instead of being dropped.
+        # Real change: the movie or show you are on keeps its theme, looked up again with the
+        # new settings, instead of being forgotten.
         self._sticky = self._refresh_sticky(old_sticky)
         self._committed_sig = None          # force the theme to be resolved again
-        log('Settings reloaded (changed: %s)' % (', '.join(changed) or '-'))
+        log('Settings reloaded (changed: %s)' % ', '.join(changed))
 
     def _refresh_sticky(self, sticky):
         """The sticky theme again, from the current settings (None when it no longer applies)."""
@@ -154,15 +152,6 @@ class ThemeService(object):
     def _tick(self):
         cfg = self.cfg
         now = time.monotonic()
-        if self._game_launcher_playing():
-            # Game Launcher: Kodi "plays" Play.avi while the game starts and runs. The screen
-            # (splash, game, Kodi coming back) says nothing about what to play, so the theme of
-            # the game stays; it only follows the focus (faded out while the game is in front).
-            focused = self.focus.has_focus() if cfg.pause_on_focus_loss else True
-            key, files = self._target
-            self.player.set_target(key, files, bool(focused), self._is_global_key(key),
-                                   self._is_root_key(key))
-            return
         ui = self._read_ui()
         sig = ('other',) if ui.kind == 'other' else tuple(ui)
 
@@ -176,7 +165,8 @@ class ThemeService(object):
                 self._commit(sig, ui)
 
         focused = self.focus.has_focus() if cfg.pause_on_focus_loss else True
-        playing = cfg.fade_on_playback and xbmc.getCondVisibility('Player.HasMedia')
+        playing = (cfg.fade_on_playback and xbmc.getCondVisibility('Player.HasMedia')
+                   and not self._playing_game_launcher())
         audible = bool(focused and not playing)
 
         if ui.kind == 'other':
@@ -199,12 +189,12 @@ class ThemeService(object):
         self.player.set_target(key, files, audible, self._is_global_key(key), self._is_root_key(key))
 
     @staticmethod
-    def _game_launcher_playing():
-        """True while Kodi's "playing" item is the Game Launcher's Play.avi (the game is running
-        or starting). Only that exact file name is ignored; every other video still counts."""
+    def _playing_game_launcher():
+        """True while the item Kodi "plays" is the Game Launcher's Play.avi (the game is starting
+        or running). That is not a real video, so it must not count as "Kodi is playing media":
+        everything else (which theme belongs to the screen, the focus fade) works as usual.
+        Only that exact file name is ignored."""
         try:
-            if not xbmc.getCondVisibility('Player.HasMedia'):
-                return False
             path = xbmc.getInfoLabel('Player.Filenameandpath') or xbmc.getInfoLabel('Player.Filename')
             return path.replace('\\', '/').rsplit('/', 1)[-1].lower() == 'play.avi'
         except Exception:

@@ -472,6 +472,8 @@ class GamePlayer(xbmc.Player):
             "art_source": int(a.getSetting("art_source") or 0),
             "track": a.getSetting("track_lastplayed") != "false",
             "splash_time": min(7, max(1, int(a.getSetting("splash_time") or 3))),
+            # Kodi shows "playing" while the game runs (needs the playercorefactory patch)
+            "keep_playing": a.getSetting("keep_playing") != "false",
         }
 
     def _current_trigger_path(self):
@@ -556,7 +558,7 @@ def launch(player, path, from_intro=False, external=False):
         if from_intro and player.isPlaying():
             player.stop()
 
-    keep = external   # Kodi keeps "playing" until the game closes
+    keep = external and cfg["keep_playing"]   # Kodi keeps "playing" until the game closes
     player.last_launch = (os.path.normcase(os.path.normpath(path)), time.time())
     item = dict(player.item or {})
     if external:
@@ -745,7 +747,7 @@ def sync_patch(state):
     state is (patch on, keep playing) or None. Returns the new state."""
     a = xbmcaddon.Addon()
     use = a.getSetting("use_playercore") == "true"
-    want = (use, use)      # keeping Kodi "playing" is always on with the patch
+    want = (use, use and a.getSetting("keep_playing") != "false")
     if state == want:
         return state
     try:

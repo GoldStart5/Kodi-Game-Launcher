@@ -97,7 +97,7 @@ msgid "Kodi patch"
 msgstr ""
 
 msgctxt "#30061"
-msgid "Patch playercorefactory.xml: Play.avi is never played, the splash is shown and the game starts; Kodi shows \"playing\" until the game closes (restart Kodi after changing)"
+msgid "Patch playercorefactory.xml: Play.avi is never played, the splash is shown and the game starts (restart Kodi after changing)"
 msgstr ""
 
 msgctxt "#30062"
@@ -108,3 +108,6 @@ msgctxt "#30063"
 msgid "Could not change playercorefactory.xml - see the Kodi log"
 msgstr ""
 
+msgctxt "#30064"
+msgid "Keep Kodi playing while the game runs (off: Kodi stops playing as soon as the game starts)"
+msgstr ""

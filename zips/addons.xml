@@ -817,93 +817,6 @@ v1.0.0
 1.0.0: first release</news>
   </extension>
 </addon>
-<addon id="service.cinemathemes" name="Cinema Themes" version="1.2.7" provider-name="GoldStart5">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1"/>
-  </requires>
-  <extension point="xbmc.service" library="service.py" start="login"/>
-  <extension point="xbmc.addon.metadata">
-    <platform>all</platform>
-    <summary lang="en_GB">Movie and TV show theme music for your library, played with mpv</summary>
-    <description lang="en_GB">Cinema Themes by GoldStart5 gives your video library its own soundtrack. Like TvTunes, it finds a file with "theme" in its name in each movie or TV show folder and plays it through a portable mpv, with Playnite Sounds-style fading. Looks for a file containing the word "theme" in each movie or TV show folder. While browsing the library it plays the root theme of the source folder (for example D:\Movies\theme.mp3). Opening a TV show, its seasons or episodes, or the info dialog of a movie or show plays that item's own theme. The theme fades out and pauses when Kodi loses focus or plays media, and fades back in when it returns.</description>
-    <disclaimer lang="en_GB">Requires a Windows PC and a separate copy of mpv.exe.</disclaimer>
-    <assets>
-      <icon>icon.png</icon>
-    </assets>
-    <license>GPL-2.0-or-later</license>
-    <news>1.2.5: normal fade-in and fade-out can now go up to 10000 ms (switch fades stay at 5000 ms)
-1.2.4: root themes have their own order, loop and random start setting; every setting now has a description
-1.2.3: toggles for the root theme, the global theme replacing a missing root theme, and hovering playing each item's own theme
-1.2.2: on/off switch for the global theme
-1.2.1: going from the global theme to a library theme uses the switch fades
-1.2.0: global theme folder replaces the fallback root themes: it plays outside the library and when no other theme applies, with its own order, loop, random start and resume options
-1.1.1: a show keeps its theme after leaving its seasons or episodes until another show is focused
-1.1.0: separate fades when switching themes, hovered movie or show plays its own theme when there is no root theme, a movie keeps its theme after closing its info dialog
-1.0.4: new icon
-1.0.3: added addon icon
-1.0.2: addon ID changed to service.cinemathemes
-1.0.1: renamed to Cinema Themes, finds the root theme when Kodi reports no video sources
-1.0.0: first release</news>
-  </extension>
-</addon>
-<addon id="service.cinemathemes" name="Cinema Themes" version="1.2.8" provider-name="GoldStart5">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1"/>
-  </requires>
-  <extension point="xbmc.service" library="service.py" start="login"/>
-  <extension point="xbmc.addon.metadata">
-    <platform>all</platform>
-    <summary lang="en_GB">Movie and TV show theme music for your library, played with mpv</summary>
-    <description lang="en_GB">Cinema Themes by GoldStart5 gives your video library its own soundtrack. Like TvTunes, it finds a file with "theme" in its name in each movie or TV show folder and plays it through a portable mpv, with Playnite Sounds-style fading. Looks for a file containing the word "theme" in each movie or TV show folder. While browsing the library it plays the root theme of the source folder (for example D:\Movies\theme.mp3). Opening a TV show, its seasons or episodes, or the info dialog of a movie or show plays that item's own theme. The theme fades out and pauses when Kodi loses focus or plays media, and fades back in when it returns.</description>
-    <disclaimer lang="en_GB">Requires a Windows PC and a separate copy of mpv.exe.</disclaimer>
-    <assets>
-      <icon>icon.png</icon>
-    </assets>
-    <license>GPL-2.0-or-later</license>
-    <news>1.2.5: normal fade-in and fade-out can now go up to 10000 ms (switch fades stay at 5000 ms)
-1.2.4: root themes have their own order, loop and random start setting; every setting now has a description
-1.2.3: toggles for the root theme, the global theme replacing a missing root theme, and hovering playing each item's own theme
-1.2.2: on/off switch for the global theme
-1.2.1: going from the global theme to a library theme uses the switch fades
-1.2.0: global theme folder replaces the fallback root themes: it plays outside the library and when no other theme applies, with its own order, loop, random start and resume options
-1.1.1: a show keeps its theme after leaving its seasons or episodes until another show is focused
-1.1.0: separate fades when switching themes, hovered movie or show plays its own theme when there is no root theme, a movie keeps its theme after closing its info dialog
-1.0.4: new icon
-1.0.3: added addon icon
-1.0.2: addon ID changed to service.cinemathemes
-1.0.1: renamed to Cinema Themes, finds the root theme when Kodi reports no video sources
-1.0.0: first release</news>
-  </extension>
-</addon>
-<addon id="service.cinemathemes" name="Cinema Themes" version="1.2.9" provider-name="GoldStart5">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1"/>
-  </requires>
-  <extension point="xbmc.service" library="service.py" start="login"/>
-  <extension point="xbmc.addon.metadata">
-    <platform>all</platform>
-    <summary lang="en_GB">Movie and TV show theme music for your library, played with mpv</summary>
-    <description lang="en_GB">Cinema Themes by GoldStart5 gives your video library its own soundtrack. Like TvTunes, it finds a file with "theme" in its name in each movie or TV show folder and plays it through a portable mpv, with Playnite Sounds-style fading. Looks for a file containing the word "theme" in each movie or TV show folder. While browsing the library it plays the root theme of the source folder (for example D:\Movies\theme.mp3). Opening a TV show, its seasons or episodes, or the info dialog of a movie or show plays that item's own theme. The theme fades out and pauses when Kodi loses focus or plays media, and fades back in when it returns.</description>
-    <disclaimer lang="en_GB">Requires a Windows PC and a separate copy of mpv.exe.</disclaimer>
-    <assets>
-      <icon>icon.png</icon>
-    </assets>
-    <license>GPL-2.0-or-later</license>
-    <news>1.2.5: normal fade-in and fade-out can now go up to 10000 ms (switch fades stay at 5000 ms)
-1.2.4: root themes have their own order, loop and random start setting; every setting now has a description
-1.2.3: toggles for the root theme, the global theme replacing a missing root theme, and hovering playing each item's own theme
-1.2.2: on/off switch for the global theme
-1.2.1: going from the global theme to a library theme uses the switch fades
-1.2.0: global theme folder replaces the fallback root themes: it plays outside the library and when no other theme applies, with its own order, loop, random start and resume options
-1.1.1: a show keeps its theme after leaving its seasons or episodes until another show is focused
-1.1.0: separate fades when switching themes, hovered movie or show plays its own theme when there is no root theme, a movie keeps its theme after closing its info dialog
-1.0.4: new icon
-1.0.3: added addon icon
-1.0.2: addon ID changed to service.cinemathemes
-1.0.1: renamed to Cinema Themes, finds the root theme when Kodi reports no video sources
-1.0.0: first release</news>
-  </extension>
-</addon>
 <addon id="service.cinemathemes" name="Cinema Themes" version="1.3.0" provider-name="GoldStart5">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
@@ -1024,51 +937,6 @@ v1.0.0
   </extension>
 </addon>
 <addon id="service.gamelauncher" name="Game Launcher" version="2.0.0" provider-name="GoldStart5">
-  <requires>
-    <import addon="xbmc.python" version="3.0.0"/>
-  </requires>
-  <extension point="xbmc.service" library="service.py" start="login"/>
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Launch PC games from Kodi by detecting Play.avi</summary>
-    <description lang="en_GB">Detects when Kodi starts playing Play.avi, stops playback, shows the game's fanart while the game loads, and launches the .lnk shortcut in the same folder. Windows only. No AutoHotkey or external player needed.</description>
-    <platform>windows</platform>
-    <license>MIT</license>
-    <assets>
-      <icon>icon.png</icon>
-    </assets>
-  </extension>
-</addon>
-<addon id="service.gamelauncher" name="Game Launcher" version="2.0.1" provider-name="GoldStart5">
-  <requires>
-    <import addon="xbmc.python" version="3.0.0"/>
-  </requires>
-  <extension point="xbmc.service" library="service.py" start="login"/>
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Launch PC games from Kodi by detecting Play.avi</summary>
-    <description lang="en_GB">Detects when Kodi starts playing Play.avi, stops playback, shows the game's fanart while the game loads, and launches the .lnk shortcut in the same folder. Windows only. No AutoHotkey or external player needed.</description>
-    <platform>windows</platform>
-    <license>MIT</license>
-    <assets>
-      <icon>icon.png</icon>
-    </assets>
-  </extension>
-</addon>
-<addon id="service.gamelauncher" name="Game Launcher" version="2.0.2" provider-name="GoldStart5">
-  <requires>
-    <import addon="xbmc.python" version="3.0.0"/>
-  </requires>
-  <extension point="xbmc.service" library="service.py" start="login"/>
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">Launch PC games from Kodi by detecting Play.avi</summary>
-    <description lang="en_GB">Detects when Kodi starts playing Play.avi, stops playback, shows the game's fanart while the game loads, and launches the .lnk shortcut in the same folder. Windows only. No AutoHotkey or external player needed.</description>
-    <platform>windows</platform>
-    <license>MIT</license>
-    <assets>
-      <icon>icon.png</icon>
-    </assets>
-  </extension>
-</addon>
-<addon id="service.gamelauncher" name="Game Launcher" version="2.0.3" provider-name="GoldStart5">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
@@ -1274,6 +1142,60 @@ Credits: NXE Reborn is a fork of Arctic Fuse 3, a skin created by jurialmunkey (
     </extension>
 </addon>
 <addon id="skin.nxe" name="NXE Reborn" provider-name="GoldStart5" version="2.5.0">
+    <requires>
+        <import addon="xbmc.gui" version="5.17.0" />
+
+        <import addon="script.skinvariables" version="2.3.15" />
+        <import addon="script.texturemaker" version="0.2.9" />
+        <import addon="plugin.video.themoviedb.helper" version="6.22.2" />
+        <import addon="resource.images.weathericons.white" version="0.0.1" />
+        <import addon="resource.images.arctic.splash" version="1.1.1" />
+        <import addon="resource.images.studios.coloured" version="0.0.1" />
+        <import addon="resource.font.inter.unicode" version="0.0.2" />
+    </requires>
+    <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
+        <res aspect="16:9" default="true" folder="1080i" width="1920" height="1080" />
+        <res aspect="3:2" default="false" folder="1080i" width="1620" height="1080" />
+        <res aspect="4:3" default="false" folder="1080i" width="1440" height="1080" />
+        <res aspect="16:10" default="false" folder="1080i" width="1728" height="1080" />
+        <res aspect="17:9" default="false" folder="1080i" width="2040" height="1080" />
+        <res aspect="21:9" default="false" folder="1080i" width="2520" height="1080" />
+        <res aspect="19.5:9" default="false" folder="1080i" width="2340" height="1080" />
+        <res aspect="18:9" default="false" folder="1080i" width="2160" height="1080" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Xbox 360 dashboard style home on top of Arctic Fuse 3</summary>
+        <summary lang="es">Una skin minimalista de diseño horizontal</summary>
+        <summary lang="de">Ein minimalistisches, zeilenbasiertes Skin</summary>
+        <summary lang="zh">简约行式布局皮肤</summary>
+        <summary lang="ar">سكن مخفف بقوائم افقية</summary>
+        <description lang="en">NXE Reborn, by GoldStart5, gives Kodi the look of the Xbox 360 "New Xbox Experience" dashboard. The home screen is a carousel of sections and boxes with an optional stage floor, plus library enter and exit animations. Everything else is Arctic Fuse 3.
+
+IMPORTANT: NXE Reborn is built on Arctic Fuse 3 and needs the same add-ons that skin needs: Skin Variables, Texture Maker, TMDb Helper, and the Arctic splash, studio logo, weather icon and Inter font resource add-ons. They are not in this repository. Install the Jurialmunkey repository first (repository.jurialmunkey), then install NXE Reborn so Kodi can install those dependencies for you.
+
+Credits: NXE Reborn is a fork of Arctic Fuse 3, a skin created by jurialmunkey (https://github.com/jurialmunkey/skin.arctic.fuse.3), and all the credit for the skin underneath goes to him. The NXE changes (the Xbox 360 style home screen) are by GoldStart5. The reflection mask and contact shadow textures come from Arctic: Zephyr (martian) by jurialmunkey, beatmasterrs and martian89. Licensed CC BY-NC-SA 4.0, like the original: free to use and share with credit, not for commercial use.</description>
+        <description lang="es">NXE Reborn es una skin minimalista de diseño horizontal con widgets personalizables</description>
+        <description lang="de">NXE Reborn ist ein minimalistisches, zeilenbasiertes Skin mit anpassbaren Widgets</description>
+        <description lang="zh">NXE Reborn 是一款采用简约行式布局的 Kodi 皮肤，支持小组件自定义功能</description>
+        <description lang="ar">NXE Reborn سكن مخفف بقوائم افقية وبامكانية تخصيص الاختصارات</description>
+        <platform>all</platform>
+        <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
+        <forum />
+        <source />
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+            <screenshot>resources/screenshot-01.jpg</screenshot>
+            <screenshot>resources/screenshot-02.jpg</screenshot>
+            <screenshot>resources/screenshot-03.jpg</screenshot>
+            <screenshot>resources/screenshot-04.jpg</screenshot>
+            <screenshot>resources/screenshot-05.jpg</screenshot>
+            <screenshot>resources/screenshot-06.jpg</screenshot>
+            <screenshot>resources/screenshot-07.jpg</screenshot>
+        </assets>
+    </extension>
+</addon>
+<addon id="skin.nxe" name="NXE Reborn" provider-name="GoldStart5" version="2.5.1">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 

@@ -10,17 +10,18 @@
 <variable name="NxeStageColor"><value>FFFFFFFF</value></variable>
 <expression name="NxeInSettings">Window.IsVisible(settings)|Window.IsVisible(servicesettings)|Window.IsVisible(playersettings)|Window.IsVisible(mediasettings)|Window.IsVisible(interfacesettings)|Window.IsVisible(profilesettings)|Window.IsVisible(skinsettings)|Window.IsVisible(pvrsettings)|Window.IsVisible(gamesettings)|Window.IsVisible(weathersettings)|Window.IsVisible(systeminfo)|Window.IsVisible(script-skinvariables-skinsettings.xml)</expression>
 <expression name="NxePrevSettings">Window.Previous(settings)|Window.Previous(servicesettings)|Window.Previous(playersettings)|Window.Previous(mediasettings)|Window.Previous(interfacesettings)|Window.Previous(profilesettings)|Window.Previous(skinsettings)|Window.Previous(pvrsettings)|Window.Previous(gamesettings)|Window.Previous(weathersettings)|Window.Previous(systeminfo)|Window.Previous(script-skinvariables-skinsettings.xml)</expression>
-<expression name="NxeFloorHidden">!Window.IsVisible(home) + [!Window.IsMedia | $EXP[View_Mode_Wall_Expression] | [String.StartsWith(ListItem.Icon,Default) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(banner)) + String.IsEmpty(ListItem.Art(tvshow.poster))]]</expression>
+<expression name="NxeLibContent">Container.Content(movies)|Container.Content(tvshows)|Container.Content(seasons)|Container.Content(episodes)|Container.Content(musicvideos)|Container.Content(artists)|Container.Content(albums)|Container.Content(songs)|Container.Content(sets)|Container.Content(actors)</expression>
+<expression name="NxeFloorHidden">!Window.IsVisible(home) + [!Window.IsMedia | Window.IsVisible(addonbrowser) | String.StartsWith(Container.FolderPath,plugin://) | $EXP[View_Mode_Wall_Expression] | [!$EXP[NxeLibContent] + !$EXP[Exp_InfoDialogs] + String.StartsWith(ListItem.Icon,Default) + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(banner)) + String.IsEmpty(ListItem.Art(tvshow.poster))]]</expression>
 <include name="NxeBackdrop">
 	<control type="group"><visible>!Skin.HasSetting(nxe_no_floor)</visible>
 		<animation type="Conditional" condition="!Window.IsVisible(home)" reversible="true"><effect type="slide" start="0,0" end="0,150" time="480" tween="sine" easing="inout"/></animation>
-		<animation type="Conditional" condition="$EXP[NxeFloorHidden]" reversible="true"><effect type="slide" start="0,0" end="0,300" time="520" tween="sine" easing="inout"/></animation>
+		<animation type="Conditional" condition="$EXP[NxeFloorHidden]" reversible="true"><effect type="slide" start="0,0" end="0,390" time="520" tween="sine" easing="inout"/></animation>
 		<animation type="WindowOpen" reversible="false" condition="Window.Previous(home) + !Window.IsVisible(home) + !$EXP[NxeFloorHidden]"><effect type="slide" start="0,-150" end="0,0" time="520" tween="cubic" easing="out"/></animation>
-		<animation type="WindowOpen" reversible="false" condition="Window.Previous(home) + $EXP[NxeFloorHidden]"><effect type="slide" start="0,-450" end="0,0" time="520" tween="cubic" easing="out"/></animation>
-		<animation type="WindowOpen" reversible="false" condition="[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]] + Window.IsVisible(home)"><effect type="slide" start="0,450" end="0,0" time="700" tween="cubic" easing="out"/></animation>
-		<animation type="WindowOpen" reversible="false" condition="[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]] + !Window.IsVisible(home) + !$EXP[NxeFloorHidden]"><effect type="slide" start="0,300" end="0,0" time="520" tween="cubic" easing="out"/></animation>
+		<animation type="WindowOpen" reversible="false" condition="Window.Previous(home) + $EXP[NxeFloorHidden]"><effect type="slide" start="0,-540" end="0,0" time="520" tween="cubic" easing="out"/></animation>
+		<animation type="WindowOpen" reversible="false" condition="[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]] + Window.IsVisible(home)"><effect type="slide" start="0,540" end="0,0" time="700" tween="cubic" easing="out"/></animation>
+		<animation type="WindowOpen" reversible="false" condition="[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]] + !Window.IsVisible(home) + !$EXP[NxeFloorHidden]"><effect type="slide" start="0,390" end="0,0" time="520" tween="cubic" easing="out"/></animation>
 		<animation type="WindowOpen" reversible="false" condition="!Window.Previous(home) + ![[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]]] + Window.IsVisible(home)"><effect type="slide" start="0,150" end="0,0" time="700" tween="cubic" easing="out"/></animation>
-		<animation type="WindowOpen" reversible="false" condition="!Window.Previous(home) + ![[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]]] + $EXP[NxeFloorHidden]"><effect type="slide" start="0,-300" end="0,0" time="520" tween="cubic" easing="out"/></animation>
+		<animation type="WindowOpen" reversible="false" condition="!Window.Previous(home) + ![[String.IsEqual(Window(home).Property(nxefloor),hidden) | $EXP[NxePrevSettings]]] + $EXP[NxeFloorHidden]"><effect type="slide" start="0,-390" end="0,0" time="520" tween="cubic" easing="out"/></animation>
 		<include>NxeFloorHaze</include>
 	</control>
 </include>
@@ -246,6 +247,19 @@
 <variable name="NxeDim_nxe_dark_floor"><value condition="Skin.HasSetting(nxe_no_floor)">[COLOR 55FFFFFF]Dark stage floor[/COLOR]</value><value>Dark stage floor</value></variable>
 <variable name="NxeDim_nxe_no_haze"><value condition="Skin.HasSetting(nxe_no_floor)">[COLOR 55FFFFFF]Horizon haze[/COLOR]</value><value>Horizon haze</value></variable>
 <variable name="NxeDim_nxe_haze_dark"><value condition="[Skin.HasSetting(nxe_no_floor) | Skin.HasSetting(nxe_no_haze)]">[COLOR 55FFFFFF]Dark horizon haze[/COLOR]</value><value>Dark horizon haze</value></variable>
+<variable name="NxeDimVid"><value condition="String.IsEqual(Skin.String(nxe_dim_video),0)">01000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),10)">1A000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),20)">33000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),30)">4C000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),40)">66000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),50)">80000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),60)">99000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),70)">B2000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),80)">CC000000</value>
+<value condition="String.IsEqual(Skin.String(nxe_dim_video),90)">E6000000</value>
+<value>4C000000</value></variable>
+<variable name="NxeDimVidNext"><value condition="String.IsEmpty(Skin.String(nxe_dim_video))">40</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),0)">10</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),10)">20</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),20)">30</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),30)">40</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),40)">50</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),50)">60</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),60)">70</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),70)">80</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),80)">90</value><value condition="String.IsEqual(Skin.String(nxe_dim_video),90)">0</value><value>0</value></variable>
+<variable name="NxeDimVidL2"><value condition="String.IsEmpty(Skin.String(nxe_dim_video))">30%</value><value>$INFO[Skin.String(nxe_dim_video),,%]</value></variable>
 <include name="NxeReflectBelow">
 	<definition>
 		<control type="image"><left>0</left><top>$PARAM[item_h]</top><width>$PARAM[item_w]</width><height>$PARAM[item_h]</height><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" flipy="true" diffuse="nxe/ref_zephyr.png">$PARAM[icon]</texture><visible>!String.IsEmpty(ListItem.Icon) + [!String.StartsWith(ListItem.Icon,Default) | !String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(thumb)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.poster))] + !$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs]</visible></control>
@@ -260,6 +274,9 @@
 	</definition>
 </include>
 <include name="NxeFocusLift">
-	<animation type="Focus" reversible="false" condition="!Skin.HasSetting(nxe_no_lib_anim) + !Window.IsVisible(home) + !Window.IsVisible(settings) + !Window.IsVisible(servicesettings) + !Window.IsVisible(playersettings) + !Window.IsVisible(mediasettings) + !Window.IsVisible(interfacesettings) + !Window.IsVisible(profilesettings) + !Window.IsVisible(skinsettings) + !Window.IsVisible(pvrsettings) + !Window.IsVisible(gamesettings) + !Window.IsVisible(weathersettings) + !Window.IsVisible(systeminfo) + !Window.IsVisible(script-skinvariables-skinsettings.xml)"><effect type="zoom" start="100" end="107" center="auto" time="200" tween="back" easing="out"/><effect type="slide" start="0,0" end="0,-10" time="200" tween="back" easing="out"/></animation>
+	<animation type="Focus" reversible="false" condition="!Skin.HasSetting(nxe_no_lib_anim) + !Window.IsVisible(home) + !Window.IsVisible(settings) + !Window.IsVisible(servicesettings) + !Window.IsVisible(playersettings) + !Window.IsVisible(mediasettings) + !Window.IsVisible(interfacesettings) + !Window.IsVisible(profilesettings) + !Window.IsVisible(skinsettings) + !Window.IsVisible(pvrsettings) + !Window.IsVisible(gamesettings) + !Window.IsVisible(weathersettings) + !Window.IsVisible(systeminfo) + !Window.IsVisible(script-skinvariables-skinsettings.xml)"><effect type="zoom" start="100" end="112" center="auto" time="260" tween="back" easing="out"/><effect type="slide" start="0,0" end="0,8" time="260" tween="back" easing="out"/></animation>
+</include>
+<include name="NxeFocusLiftList">
+	<animation type="Focus" reversible="false" condition="!Skin.HasSetting(nxe_no_lib_anim) + !Window.IsVisible(home) + !Window.IsVisible(settings) + !Window.IsVisible(servicesettings) + !Window.IsVisible(playersettings) + !Window.IsVisible(mediasettings) + !Window.IsVisible(interfacesettings) + !Window.IsVisible(profilesettings) + !Window.IsVisible(skinsettings) + !Window.IsVisible(pvrsettings) + !Window.IsVisible(gamesettings) + !Window.IsVisible(weathersettings) + !Window.IsVisible(systeminfo) + !Window.IsVisible(script-skinvariables-skinsettings.xml)"><effect type="zoom" start="100" end="104" center="auto" time="260" tween="back" easing="out"/><effect type="slide" start="0,0" end="0,3" time="260" tween="back" easing="out"/></animation>
 </include>
 </includes>

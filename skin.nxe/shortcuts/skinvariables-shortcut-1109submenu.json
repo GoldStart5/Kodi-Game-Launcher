@@ -1,0 +1,72 @@
+[
+    {
+        "label": "Recently added",
+        "path": "library://video/movies/recentlyaddedmovies.xml/",
+        "icon": "special://skin/extras/icons/recentlyadded.png",
+        "target": "videos",
+        "guid": "guid-1ea4aa4f"
+    },
+    {
+        "label": "Genres",
+        "path": "library://video/movies/genres.xml/",
+        "icon": "special://skin/extras/icons/genre.png",
+        "target": "videos",
+        "guid": "guid-938f4969"
+    },
+    {
+        "label": "Titles",
+        "path": "library://video/movies/titles.xml/",
+        "icon": "special://skin/extras/icons/film.png",
+        "target": "videos",
+        "guid": "guid-54a9218f"
+    },
+    {
+        "label": "Years",
+        "path": "library://video/movies/years.xml/",
+        "icon": "special://skin/extras/icons/year.png",
+        "target": "videos",
+        "guid": "guid-838757bb"
+    },
+    {
+        "label": "Actors",
+        "path": "library://video/movies/actors.xml/",
+        "icon": "special://skin/extras/icons/artist.png",
+        "target": "videos",
+        "guid": "guid-3b4e9ce7"
+    },
+    {
+        "label": "Directors",
+        "path": "library://video/movies/directors.xml/",
+        "icon": "special://skin/extras/icons/director.png",
+        "target": "videos",
+        "guid": "guid-ee12fe5f"
+    },
+    {
+        "label": "Studios",
+        "path": "library://video/movies/studios.xml/",
+        "icon": "special://skin/extras/icons/director.png",
+        "target": "videos",
+        "guid": "guid-beb8fe9a"
+    },
+    {
+        "label": "Countries",
+        "path": "library://video/movies/country.xml/",
+        "icon": "special://skin/extras/icons/world.png",
+        "target": "videos",
+        "guid": "guid-2eff199b"
+    },
+    {
+        "label": "Tags",
+        "path": "library://video/movies/tags.xml/",
+        "icon": "special://skin/extras/icons/tags.png",
+        "target": "videos",
+        "guid": "guid-ba9934a0"
+    },
+    {
+        "label": "Versions",
+        "path": "library://video/movies/versions.xml/",
+        "icon": "special://skin/extras/icons/folder.png",
+        "target": "videos",
+        "guid": "guid-f7daa938"
+    }
+]

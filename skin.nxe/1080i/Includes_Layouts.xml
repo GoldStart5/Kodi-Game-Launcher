@@ -1146,7 +1146,7 @@
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
-                <include condition="$PARAM[selected]">NxeFocusLift</include>
+                <include condition="$PARAM[selected]">NxeFocusLiftList</include>
                 <right>$PARAM[right]</right>
                 <visible>$PARAM[visible]</visible>
                 <control type="group">
@@ -1185,7 +1185,7 @@
         <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
-                <include condition="$PARAM[selected]">NxeFocusLift</include>
+                <include condition="$PARAM[selected]">NxeFocusLiftList</include>
                 <left>$PARAM[misc]</left>
                 <right>$PARAM[misc]</right>
 
@@ -1314,7 +1314,7 @@
         <param name="diffuse">diffuse/landscape_w249_h140.png</param>
         <definition>
             <control type="group">
-                <include condition="$PARAM[selected]">NxeFocusLift</include>
+                <include condition="$PARAM[selected]">NxeFocusLiftList</include>
                 <height>$PARAM[item_h]</height>
 
                 <control type="group">
@@ -2885,7 +2885,7 @@
         <param name="misc">true</param>
         <definition>
             <control type="group">
-                <include condition="$PARAM[selected]">NxeFocusLift</include>
+                <include condition="$PARAM[selected]">NxeFocusLiftList</include>
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
 

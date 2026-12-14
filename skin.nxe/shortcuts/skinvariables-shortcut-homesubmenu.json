@@ -1,20 +1,33 @@
 [
     {
-        "label": "$LOCALIZE[3]",
+        "label": "Movies",
+        "path": "library://video/movies/titles.xml/",
+        "icon": "special://skin/extras/icons/film.png",
+        "target": "videos",
+        "guid": "guid-d96a5f90"
+    },
+    {
+        "label": "TV Shows",
+        "icon": "special://skin/extras/icons/tv.png",
+        "path": "library://video/tvshows/titles.xml/",
+        "target": "videos",
+        "submenu": [],
+        "widgets": [],
+        "disabled": "",
+        "guid": "guid-d404fc0c"
+    },
+    {
+        "label": "Videos",
+        "path": "library://video/",
         "icon": "special://skin/extras/icons/video.png",
-        "path": "ActivateWindow(videos)",
-        "target": ""
+        "target": "videos",
+        "guid": "guid-1e275e20"
     },
     {
-        "label": "$LOCALIZE[249]",
-        "icon": "special://skin/extras/icons/songs.png",
-        "path": "ActivateWindow(music)",
-        "target": ""
-    },
-    {
-        "label": "$LOCALIZE[1]",
-        "icon": "special://skin/extras/icons/image.png",
-        "path": "ActivateWindow(pictures)",
-        "target": ""
+        "label": "Music",
+        "path": "library://music/",
+        "icon": "special://skin/extras/icons/music.png",
+        "target": "music",
+        "guid": "guid-8f98bdf3"
     }
 ]

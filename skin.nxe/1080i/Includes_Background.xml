@@ -176,6 +176,10 @@
             <control type="visualisation">
                 <visible>!Window.IsVisible(1123)</visible>
             </control>
+            <control type="image">
+                <texture colordiffuse="$VAR[NxeDimVid]">common/white.png</texture>
+                <visible>Player.HasVideo + !Window.IsVisible(1123)</visible>
+            </control>
         </control>
     </include>
 

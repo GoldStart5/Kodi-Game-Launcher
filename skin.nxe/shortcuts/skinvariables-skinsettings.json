@@ -1888,6 +1888,21 @@
             "tags": [
                 "NXE"
             ]
+        },
+        "nxe_dim_video": {
+            "label": "Dark overlay on background video",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "Darkens the video that plays in the background while you browse (0% to 90%). Each click adds 10% and wraps back to 0%.",
+            "label2": "$VAR[NxeDimVidL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_dim_video,$VAR[NxeDimVidNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
         }
     }
 }

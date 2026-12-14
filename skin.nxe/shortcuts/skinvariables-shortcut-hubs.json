@@ -1,21 +1,13 @@
 [
     {
-        "label": "$LOCALIZE[636]",
-        "icon": "special://skin/extras/icons/shapes.png",
-        "path": "",
-        "target": "",
-        "window": "1101",
-        "slot": "01",
-        "disabled": "True"
-    },
-    {
-        "label": "$LOCALIZE[636]",
+        "label": "Add-ons",
         "icon": "special://skin/extras/icons/shapes.png",
         "path": "",
         "target": "",
         "window": "1102",
         "slot": "02",
-        "disabled": "True"
+        "disabled": "",
+        "guid": "guid-099edea0"
     },
     {
         "label": "$LOCALIZE[636]",
@@ -24,7 +16,8 @@
         "target": "",
         "window": "1103",
         "slot": "03",
-        "disabled": "True"
+        "disabled": "True",
+        "guid": "guid-d3322e33"
     },
     {
         "label": "$LOCALIZE[636]",
@@ -33,7 +26,18 @@
         "target": "",
         "window": "1104",
         "slot": "04",
-        "disabled": "True"
+        "disabled": "True",
+        "guid": "guid-dc7d00c9"
+    },
+    {
+        "label": "$LOCALIZE[636]",
+        "icon": "special://skin/extras/icons/shapes.png",
+        "path": "",
+        "target": "",
+        "window": "1101",
+        "slot": "01",
+        "disabled": "True",
+        "guid": "guid-87f2253d"
     },
     {
         "label": "$LOCALIZE[31605]",
@@ -42,7 +46,8 @@
         "target": "",
         "window": "1106",
         "slot": "06",
-        "disabled": "True"
+        "disabled": "True",
+        "guid": "guid-e0f0c7c1"
     },
     {
         "label": "$LOCALIZE[31085] / PVR",
@@ -51,7 +56,8 @@
         "target": "",
         "window": "1107",
         "slot": "07",
-        "disabled": ""
+        "disabled": "True",
+        "guid": "guid-71444c81"
     },
     {
         "label": "$LOCALIZE[24001]",
@@ -60,7 +66,8 @@
         "target": "",
         "window": "1108",
         "slot": "08",
-        "disabled": "True"
+        "disabled": "True",
+        "guid": "guid-5f1d1ff8"
     },
     {
         "label": "$LOCALIZE[31639]",
@@ -69,6 +76,7 @@
         "target": "",
         "window": "1109",
         "slot": "09",
-        "disabled": "True"
+        "disabled": "True",
+        "guid": "guid-07fe871a"
     }
 ]

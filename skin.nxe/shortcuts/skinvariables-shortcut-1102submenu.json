@@ -1,0 +1,16 @@
+[
+    {
+        "label": "Program Add-ons",
+        "path": "addons://sources/executable/",
+        "icon": "special://skin/extras/icons/addon.png",
+        "target": "programs",
+        "guid": "guid-350bad6f"
+    },
+    {
+        "label": "Video Add-ons",
+        "path": "addons://sources/video/",
+        "icon": "special://skin/extras/icons/addon.png",
+        "target": "videos",
+        "guid": "guid-0f7854de"
+    }
+]

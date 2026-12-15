@@ -59,13 +59,34 @@
         <param name="fadetime">background_fadetime</param>
         <definition>
             <control type="group">
-                <visible>!$EXP[Exp_FlixArt_IsOff]</visible>
+                <visible>!$EXP[Exp_FlixArt_IsOff] + !$EXP[Exp_BackgroundArtwork_IsSimple]</visible>
                 <include content="Background_FlixArt_FullScreen" condition="Skin.String(Skin.FlixArt.Size,FullScreen)">
                     <param name="fadetime">$PARAM[fadetime]</param>
                 </include>
                 <include content="Background_FlixArt" condition="!Skin.String(Skin.FlixArt.Size,FullScreen)">
                     <param name="fadetime">$PARAM[fadetime]</param>
                 </include>
+            </control>
+            <control type="group">
+                <description>NXE: wallpaper screens - full screen, no fade mask</description>
+                <visible>!$EXP[Exp_FlixArt_IsOff] + $EXP[Exp_BackgroundArtwork_IsSimple]</visible>
+                <include content="Background_FlixArt_FullScreen">
+                    <param name="fadetime">$PARAM[fadetime]</param>
+                </include>
+            </control>
+            <control type="group">
+                <description>NXE: edge fade of Home wallpaper dissolves in/out at the Home-Settings hand-over</description>
+                <visible>!$EXP[Exp_FlixArt_IsOff] + $EXP[Exp_PlainBackgroundWindows] + [Window.Previous(home) | Window.Next(home)]</visible>
+                <animation type="WindowOpen" reversible="false" condition="Window.Previous(home)"><effect type="zoom" start="150" end="150.01" center="1920,0" time="360"/><effect type="fade" start="100" end="0" time="360" tween="sine" easing="inout"/></animation>
+                <animation type="WindowClose" reversible="false" condition="Window.Next(home)"><effect type="zoom" start="150" end="150.01" center="1920,0" time="360"/><effect type="fade" start="0" end="100" time="360" tween="sine" easing="inout"/></animation>
+                <control type="image">
+                    <right>0</right>
+                    <top>0</top>
+                    <width>flixart_size_w</width>
+                    <height>flixart_size_h</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <include>Texture_FlixArt_Foreground</include>
+                </control>
             </control>
         </definition>
     </include>
@@ -250,6 +271,8 @@
             <include condition="$PARAM[video_background]">Background_Video</include>
 
             <control type="group">
+                <animation type="WindowOpen" reversible="false" condition="Window.IsVisible(Home) + [Window.Previous(Settings.xml) | Window.Previous(SettingsCategory.xml) | Window.Previous(SettingsProfile.xml) | Window.Previous(SettingsSystemInfo.xml) | Window.Previous(script-skinvariables-skinsettings-generated.xml) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(1115) | Window.Previous(eventlog) | Window.Previous(SettingsScreenCalibration.xml) | Window.Previous(MyMusicPlaylistEditor.xml)]"><effect type="zoom" start="150" end="100" center="1920,0" time="420" tween="cubic" easing="out"/></animation>
+                <animation type="WindowClose" reversible="false" condition="Window.IsVisible(Home) + [Window.Next(Settings.xml) | Window.Next(SettingsCategory.xml) | Window.Next(SettingsProfile.xml) | Window.Next(SettingsSystemInfo.xml) | Window.Next(script-skinvariables-skinsettings-generated.xml) | Window.Next(addonbrowser) | Window.Next(filemanager) | Window.Next(1115) | Window.Next(eventlog) | Window.Next(SettingsScreenCalibration.xml) | Window.Next(MyMusicPlaylistEditor.xml)]"><effect type="zoom" start="100" end="150" center="1920,0" time="380" tween="cubic" easing="in"/></animation>
                 <include content="Background_Main_Zoomer" condition="$PARAM[include_zoomer]">
                     <param name="condition">$PARAM[condition_zoomer]</param>
                 </include>

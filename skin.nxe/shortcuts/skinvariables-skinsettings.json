@@ -1889,6 +1889,38 @@
                 "NXE"
             ]
         },
+        "nxe_shadow": {
+            "label": "Shadow intensity behind boxes",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "Strength of the soft shadow on the left of each box on Home: Low, Medium or High (default High). Each click changes the level.",
+            "label2": "$VAR[NxeShadowL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_shadow,$VAR[NxeShadowNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_box_color": {
+            "label": "Box colour",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "Opens the Arctic Fuse 3 colour dialog for the boxes only. The highlight colour is not changed.",
+            "onclick": [
+                {
+                    "action": "SetProperty(NxeColorMode,box,Home)"
+                },
+                {
+                    "action": "ActivateWindow(1111)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
         "nxe_dim_video": {
             "label": "Dark overlay on background video",
             "control": "button",

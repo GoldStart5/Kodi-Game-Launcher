@@ -608,6 +608,14 @@
             <visible>Window.IsVisible(videos) | Window.IsVisible(music)</visible>
         </item>
 
+        <!-- NXE: floor on this page (remembered per page by the NXE Companion add-on) -->
+        <item>
+            <label>$VAR[NxeFloorPageLabel]</label>
+            <icon>special://skin/extras/icons/table.png</icon>
+            <onclick>SetProperty(nxefloorpage,$VAR[NxeFloorPageNext],home)</onclick>
+            <visible>!Skin.HasSetting(nxe_no_floor) + !String.IsEmpty(Window(home).Property(nxe.companion)) + [Window.IsVisible(videos) | Window.IsVisible(music)]</visible>
+        </item>
+
         <!-- Addon Settings -->
         <item>
             <label>$INFO[System.AddonTitle(Container.PluginName),, ]$LOCALIZE[5]</label>

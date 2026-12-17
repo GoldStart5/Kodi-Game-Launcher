@@ -1935,6 +1935,132 @@
             "tags": [
                 "NXE"
             ]
+        },
+        "nxe_rings": {
+            "label": "Floor ripple rings",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "Three thin white rings that ripple outwards across the floor on Home only. Off by default.",
+            "selected": "Skin.HasSetting(nxe_rings)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_rings)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_ring_pos": {
+            "label": "$VAR[NxeDim_nxe_ring_pos]",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "Where the rings appear on Home: under the focused box or under the profile picture. Each click switches. Greyed out while the rings are off.",
+            "label2": "$VAR[Nxe_ring_pos_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_ring_pos,$VAR[Nxe_nxe_ring_pos_N])",
+                    "condition": "![!Skin.HasSetting(nxe_rings)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_sparkles": {
+            "label": "Raindrop ripples",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "Soft ripples that pop up in the sky of the wallpaper like raindrops on water. Their colour follows the artwork of the focused item or the wallpaper (needs the NXE Companion add-on and Pillow). Off by default.",
+            "selected": "Skin.HasSetting(nxe_sparkles)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_sparkles)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_spark_amount": {
+            "label": "$VAR[NxeDim_nxe_spark_amount]",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "How many raindrops: Few, Normal, Many or Max. Each click changes the level. Greyed out while the raindrops are off.",
+            "label2": "$VAR[Nxe_spark_amount_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_spark_amount,$VAR[Nxe_nxe_spark_amount_N])",
+                    "condition": "![!Skin.HasSetting(nxe_sparkles)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_rain_opacity": {
+            "label": "$VAR[NxeDim_nxe_rain_opacity]",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "How visible the raindrops are. Default 60%. Each click changes the level. Greyed out while the raindrops are off.",
+            "label2": "$VAR[Nxe_nxe_rain_opacity_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_rain_opacity,$VAR[Nxe_nxe_rain_opacity_N])",
+                    "condition": "![!Skin.HasSetting(nxe_sparkles)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_rain_speed": {
+            "label": "$VAR[NxeDim_nxe_rain_speed]",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "Animation speed of the raindrops. 100% is the original speed. Default 60%. Each click changes the level. Greyed out while the raindrops are off.",
+            "label2": "$VAR[Nxe_nxe_rain_speed_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_rain_speed,$VAR[Nxe_nxe_rain_speed_N])",
+                    "condition": "![!Skin.HasSetting(nxe_sparkles)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_rain_blur": {
+            "label": "$VAR[NxeDim_nxe_rain_blur]",
+            "control": "button",
+            "group": "nxe_look",
+            "description": "0% is sharp. Higher values turn the rings into a soft, atmospheric haze. Default 0%. Each click changes the level. Greyed out while the raindrops are off.",
+            "label2": "$VAR[Nxe_nxe_rain_blur_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_rain_blur,$VAR[Nxe_nxe_rain_blur_N])",
+                    "condition": "![!Skin.HasSetting(nxe_sparkles)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_spark_all": {
+            "label": "$VAR[NxeDim_nxe_spark_all]",
+            "control": "radiobutton",
+            "group": "nxe_look",
+            "description": "On: raindrops show on every screen that has the wallpaper background. Off: Home only. Greyed out while the raindrops are off.",
+            "selected": "Skin.HasSetting(nxe_spark_all)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_spark_all)",
+                    "condition": "![!Skin.HasSetting(nxe_sparkles)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
         }
     }
 }

@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Companion 1.0.5:** the Pillow add-on is now a required dependency, so it is installed automatically and the adaptive raindrop colour works out of the box.
 - **NXE Reborn 2.6.2:** NXE Companion is now a dependency, so it is installed automatically together with the skin. No other changes from 2.6.1.
 - **NXE Companion 1.0.4 (new add-on):** small background service for NXE Reborn. It picks an adaptive colour for the raindrop ripples from the focused artwork or the wallpaper (needs the Pillow add-on, otherwise the raindrops stay warm white), tells the skin when Kodi is not the foreground window so the raindrops stop drawing, and remembers the floor setting of each library page. It does nothing when another skin is active.
 - **NXE Reborn 2.6.1:** new settings **Floor ripple rings** (three thin white rings that ripple outwards across the floor on Home, off by default) and **Ring position** (under the focused box or under the profile picture). Softer, bigger shadows behind the boxes, a re-spaced box row on Home and updated dialogs and windows. Keeps all 2.6.0 changes.

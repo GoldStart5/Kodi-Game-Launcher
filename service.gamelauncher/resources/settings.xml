@@ -2,7 +2,7 @@
 <settings version="1">
   <section id="service.gamelauncher">
     <category id="kodipatch" label="30060">
-      <group id="2">
+      <group id="1">
         <setting id="use_playercore" type="boolean" label="30061">
           <level>0</level>
           <default>true</default>
@@ -18,8 +18,10 @@
         </setting>
       </group>
     </category>
-    <category id="general" label="30000">
+    <category id="launching" label="30071">
       <group id="1">
+        <!-- Hidden for now (intro video mode): remove these comment markers to show it again, and
+             make service.py read the setting again.
         <setting id="launch_mode" type="integer" label="30002">
           <level>0</level>
           <default>0</default>
@@ -31,11 +33,31 @@
           </constraints>
           <control type="spinner" format="string"/>
         </setting>
+        -->
         <setting id="track_lastplayed" type="boolean" label="30008">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
+        <setting id="splash_timeout" type="integer" label="30004">
+          <level>0</level>
+          <default>30</default>
+          <constraints>
+            <minimum>5</minimum>
+            <step>5</step>
+            <maximum>180</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+          <dependencies>
+            <dependency type="enable" setting="show_splash">true</dependency>
+          </dependencies>
+        </setting>
+      </group>
+    </category>
+    <category id="splash" label="30072">
+      <group id="1">
         <setting id="show_splash" type="boolean" label="30003">
           <level>0</level>
           <default>true</default>
@@ -95,21 +117,10 @@
             <dependency type="enable" setting="animate_splash">true</dependency>
           </dependencies>
         </setting>
-        <setting id="splash_timeout" type="integer" label="30004">
-          <level>0</level>
-          <default>30</default>
-          <constraints>
-            <minimum>5</minimum>
-            <step>5</step>
-            <maximum>180</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-          <dependencies>
-            <dependency type="enable" setting="show_splash">true</dependency>
-          </dependencies>
-        </setting>
+      </group>
+    </category>
+    <category id="focus" label="30073">
+      <group id="1">
         <setting id="minimize_unfocused" type="boolean" label="30040">
           <level>0</level>
           <default>false</default>

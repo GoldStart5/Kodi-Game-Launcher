@@ -464,7 +464,7 @@ class GamePlayer(xbmc.Player):
         a = xbmcaddon.Addon()
         return {
             "trigger": TRIGGER_NAME,
-            "mode": int(a.getSetting("launch_mode") or 0),
+            "mode": 0,   # the intro-video mode is hidden for now (setting launch_mode is kept but ignored)
             "splash": a.getSetting("show_splash") != "false",
             "timeout": int(a.getSetting("splash_timeout") or 30),
             "animate": a.getSetting("animate_splash") != "false",
@@ -638,15 +638,23 @@ def launch(player, path, from_intro=False, external=False):
 
     # Splash time, then the black layer fades in over the splash (Kodi animates it),
     # then the game starts from the black screen. Back skips the rest of the wait.
+    cover = None
     if splash:
         hold = 0.0 if from_intro else cfg["splash_time"]
         launch_at = shown_at + hold + FADE_SECONDS + 0.1
+        hold_until = 0.0
         if external and not keep:
             # Kodi's external player must have been alive for a few seconds, or Kodi shows
-            # an "external player active, click OK" dialog; wait for it before starting the game.
-            launch_at = max(launch_at, player.external_started + playercore.MIN_HOLD)
-        while (_now() < launch_at and not monitor.abortRequested()
-               and not splash.closed_by_user):
+            # an "external player active, click OK" dialog. When the player ends, Kodi brings
+            # its own window up, so the game must start AFTER that. Back skips the splash
+            # time but never this wait, or Kodi would jump back over the game.
+            hold_until = player.external_started + playercore.MIN_HOLD + 0.6
+            launch_at = max(launch_at, hold_until) if not splash.closed_by_user else launch_at
+        while ((_now() < launch_at and not splash.closed_by_user) or _now() < hold_until) \
+                and not monitor.abortRequested():
+            if splash.closed_by_user and cover is None and _now() < hold_until:
+                cover = FadeCover()   # keep the screen black instead of showing Kodi's library
+                cover.show()
             if player.pending:
                 # Play.avi was started again while this launch is already under way:
                 # stop that stray video at once instead of letting it play.
@@ -658,10 +666,17 @@ def launch(player, path, from_intro=False, external=False):
         if monitor.abortRequested():
             release_video()
             splash.close()
+            if cover:
+                cover.close()
             return
 
     if external and not splash and not keep:
         playercore.signal_done(playercore.profile_dir())
+        # Without a splash nothing hides the wait: still let Kodi finish with its helper first,
+        # or it brings its own window up over the game a few seconds later.
+        end_hold = player.external_started + playercore.MIN_HOLD + 0.6
+        while _now() < end_hold and not monitor.abortRequested():
+            monitor.waitForAbort(0.05)
     log("Launching %s" % lnk)
     if keep:
         # Note the running programs BEFORE the shortcut starts: a shortcut that points straight
@@ -680,6 +695,14 @@ def launch(player, path, from_intro=False, external=False):
             splash.close()
         return
     launched_at = _now()
+
+    if cover:
+        end = _now() + 4.0   # keep the black layer until the game has the foreground
+        while _now() < end and not monitor.abortRequested():
+            monitor.waitForAbort(0.1)
+            if _now() > launched_at + 1.0 and not foreground_is_kodi():
+                break
+        cover.close()
 
     if splash:
         waited = 0.0

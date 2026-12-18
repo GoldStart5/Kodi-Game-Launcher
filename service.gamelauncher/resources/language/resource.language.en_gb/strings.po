@@ -45,7 +45,7 @@ msgid "Update Last played when a game launches (keeps it unwatched)"
 msgstr ""
 
 msgctxt "#30009"
-msgid "Show splash before launching the game (seconds)"
+msgid "Splash time before the game starts (seconds)"
 msgstr ""
 
 msgctxt "#30011"
@@ -93,7 +93,7 @@ msgid "Bring Kodi back when the game closes"
 msgstr ""
 
 msgctxt "#30060"
-msgid "Kodi patch"
+msgid "Play button (Kodi patch)"
 msgstr ""
 
 msgctxt "#30061"
@@ -110,4 +110,16 @@ msgstr ""
 
 msgctxt "#30064"
 msgid "Keep Kodi playing while the game runs (off: Kodi stops playing as soon as the game starts)"
+msgstr ""
+
+msgctxt "#30071"
+msgid "Launching"
+msgstr ""
+
+msgctxt "#30072"
+msgid "Splash screen"
+msgstr ""
+
+msgctxt "#30073"
+msgid "Focus and GPU saving"
 msgstr ""

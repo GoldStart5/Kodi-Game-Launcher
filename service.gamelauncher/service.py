@@ -41,6 +41,8 @@ FADE_SECONDS = 0.7     # length of the black fade-in; Kodi runs it, frame by fra
 _now = time.monotonic
 
 
+EXTERNAL_START_QUIET = 10.0   # seconds after a helper launch in which "started" is not a new Play.avi
+
 def log(msg, level=xbmc.LOGINFO):
     xbmc.log("[%s] %s" % (ADDON_ID, msg), level)
 
@@ -490,7 +492,10 @@ class GamePlayer(xbmc.Player):
         return local
 
     def _on_started(self):
-        if self.external_active:
+        # Kodi also reports "started" for its external helper player. That report can arrive
+        # after a short launch (no splash) has already returned: it is not a real Play.avi.
+        if self.external_active or (self.external_started
+                                    and _now() - self.external_started < EXTERNAL_START_QUIET):
             return
         path = self._current_trigger_path()
         if not path:

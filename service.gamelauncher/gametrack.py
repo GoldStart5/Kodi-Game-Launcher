@@ -14,6 +14,7 @@ so it can be tested.
 import re
 
 CHECK_EVERY = 0.25     # seconds between looks
+SETTLE = 3.0           # a matched program that ends before this may only have been a launcher
 MATCH_WAIT = 30.0      # how long to look for a name match before using the focused program
 START_TIMEOUT = 180.0  # give up when nothing was ever found or left Kodi (game never started)
 MIN_NAME = 3           # shortest name that is compared
@@ -57,6 +58,7 @@ class GameTracker(object):
         self.names = []
         self.before = set()
         self.matched = set()       # pids that matched by name
+        self.gone = set()          # matched pids that have ended
         self.game = None           # the focused program used when no name matched
         self.focus_mode = False
         self.away = False          # something other than Kodi had the foreground
@@ -81,6 +83,17 @@ class GameTracker(object):
         self._log("Game tracking finished: %s" % reason)
         self._on_finish(reason, mark)
 
+    def _adopt_running(self):
+        """Follow programs with the game's name that are already running (single-instance apps)."""
+        found = False
+        for p, exe in self._processes():
+            if (p not in self.gone and p != self._kodi_pid and name_matches(exe, self.names)
+                    and self._alive(p)):
+                self.matched.add(p)
+                found = True
+                self._log("Following the running instance: process %s (%s)" % (p, exe))
+        return found
+
     def tick(self):
         if not self.active:
             return
@@ -102,8 +115,15 @@ class GameTracker(object):
                     self.matched.add(p)
                     self._log("Name match: process %s (%s)" % (p, exe))
         if self.matched:
-            self.matched = set(p for p in self.matched if self._alive(p))
+            alive = set(p for p in self.matched if self._alive(p))
+            self.gone |= self.matched - alive
+            self.matched = alive
             if not self.matched:
+                # A single-instance app (already running) starts a short-lived copy that hands
+                # over to the running one and exits: that exit is not the game closing. Follow
+                # any program with the game's name, including one that started before the launch.
+                if elapsed < SETTLE or self._adopt_running():
+                    return
                 self._finish("game closed")
             return
 

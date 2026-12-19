@@ -24,7 +24,7 @@
         },
         "nxe": {
             "label": "NXE",
-            "description": "Xbox 360 dashboard look: stage floor, haze and profile picture"
+            "description": "Xbox 360 dashboard look: home screen, stage floor, ripples, raindrops and library overlay"
         },
         "interface": {
             "label": "$LOCALIZE[14206]",
@@ -245,8 +245,24 @@
                 "$LOCALIZE[14260]"
             ]
         },
-        "nxe_look": {
-            "label": "NXE look",
+        "nxe_g_home": {
+            "label": "Home screen",
+            "category": "nxe"
+        },
+        "nxe_g_stage": {
+            "label": "Stage floor",
+            "category": "nxe"
+        },
+        "nxe_g_rings": {
+            "label": "Floor ripple rings",
+            "category": "nxe"
+        },
+        "nxe_g_rain": {
+            "label": "Raindrop ripples",
+            "category": "nxe"
+        },
+        "nxe_g_libraries": {
+            "label": "Libraries and backgrounds",
             "category": "nxe"
         }
     },
@@ -1780,15 +1796,92 @@
                 }
             ]
         },
-        "nxe_no_lib_anim": {
-            "label": "Library focus animation",
+        "nxe_no_profile": {
+            "label": "Profile picture on Home",
             "control": "radiobutton",
-            "group": "nxe_look",
-            "description": "Focused items in libraries and other screens move forward a little (not used on Home or Settings)",
-            "selected": "!Skin.HasSetting(nxe_no_lib_anim)",
+            "group": "nxe_g_home",
+            "description": "Show your profile picture with a soft reflection at the bottom right of Home",
+            "selected": "!Skin.HasSetting(nxe_no_profile)",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(nxe_no_lib_anim)"
+                    "action": "Skin.ToggleSetting(nxe_no_profile)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_shadow": {
+            "label": "Shadow intensity behind boxes",
+            "control": "button",
+            "group": "nxe_g_home",
+            "description": "Strength of the soft shadow on the left of each box on Home: Low, Medium or High (default High). Each click changes the level.",
+            "label2": "$VAR[NxeShadowL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_shadow,$VAR[NxeShadowNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_box_color": {
+            "label": "Box colour",
+            "control": "button",
+            "group": "nxe_g_home",
+            "description": "Opens the Arctic Fuse 3 colour dialog for the boxes only. The highlight colour is not changed.",
+            "onclick": [
+                {
+                    "action": "SetProperty(NxeColorMode,box,Home)"
+                },
+                {
+                    "action": "ActivateWindow(1111)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_box_bright": {
+            "label": "Box colour brightness",
+            "control": "button",
+            "group": "nxe_g_home",
+            "description": "100% is the colour exactly as chosen. If a bright colour looks washed out and hides the circles, lower this to darken the box colour only. The circles, gloss, icons and labels keep their brightness. Each click lowers it by 10% and wraps back to 100% after 10%.",
+            "label2": "$VAR[NxeBoxBrightL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_box_bright,$VAR[NxeBoxBrightNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_glass_box": {
+            "label": "Glass boxes",
+            "control": "radiobutton",
+            "group": "nxe_g_home",
+            "description": "Adds a subtle glass finish to the boxes on Home: a thin rim light, a soft gloss across the upper part and a light lip along the bottom. It sits under the icon and label and leaves the box colour, size and artwork alone. Off by default.",
+            "selected": "Skin.HasSetting(nxe_glass_box)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_glass_box)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_glass_icons": {
+            "label": "Glass icons",
+            "control": "radiobutton",
+            "group": "nxe_g_home",
+            "description": "Gives the icons on the boxes a glass look: a light-to-pale shading, a tint from the box colour in the lower half and a thin edge. The icon files are not changed, so every icon gets it. Off by default.",
+            "selected": "Skin.HasSetting(nxe_glass_icons)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_glass_icons)"
                 }
             ],
             "tags": [
@@ -1798,7 +1891,7 @@
         "nxe_no_floor": {
             "label": "Stage floor on every screen",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_stage",
             "description": "Show or hide the stage floor; when shown it is drawn in front of the background video too",
             "selected": "!Skin.HasSetting(nxe_no_floor)",
             "onclick": [
@@ -1813,7 +1906,7 @@
         "nxe_xbox_floor": {
             "label": "$VAR[NxeDim_nxe_xbox_floor]",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_stage",
             "description": "Replace the default floor with the original Xbox stage floor image",
             "selected": "Skin.HasSetting(nxe_xbox_floor)",
             "onclick": [
@@ -1829,7 +1922,7 @@
         "nxe_dark_floor": {
             "label": "$VAR[NxeDim_nxe_dark_floor]",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_stage",
             "description": "Use a dark floor instead of the light one (takes priority over the Xbox floor)",
             "selected": "Skin.HasSetting(nxe_dark_floor)",
             "onclick": [
@@ -1845,7 +1938,7 @@
         "nxe_no_haze": {
             "label": "$VAR[NxeDim_nxe_no_haze]",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_stage",
             "description": "Soft haze along the floor horizon; moves with the floor",
             "selected": "!Skin.HasSetting(nxe_no_haze)",
             "onclick": [
@@ -1861,7 +1954,7 @@
         "nxe_haze_dark": {
             "label": "$VAR[NxeDim_nxe_haze_dark]",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_stage",
             "description": "Use a deep shadow haze instead of the light one",
             "selected": "Skin.HasSetting(nxe_haze_dark)",
             "onclick": [
@@ -1874,73 +1967,11 @@
                 "NXE"
             ]
         },
-        "nxe_no_profile": {
-            "label": "Profile picture on Home",
-            "control": "radiobutton",
-            "group": "nxe_look",
-            "description": "Show your profile picture with a soft reflection at the bottom right of Home",
-            "selected": "!Skin.HasSetting(nxe_no_profile)",
-            "onclick": [
-                {
-                    "action": "Skin.ToggleSetting(nxe_no_profile)"
-                }
-            ],
-            "tags": [
-                "NXE"
-            ]
-        },
-        "nxe_shadow": {
-            "label": "Shadow intensity behind boxes",
-            "control": "button",
-            "group": "nxe_look",
-            "description": "Strength of the soft shadow on the left of each box on Home: Low, Medium or High (default High). Each click changes the level.",
-            "label2": "$VAR[NxeShadowL2]",
-            "onclick": [
-                {
-                    "action": "Skin.SetString(nxe_shadow,$VAR[NxeShadowNext])"
-                }
-            ],
-            "tags": [
-                "NXE"
-            ]
-        },
-        "nxe_box_color": {
-            "label": "Box colour",
-            "control": "button",
-            "group": "nxe_look",
-            "description": "Opens the Arctic Fuse 3 colour dialog for the boxes only. The highlight colour is not changed.",
-            "onclick": [
-                {
-                    "action": "SetProperty(NxeColorMode,box,Home)"
-                },
-                {
-                    "action": "ActivateWindow(1111)"
-                }
-            ],
-            "tags": [
-                "NXE"
-            ]
-        },
-        "nxe_dim_video": {
-            "label": "Dark overlay on background video",
-            "control": "button",
-            "group": "nxe_look",
-            "description": "Darkens the video that plays in the background while you browse (0% to 90%). Each click adds 10% and wraps back to 0%.",
-            "label2": "$VAR[NxeDimVidL2]",
-            "onclick": [
-                {
-                    "action": "Skin.SetString(nxe_dim_video,$VAR[NxeDimVidNext])"
-                }
-            ],
-            "tags": [
-                "NXE"
-            ]
-        },
         "nxe_rings": {
             "label": "Floor ripple rings",
             "control": "radiobutton",
-            "group": "nxe_look",
-            "description": "Three thin white rings that ripple outwards across the floor on Home only. Off by default.",
+            "group": "nxe_g_rings",
+            "description": "Thin white rings that ripple outwards across the floor on Home only. Under the profile picture four fine rings spread one after another and fade in and out in sync; under the focused box the original rings are used. Off by default.",
             "selected": "Skin.HasSetting(nxe_rings)",
             "onclick": [
                 {
@@ -1954,7 +1985,7 @@
         "nxe_ring_pos": {
             "label": "$VAR[NxeDim_nxe_ring_pos]",
             "control": "button",
-            "group": "nxe_look",
+            "group": "nxe_g_rings",
             "description": "Where the rings appear on Home: under the focused box or under the profile picture. Each click switches. Greyed out while the rings are off.",
             "label2": "$VAR[Nxe_ring_pos_L2d]",
             "onclick": [
@@ -1967,10 +1998,26 @@
                 "NXE"
             ]
         },
+        "nxe_ring_opacity": {
+            "label": "$VAR[NxeDim_nxe_ring_opacity]",
+            "control": "button",
+            "group": "nxe_g_rings",
+            "description": "How visible the ripple rings are, under the focused box and under the profile picture. Default 100%. Each click raises the level by 10% and wraps back to 10%. Greyed out while the rings are off.",
+            "label2": "$VAR[Nxe_nxe_ring_opacity_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_ring_opacity,$VAR[Nxe_nxe_ring_opacity_N])",
+                    "condition": "![!Skin.HasSetting(nxe_rings)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
         "nxe_sparkles": {
             "label": "Raindrop ripples",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_rain",
             "description": "Soft ripples that pop up in the sky of the wallpaper like raindrops on water. Their colour follows the artwork of the focused item or the wallpaper (needs the NXE Companion add-on and Pillow). Off by default.",
             "selected": "Skin.HasSetting(nxe_sparkles)",
             "onclick": [
@@ -1985,7 +2032,7 @@
         "nxe_spark_amount": {
             "label": "$VAR[NxeDim_nxe_spark_amount]",
             "control": "button",
-            "group": "nxe_look",
+            "group": "nxe_g_rain",
             "description": "How many raindrops: Few, Normal, Many or Max. Each click changes the level. Greyed out while the raindrops are off.",
             "label2": "$VAR[Nxe_spark_amount_L2d]",
             "onclick": [
@@ -2001,7 +2048,7 @@
         "nxe_rain_opacity": {
             "label": "$VAR[NxeDim_nxe_rain_opacity]",
             "control": "button",
-            "group": "nxe_look",
+            "group": "nxe_g_rain",
             "description": "How visible the raindrops are. Default 60%. Each click changes the level. Greyed out while the raindrops are off.",
             "label2": "$VAR[Nxe_nxe_rain_opacity_L2d]",
             "onclick": [
@@ -2017,7 +2064,7 @@
         "nxe_rain_speed": {
             "label": "$VAR[NxeDim_nxe_rain_speed]",
             "control": "button",
-            "group": "nxe_look",
+            "group": "nxe_g_rain",
             "description": "Animation speed of the raindrops. 100% is the original speed. Default 60%. Each click changes the level. Greyed out while the raindrops are off.",
             "label2": "$VAR[Nxe_nxe_rain_speed_L2d]",
             "onclick": [
@@ -2033,7 +2080,7 @@
         "nxe_rain_blur": {
             "label": "$VAR[NxeDim_nxe_rain_blur]",
             "control": "button",
-            "group": "nxe_look",
+            "group": "nxe_g_rain",
             "description": "0% is sharp. Higher values turn the rings into a soft, atmospheric haze. Default 0%. Each click changes the level. Greyed out while the raindrops are off.",
             "label2": "$VAR[Nxe_nxe_rain_blur_L2d]",
             "onclick": [
@@ -2049,13 +2096,58 @@
         "nxe_spark_all": {
             "label": "$VAR[NxeDim_nxe_spark_all]",
             "control": "radiobutton",
-            "group": "nxe_look",
+            "group": "nxe_g_rain",
             "description": "On: raindrops show on every screen that has the wallpaper background. Off: Home only. Greyed out while the raindrops are off.",
             "selected": "Skin.HasSetting(nxe_spark_all)",
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(nxe_spark_all)",
                     "condition": "![!Skin.HasSetting(nxe_sparkles)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_no_lib_anim": {
+            "label": "Library focus animation",
+            "control": "radiobutton",
+            "group": "nxe_g_libraries",
+            "description": "Focused items in libraries and other screens move forward a little (not used on Home or Settings)",
+            "selected": "!Skin.HasSetting(nxe_no_lib_anim)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_no_lib_anim)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_overlay": {
+            "label": "Dark overlay in libraries and info pages",
+            "control": "button",
+            "group": "nxe_g_libraries",
+            "description": "Darkens the background behind the text in libraries and in the movie and music info pages so it stays readable. Never shown on Home or in Settings. 0% is off, 100% is full strength (default). Each click adds 10% and wraps back to 0%.",
+            "label2": "$VAR[NxeOverlayL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_overlay,$VAR[NxeOverlayNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_dim_video": {
+            "label": "Dark overlay on background video",
+            "control": "button",
+            "group": "nxe_g_libraries",
+            "description": "Darkens the video that plays in the background while you browse (0% to 90%). Each click adds 10% and wraps back to 0%.",
+            "label2": "$VAR[NxeDimVidL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_dim_video,$VAR[NxeDimVidNext])"
                 }
             ],
             "tags": [

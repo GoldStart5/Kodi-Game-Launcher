@@ -278,6 +278,7 @@
                 </include>
                 <include condition="$PARAM[plain_background]">Background_Main_Plain</include>
                 <include condition="!$PARAM[plain_background]">Background_Main_Standard</include>
+                <include>NxeLibOverlay</include>
                 <include>NxeSparkles</include>
             </control>
             <include>$PARAM[include_layer]</include>

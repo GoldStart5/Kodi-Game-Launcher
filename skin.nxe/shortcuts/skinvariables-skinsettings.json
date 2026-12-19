@@ -1919,16 +1919,51 @@
                 "NXE"
             ]
         },
-        "nxe_dark_floor": {
-            "label": "$VAR[NxeDim_nxe_dark_floor]",
+        "nxe_floor_color": {
+            "label": "$VAR[NxeDim_nxe_floor_color]",
             "control": "radiobutton",
             "group": "nxe_g_stage",
-            "description": "Use a dark floor instead of the light one (takes priority over the Xbox floor)",
-            "selected": "Skin.HasSetting(nxe_dark_floor)",
+            "description": "Tint the stage floor with your own colour. Off by default: the floor keeps its original look, normal or Xbox. Only the floor is affected, Box colour is separate.",
+            "selected": "Skin.HasSetting(nxe_floor_color)",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(nxe_dark_floor)",
+                    "action": "Skin.ToggleSetting(nxe_floor_color)",
                     "condition": "!Skin.HasSetting(nxe_no_floor)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_floor_pick": {
+            "label": "$VAR[NxeDim_nxe_floor_pick]",
+            "control": "button",
+            "group": "nxe_g_stage",
+            "description": "Opens the Arctic Fuse 3 colour dialog for the floor only. Needs Floor colour switched on.",
+            "onclick": [
+                {
+                    "action": "SetProperty(NxeColorMode,floor,Home)",
+                    "condition": "Skin.HasSetting(nxe_floor_color) + !Skin.HasSetting(nxe_no_floor)"
+                },
+                {
+                    "action": "ActivateWindow(1111)",
+                    "condition": "Skin.HasSetting(nxe_floor_color) + !Skin.HasSetting(nxe_no_floor)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_floor_bright": {
+            "label": "$VAR[NxeDim_nxe_floor_bright]",
+            "control": "button",
+            "group": "nxe_g_stage",
+            "description": "100% is the floor colour exactly as chosen. Each click lowers it by 10% and wraps back to 100% after 10%. Only the floor is affected.",
+            "label2": "$VAR[NxeFloorBrightL2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_floor_bright,$VAR[NxeFloorBrightNext])",
+                    "condition": "Skin.HasSetting(nxe_floor_color) + !Skin.HasSetting(nxe_no_floor)"
                 }
             ],
             "tags": [
@@ -1951,16 +1986,32 @@
                 "NXE"
             ]
         },
-        "nxe_haze_dark": {
-            "label": "$VAR[NxeDim_nxe_haze_dark]",
-            "control": "radiobutton",
+        "nxe_haze_style": {
+            "label": "$VAR[NxeDim_nxe_haze_style]",
+            "control": "button",
             "group": "nxe_g_stage",
-            "description": "Use a deep shadow haze instead of the light one",
-            "selected": "Skin.HasSetting(nxe_haze_dark)",
+            "description": "Classic white and Classic dark are the original hazes. Adaptive tints the haze with the main colour of the current fanart and falls back to the box colour when none is available.",
+            "label2": "$VAR[NxeHazeStyleL2d]",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(nxe_haze_dark)",
+                    "action": "Skin.SetString(nxe_haze_style,$VAR[NxeHazeNext])",
                     "condition": "![Skin.HasSetting(nxe_no_floor) | Skin.HasSetting(nxe_no_haze)]"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_haze_intensity": {
+            "label": "$VAR[NxeDim_nxe_haze_intensity]",
+            "control": "button",
+            "group": "nxe_g_stage",
+            "description": "How strong the Adaptive haze colour is. Default 70%. Each click raises it by 10% and wraps back to 10%. Greyed out for the classic hazes.",
+            "label2": "$VAR[Nxe_nxe_haze_intensity_L2d]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_haze_intensity,$VAR[Nxe_nxe_haze_intensity_N])",
+                    "condition": "String.IsEqual(Skin.String(nxe_haze_style),adaptive) + !Skin.HasSetting(nxe_no_haze) + !Skin.HasSetting(nxe_no_floor)"
                 }
             ],
             "tags": [

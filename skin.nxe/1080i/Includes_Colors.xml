@@ -26,6 +26,7 @@
     <variable name="ColorPickerHex">
         <value condition="Control.HasFocus(3000)">$INFO[Container(3000).ListItem.Label]</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),NxeBox)">$VAR[NxeCard]</value>
+        <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),NxeFloor)">$VAR[NxeFloorTint]</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),Highlight)">$VAR[ColorHighlight]</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),Indicator)">$VAR[ColorWatchedProgress]</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),series_premiere)">$VAR[ColorBanner_series_premiere]</value>

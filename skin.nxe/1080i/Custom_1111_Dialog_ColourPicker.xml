@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog" id="1111">
     <defaultcontrol always="true">9002</defaultcontrol>
-    <onload condition="!String.IsEqual(Window(Home).Property(NxeColorMode),box)">SetProperty(ColorPicker_Type,Highlight,Home)</onload>
+    <onload condition="!String.IsEqual(Window(Home).Property(NxeColorMode),box) + !String.IsEqual(Window(Home).Property(NxeColorMode),floor)">SetProperty(ColorPicker_Type,Highlight,Home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(NxeColorMode),box)">SetProperty(ColorPicker_Type,NxeBox,Home)</onload>
+    <onload condition="String.IsEqual(Window(Home).Property(NxeColorMode),floor)">SetProperty(ColorPicker_Type,NxeFloor,Home)</onload>
     <onunload>ClearProperty(NxeColorMode,Home)</onunload>
     <controls>
         <include>DialogCustomColorPicker</include>

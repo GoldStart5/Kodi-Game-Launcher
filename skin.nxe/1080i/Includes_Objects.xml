@@ -407,6 +407,7 @@
         <param name="fadetime">background_fadetime</param>
         <param name="aspectratio">scale</param>
         <param name="posterback_colordiffuse">main_fg_12</param>
+        <param name="shadow_colordiffuse">$VAR[NxeInfoShadow]</param>
         <param name="icon_visible">true</param>
         <param name="bordersize">0</param>
         <definition>
@@ -414,7 +415,12 @@
                 <include content="NxeReflectParent">
                     <param name="icon">$PARAM[icon]</param>
                     <param name="aspectratio">$PARAM[aspectratio]</param>
-                    <param name="visible">$PARAM[icon_visible]</param>
+                    <param name="visible">$PARAM[icon_visible] + !$EXP[Exp_InfoDialogs]</param>
+                </include>
+                <include content="NxeReflectInfo">
+                    <param name="icon">$PARAM[icon]</param>
+                    <param name="aspectratio">$PARAM[aspectratio]</param>
+                    <param name="visible">$PARAM[icon_visible] + $EXP[Exp_InfoDialogs]</param>
                 </include>
                 <include content="Object_Control">
                     <param name="control">image</param>

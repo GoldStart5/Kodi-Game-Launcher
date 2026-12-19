@@ -301,6 +301,7 @@
 
     <variable name="Action_Update_Color">
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),NxeBox)">Skin.SetString(nxebox.color,$INFO[ListItem.Label])</value>
+        <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),NxeFloor)">Skin.SetString(nxefloor.color,$INFO[ListItem.Label])</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),Highlight)">Skin.SetString(focuscolor.name,$VAR[Color_PC_to_Hex])</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),Indicator)">Skin.SetString(watchedprogresscolor.name,$INFO[ListItem.Label])</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),series_premiere)">Skin.SetString(series_premiere_color.name,$INFO[ListItem.Label])</value>
@@ -313,6 +314,7 @@
 
     <variable name="Action_Update_Color_From_Slider">
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),NxeBox)">Skin.SetString(nxebox.color,$VAR[Color_PC_to_Hex])</value>
+        <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),NxeFloor)">Skin.SetString(nxefloor.color,$VAR[Color_PC_to_Hex])</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),Highlight)">Skin.SetString(focuscolor.name,$VAR[Color_PC_to_Hex])</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),Indicator)">Skin.SetString(watchedprogresscolor.name,$VAR[Color_PC_to_Hex])</value>
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),series_premiere)">Skin.SetString(series_premiere_color.name,$VAR[Color_PC_to_Hex])</value>

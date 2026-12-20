@@ -1970,6 +1970,21 @@
                 "NXE"
             ]
         },
+        "nxe_wall_bright": {
+            "label": "$VAR[NxeDim_nxe_wall_bright]",
+            "control": "button",
+            "group": "nxe_g_stage",
+            "description": "Darkens the wallpaper in Settings and the windows launched from it. 100% is the original wallpaper. Default 50%. Each click lowers it by 10% and wraps back to 100% after 10%.",
+            "label2": "$VAR[NxeWallBrightL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_wall_bright,$VAR[NxeWallBrightNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
         "nxe_no_haze": {
             "label": "$VAR[NxeDim_nxe_no_haze]",
             "control": "radiobutton",

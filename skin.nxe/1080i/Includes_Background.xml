@@ -278,6 +278,11 @@
                 </include>
                 <include condition="$PARAM[plain_background]">Background_Main_Plain</include>
                 <include condition="!$PARAM[plain_background]">Background_Main_Standard</include>
+                <control type="image">
+                    <left>0</left><top>0</top><width>1920</width><height>1080</height>
+                    <texture colordiffuse="$VAR[NxeWallDim]">common/white.png</texture>
+                    <visible>!$EXP[NxeWallOff] + $EXP[NxeSettingsWin]</visible>
+                </control>
                 <include>NxeLibOverlay</include>
                 <include>NxeSparkles</include>
             </control>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="resource.images.nxe.icons" name="NXE Reborn Icons" version="1.0.0" provider-name="NXE Reborn">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+    </requires>
+    <extension point="kodi.resource.images" compile="false" type="icons"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Icon pack for the NXE Reborn skin</summary>
+        <description lang="en">Icons for NXE Reborn: the Arctic Fuse NXE set (same names as the skin's own icons) plus Kodi, More, NXE and Streaming icon sets. Choose the icon source in NXE Reborn skin settings, then pick icons from the skin's icon selector.</description>
+        <platform>all</platform>
+        <license>CC BY-NC-SA 4.0</license>
+        <assets><icon>icon.png</icon></assets>
+    </extension>
+</addon>

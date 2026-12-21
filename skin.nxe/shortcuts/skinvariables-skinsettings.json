@@ -2219,6 +2219,21 @@
             "tags": [
                 "NXE"
             ]
+        },
+        "nxe_icon_source": {
+            "label": "Icon source",
+            "control": "button",
+            "group": "nxe_g_home",
+            "description": "Icon selector source. Skin icons is the default. NXE icons lists the NXE Reborn Icons add-on (resource.images.nxe.icons) with its folders in the left list; without the add-on installed the selector keeps using the skin icons.",
+            "label2": "$VAR[NxeIconSourceL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_icon_source,$VAR[NxeIconSourceNext])"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
         }
     }
 }

@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <constant name="infodialog_poster_slide">-1440</constant>
-    <constant name="infodialog_artwork_start">2040</constant>
-    <constant name="infodialog_artwork_reverse_slide">1440</constant>
-    <constant name="infodialog_artwork_reverse_offset">-2880</constant>
-    <constant name="infodialog_artwork_wrap_offset">2880</constant>
+    <constant name="infodialog_poster_slide">-1430</constant>
+    <constant name="infodialog_artwork_start">1430</constant>
+    <constant name="infodialog_artwork_reverse_slide">1430</constant>
+    <constant name="infodialog_artwork_reverse_offset">-2860</constant>
+    <constant name="infodialog_artwork_wrap_offset">2860</constant>
+    <constant name="infodialog_gallery_w">1440</constant>
+    <constant name="infodialog_gallery_h">810</constant>
+    <constant name="infodialog_gallery_peek">140</constant>
+    <constant name="-infodialog_gallery_peek">-140</constant>
+    <constant name="infodialog_gallery_middle">405</constant>
+    <constant name="infodialog_gallery_pivot_back">144</constant>
+    <constant name="infodialog_gallery_pivot_rest">758</constant>
 
     <!-- 2160 x 1080 -->
 

@@ -503,6 +503,15 @@
                 <include content="DialogSetupWizard_Block"><param name="left">52%</param><param name="top">77.33%</param><param name="width">22%</param><param name="height">22.67%</param><param name="opaque">$PARAM[selected]</param></include>
                 <include content="DialogSetupWizard_Block"><param name="left">78%</param><param name="top">77.33%</param><param name="width">22%</param><param name="height">22.67%</param><param name="opaque">$PARAM[selected]</param></include>
             </control>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Tall)</visible>
+                <include content="DialogSetupWizard_Block"><param name="left">0%</param><param name="top">0%</param><param name="width">22%</param><param name="height">8%</param><param name="colour">dialog_fg_50</param><param name="opaque">$PARAM[selected]</param></include>
+                <include content="DialogSetupWizard_Block"><param name="left">26%</param><param name="top">0%</param><param name="width">22%</param><param name="height">8%</param><param name="colour">dialog_fg_30</param><param name="opaque">$PARAM[selected]</param></include>
+                <include content="DialogSetupWizard_Block"><param name="left">52%</param><param name="top">0%</param><param name="width">22%</param><param name="height">8%</param><param name="colour">dialog_fg_30</param><param name="opaque">$PARAM[selected]</param></include>
+                <include content="DialogSetupWizard_Block"><param name="left">0%</param><param name="top">16%</param><param name="width">30.67%</param><param name="height">84%</param><param name="opaque">$PARAM[selected]</param></include>
+                <include content="DialogSetupWizard_Block"><param name="left">34.67%</param><param name="top">16%</param><param name="width">30.67%</param><param name="height">84%</param><param name="opaque">$PARAM[selected]</param></include>
+                <include content="DialogSetupWizard_Block"><param name="left">69.33%</param><param name="top">16%</param><param name="width">30.67%</param><param name="height">84%</param><param name="opaque">$PARAM[selected]</param></include>
+            </control>
         </definition>
     </include>
 
@@ -783,6 +792,11 @@
                 <param name="label">$LOCALIZE[31438]</param>
                 <param name="label2">$LOCALIZE[31904]</param>
             </include>
+            <include content="DialogSetupWizard_Widget_Mode">
+                <param name="mode">Tall</param>
+                <param name="label">$LOCALIZE[31168]</param>
+                <param name="label2">$LOCALIZE[31936]</param>
+            </include>
         </content>
     </include>
 
@@ -916,6 +930,8 @@
                 <property name="accent">$PARAM[accent]</property>
                 <property name="current">$VAR[Label_Setting_ColourPreset]</property>
                 <include>Action_Scheme_Onclick_$PARAM[scheme]</include>
+                <onclick>Skin.Reset(Gradient.Enabled$VAR[PaletteSuffix])</onclick>
+                <include>Action_RefreshGradient</include>
             </item>
         </definition>
     </include>
@@ -967,8 +983,10 @@
                 <label>$PARAM[label]</label>
                 <property name="colour">$PARAM[colour]</property>
                 <property name="current">$VAR[Label_Setting_ColourScheme]</property>
-                <onclick>Skin.SetString(focuscolor.name,$PARAM[colour])</onclick>
-                <onclick>Skin.SetBool(RevertSelectedText)</onclick>
+                <onclick>Skin.SetString(focuscolor.name$VAR[PaletteSuffix],$PARAM[colour])</onclick>
+                <onclick>Skin.Reset(Gradient.Enabled$VAR[PaletteSuffix])</onclick>
+                <include>Action_RefreshGradient</include>
+                <onclick>Skin.SetBool(RevertSelectedText$VAR[PaletteSuffix])</onclick>
             </item>
         </definition>
     </include>
@@ -999,8 +1017,10 @@
                 <label>$LOCALIZE[742]</label>
                 <property name="colour">ffffffff</property>
                 <property name="current">$VAR[Label_Setting_ColourScheme]</property>
-                <onclick>Skin.Reset(focuscolor.name)</onclick>
-                <onclick>Skin.Reset(RevertSelectedText)</onclick>
+                <onclick>Skin.Reset(focuscolor.name$VAR[PaletteSuffix])</onclick>
+                <onclick>Skin.Reset(Gradient.Enabled$VAR[PaletteSuffix])</onclick>
+                <include>Action_RefreshGradient</include>
+                <onclick>Skin.Reset(RevertSelectedText$VAR[PaletteSuffix])</onclick>
             </item>
             <item>
                 <label>$LOCALIZE[636]</label>

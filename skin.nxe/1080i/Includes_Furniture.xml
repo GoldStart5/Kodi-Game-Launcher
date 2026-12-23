@@ -120,11 +120,7 @@
                     <centertop>50%</centertop>
                     <width>100</width>
                     <height>100</height>
-                    <control type="image">
-                        <bordersize>-4</bordersize>
-                        <include>Texture_Progress_Circle</include>
-                        <aspectratio align="center" aligny="center">keep</aspectratio>
-                    </control>
+                    <include>Texture_Progress_Circle</include>
                 </control>
             </control>
             <include content="Furniture_Busy_FloatingText">
@@ -173,6 +169,24 @@
                 <param name="label">$INFO[System.AddonVersion(skin.nxe),nxe reborn v,]</param>
             </include>
         </control>
+    </include>
+    <!-- Single label footer line outside the views, such as the item count of the shown widget or search results -->
+    <include name="Furniture_Footer_Left_Label">
+        <param name="visible">true</param>
+        <param name="label_fallback"></param>
+        <definition>
+            <control type="group">
+                <visible>!$EXP[Exp_InfoDialogs]</visible>
+                <control type="group">
+                    <include>Dimension_Bottombar</include>
+                    <include content="View_Furniture_Footer_ViewLine">
+                        <param name="visible">$PARAM[visible]</param>
+                        <param name="label">$PARAM[label]</param>
+                        <param name="label_fallback">$PARAM[label_fallback]</param>
+                    </include>
+                </control>
+            </control>
+        </definition>
     </include>
 
     <include name="Furniture_Busy_Spinner">
@@ -230,15 +244,11 @@
                             <description>Busy animation</description>
                             <animation effect="rotate" condition="$PARAM[spinspinner]" start="0" end="-360" loop="true" time="2000" center="auto">Conditional</animation>
                             <description>Busy animation</description>
-                            <control type="image">
-                                <bordersize>-4</bordersize>
-                                <include content="Texture_Progress_Circle">
-                                    <param name="progress">$PARAM[progress]</param>
-                                    <param name="flipx">$PARAM[flipspinner]</param>
-                                    <param name="flipy">$PARAM[flipspinner]</param>
-                                </include>
-                                <aspectratio align="center" aligny="center">keep</aspectratio>
-                            </control>
+                            <include content="Texture_Progress_Circle">
+                                <param name="progress">$PARAM[progress]</param>
+                                <param name="flipx">$PARAM[flipspinner]</param>
+                                <param name="flipy">$PARAM[flipspinner]</param>
+                            </include>
                         </include>
                     </control>
                 </control>
@@ -246,7 +256,9 @@
         </definition>
     </include>
 
+    <!-- background: true when icon is artwork instead of an icon shipped with the skin -->
     <include name="Furniture_ItemIcon">
+        <param name="background">false</param>
         <param name="bordersize">0</param>
         <param name="icon_colordiffuse">main_bg_90</param>
         <param name="icon_diffuse">diffuse/circle/provider_circle.png</param>
@@ -276,7 +288,7 @@
                 </control>
                 <control type="image">
                     <aspectratio>keep</aspectratio>
-                    <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="$PARAM[icon_diffuse]">$PARAM[icon]</texture>
+                    <texture background="$PARAM[background]" colordiffuse="$PARAM[icon_colordiffuse]" diffuse="$PARAM[icon_diffuse]">$PARAM[icon]</texture>
                     <bordersize>$PARAM[bordersize]</bordersize>
                     <visible>$PARAM[icon_visible]</visible>
                 </control>
@@ -301,7 +313,7 @@
                         <param name="width">320</param>
                     </include>
                     <control type="label">
-                        <font>font_hint_bold</font>
+                        <font>font_itsy_bold_spaced</font>
                         <textcolor>main_fg_70</textcolor>
                         <shadowcolor>main_bg_30</shadowcolor>
                         <label>$PARAM[minilabel]</label>
@@ -311,7 +323,7 @@
                         <centertop>30</centertop>
                     </control>
                     <control type="label">
-                        <font>font_hint_bold</font>
+                        <font>font_itsy_bold_spaced</font>
                         <textcolor>main_fg_70</textcolor>
                         <shadowcolor>main_bg_30</shadowcolor>
                         <label>$PARAM[percentage_label]</label>

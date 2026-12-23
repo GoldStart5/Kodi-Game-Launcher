@@ -120,7 +120,10 @@
                     <control type="button" id="6005">
                         <include>Defs_OSD_Button</include>
                         <onclick>Close</onclick>
-                        <onclick>runscript(script.cu.lrclyrics)</onclick>
+                        <!-- The lyrics add-on chosen in skin settings (LyricScript_Path, as Estuary);
+                             the first time, ask which add-on to use. -->
+                        <onclick condition="String.IsEmpty(Skin.String(LyricScript_Path))">Skin.SetAddon(LyricScript_Path,xbmc.python.lyrics)</onclick>
+                        <onclick>RunScript($INFO[Skin.String(LyricScript_Path)])</onclick>
                         <onfocus>SetProperty(OSDArtistDetails,1,Home)</onfocus>
                     </control>
                     <include content="OSD_Button_Icon_Overlay">
@@ -181,8 +184,8 @@
                         <effect type="fade" start="0" end="100" time="600" delay="200" />
                     </animation>
                     <left>540</left>
-                    <height>700</height>
-                    <top>160</top>
+                    <height>800</height>
+                    <top>60</top>
                     <control type="label">
                         <font>font_midi_bold</font>
                         <textcolor>main_fg_100</textcolor>

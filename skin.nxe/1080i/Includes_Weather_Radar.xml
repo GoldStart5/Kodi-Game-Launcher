@@ -31,7 +31,7 @@
         <control type="multiimage">
             <description>Radar Loop</description>
             <aspectratio scalediffuse="false">scale</aspectratio>
-            <imagepath diffuse="diffuse/landscape_w880_h720.png">special://temp/ozweather/loop/$INFO[Window(weather).Property(Radar)]/</imagepath>
+            <imagepath background="true" diffuse="diffuse/landscape_w880_h720.png">special://temp/ozweather/loop/$INFO[Window(weather).Property(Radar)]/</imagepath>
             <timeperimage>300</timeperimage>
             <pauseatend>800</pauseatend>
             <fadetime>0</fadetime>
@@ -141,10 +141,11 @@
                 <control type="textbox">
                     <left>100</left>
                     <right>20</right>
+                    <height>80</height>
+                    <centertop>50%</centertop>
                     <aligny>center</aligny>
                     <font>font_main_bold</font>
                     <textcolor>main_fg_100</textcolor>
-                    <scroll>true</scroll>
                     <label>$INFO[Window(weather).Property(Weather.Trend.Radar.Warnings)]</label>
                 </control>
             </control>

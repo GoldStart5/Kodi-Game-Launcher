@@ -6,31 +6,84 @@
         </rule>
         <rule>
             <condition>{item_widget_style}==Landscape</condition>
-            <value>List_Landscape_Row</value>
+            <value>List_Landscape_Wall</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==Poster</condition>
-            <value>List_Poster_Row</value>
+            <value>List_Poster_Wall</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==Square</condition>
-            <value>List_Square_Row</value>
+            <value>List_Square_Wall</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==Circle</condition>
-            <value>List_Circle_Row</value>
-        </rule>
-        <rule>
-            <condition>{item_widget_style}==Board</condition>
-            <value>List_Board_Row</value>
+            <value>List_Circle_Wall</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==Flyer</condition>
-            <value>List_Flyer_Row</value>
+            <value>List_Flyer_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Gallery</condition>
+            <value>List_Gallery_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Editorial</condition>
+            <value>List_Editorial_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Triptych</condition>
+            <value>List_Triptych_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Diptych</condition>
+            <value>List_Diptych_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Tetraptych</condition>
+            <value>List_Tetraptych_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Pentaptych</condition>
+            <value>List_Pentaptych_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Accordion</condition>
+            <value>List_Accordion_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Almanac</condition>
+            <value>List_Almanac_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==CoverLarge</condition>
+            <value>List_Cover_Wall</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Cover</condition>
+            <value>List_Cover_Wall</value>
         </rule>
         <rule>
             <condition>True</condition>
-            <value>List_Landscape_Row</value>
+            <value>List_Landscape_Wall</value>
+        </rule>
+    </rules>
+    <!-- Ranked has no wall, so walls drop its fixed limit (widgets_row.xml) -->
+    <value name="widget_limit">{item_widget_limit}</value>
+    <!-- Cover walls hide their spines while scrolling -->
+    <rules name="widget_cover_scroll">
+        <rule>
+            <condition>{item_widget_style}==CoverLarge</condition>
+            <value>true</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Cover</condition>
+            <value>true</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>false</value>
         </rule>
     </rules>
 </contents>

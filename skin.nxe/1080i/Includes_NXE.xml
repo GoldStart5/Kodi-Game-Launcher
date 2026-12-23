@@ -303,10 +303,10 @@
 <variable name="NxeWallBrightNext"><value condition="String.IsEqual(Skin.String(nxe_wall_bright),10)">100</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),20)">10</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),30)">20</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),40)">30</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),50)">40</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),60)">50</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),70)">60</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),80)">70</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),90)">80</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),100)">90</value><value>40</value></variable>
 <variable name="NxeWallBrightL2"><value condition="String.IsEqual(Skin.String(nxe_wall_bright),10)">10%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),20)">20%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),30)">30%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),40)">40%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),50)">50%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),60)">60%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),70)">70%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),80)">80%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),90)">90%</value><value condition="String.IsEqual(Skin.String(nxe_wall_bright),100)">100%</value><value>50%</value></variable>
 <variable name="NxeDim_nxe_wall_bright"><value>Wallpaper brightness for settings</value></variable>
-<expression name="NxeIconsNxe">[System.HasAddon(resource.images.nxe.icons) + String.IsEqual(Skin.String(nxe_icon_source),nxe)]</expression>
+<expression name="NxeIconsNxe">[System.HasAddon(resource.images.nxe.icons) + !String.IsEqual(Skin.String(nxe_icon_source),skin)]</expression>
 <variable name="NxeIconSourcePath"><value condition="$EXP[NxeIconsNxe] + !String.IsEmpty(Window.Property(SelectionList)) + !String.IsEmpty(Container(8100).ListItem.Property(dir))">$INFO[Container(8100).ListItem.Property(dir),resource://resource.images.nxe.icons/,/]</value><value condition="$EXP[NxeIconsNxe]">resource://resource.images.nxe.icons/Arctic_Fuse_NXE/</value><value>special://skin/extras/icons/</value></variable>
-<variable name="NxeIconSourceNext"><value condition="String.IsEqual(Skin.String(nxe_icon_source),nxe)">skin</value><value>nxe</value></variable>
-<variable name="NxeIconSourceL2"><value condition="String.IsEqual(Skin.String(nxe_icon_source),nxe)">NXE icons</value><value>Skin icons</value></variable>
+<variable name="NxeIconSourceNext"><value condition="String.IsEqual(Skin.String(nxe_icon_source),skin)">nxe</value><value>skin</value></variable>
+<variable name="NxeIconSourceL2"><value condition="!String.IsEqual(Skin.String(nxe_icon_source),skin)">NXE icons</value><value>Skin icons</value></variable>
 <variable name="NxeDim_nxe_xbox_floor"><value condition="Skin.HasSetting(nxe_no_floor)">[COLOR 55FFFFFF]Use Original Xbox Stage Floor[/COLOR]</value><value>Use Original Xbox Stage Floor</value></variable>
 <variable name="NxeDim_nxe_no_haze"><value condition="Skin.HasSetting(nxe_no_floor)">[COLOR 55FFFFFF]Horizon haze[/COLOR]</value><value>Horizon haze</value></variable>
 <variable name="NxeDimVid"><value condition="String.IsEqual(Skin.String(nxe_dim_video),0)">01000000</value>
@@ -351,16 +351,32 @@
 <variable name="NxeDim_nxe_rain_blur"><value condition="[!Skin.HasSetting(nxe_sparkles)]">[COLOR 55FFFFFF]Raindrop blur[/COLOR]</value><value>Raindrop blur</value></variable>
 <variable name="NxeDim_nxe_spark_all"><value condition="[!Skin.HasSetting(nxe_sparkles)]">[COLOR 55FFFFFF]Raindrops on every screen[/COLOR]</value><value>Raindrops on every screen</value></variable>
 <include name="NxeReflectBelow">
+	<param name="cond">true</param>
+	<param name="depth">zephyr</param>
 	<definition>
-		<control type="image"><left>0</left><top>$PARAM[item_h]</top><width>$PARAM[item_w]</width><height>$PARAM[item_h]</height><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" flipy="true" diffuse="nxe/ref_zephyr.png">$PARAM[icon]</texture><visible>!String.IsEmpty(ListItem.Icon) + [!String.StartsWith(ListItem.Icon,Default) | !String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(thumb)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.poster))] + !$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs]</visible></control>
-		<control type="group"><top>$PARAM[item_h]</top><control type="image"><left>0</left><top>-24</top><width>$PARAM[item_w]</width><height>48</height><texture>nxe/shadow_zephyr.png</texture><visible>!String.IsEmpty(ListItem.Icon) + [!String.StartsWith(ListItem.Icon,Default) | !String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(thumb)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(tvshow.poster))] + !$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs]</visible></control></control>
+		<control type="image"><left>0</left><top>$PARAM[item_h]</top><width>$PARAM[item_w]</width><height>$PARAM[item_h]</height><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" flipy="true" diffuse="nxe/ref_$PARAM[depth].png">$PARAM[icon]</texture><visible>!$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs] + $PARAM[cond]</visible></control>
+		<control type="group"><top>$PARAM[item_h]</top><control type="image"><left>0</left><top>-24</top><width>$PARAM[item_w]</width><height>48</height><texture>nxe/shadow_zephyr.png</texture><visible>!$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs] + $PARAM[cond]</visible></control></control>
+	</definition>
+</include>
+<include name="NxeReflectRow">
+	<param name="info_extra">false</param>
+	<definition>
+		<include content="NxeReflectBelow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$PARAM[icon]</param><param name="cond">![$EXP[View_Mode_Tall_Expression] | $EXP[View_Mode_List_Flix_Expression]]</param></include>
+		<include content="NxeReflectBelow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$PARAM[icon]</param><param name="depth">info</param><param name="cond">[$EXP[View_Mode_List_Flix_Expression] | $PARAM[info_extra]]</param></include>
+	</definition>
+</include>
+<include name="NxeReflectCircle">
+	<definition>
+		<control type="image"><left>0</left><top>$PARAM[item_h]</top><width>$PARAM[item_h]</width><height>$PARAM[item_h]</height><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" flipy="true" diffuse="nxe/ref_circle.png">$PARAM[icon]</texture><visible>!$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs] + $PARAM[cond]</visible></control>
+		<control type="group"><top>$PARAM[item_h]</top><control type="image"><left>0</left><top>-24</top><width>$PARAM[item_h]</width><height>48</height><texture>nxe/shadow_zephyr.png</texture><visible>!$EXP[View_Mode_Wall_Expression] + !$EXP[Exp_InfoDialogs] + $PARAM[cond]</visible></control></control>
 	</definition>
 </include>
 <include name="NxeReflectParent">
 	<param name="visible">true</param>
 	<param name="top">100%</param>
 	<definition>
-		<control type="image"><left>0</left><top>$PARAM[top]</top><width>100%</width><height>100%</height><aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio><texture background="true" flipy="true" diffuse="nxe/ref_zephyr.png">$PARAM[icon]</texture><visible>$PARAM[visible]</visible></control>
+		<control type="image"><left>0</left><top>$PARAM[top]</top><width>100%</width><height>100%</height><aspectratio scalediffuse="false">$PARAM[aspectratio]</aspectratio><texture background="true" flipy="true" diffuse="nxe/ref_info.png">$PARAM[icon]</texture><visible>$PARAM[visible]</visible></control>
+		<control type="group"><top>$PARAM[top]</top><control type="image"><left>0</left><top>-24</top><width>100%</width><height>48</height><texture>nxe/shadow_zephyr.png</texture><visible>$PARAM[visible]</visible></control></control>
 	</definition>
 </include>
 <include name="NxeFocusLift">

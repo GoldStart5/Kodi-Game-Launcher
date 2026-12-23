@@ -12,8 +12,10 @@
     <include name="Search_Bar">
         <definition>
             <control type="group">
-                <animation effect="slide" start="0" end="0,-70" condition="Skin.HasSetting(HomeSwitcher.DisableHeader) | Skin.HasSetting(HomeSwitcher.Vertical)">Conditional</animation>
                 <control type="group">
+                    <include content="Object_CenterTop" condition="$EXP[Exp_MultiSearch_Header_IsHidden]">
+                        <param name="centertop">100</param>
+                    </include>
                     <include>Home_Group_Definition</include>
                     <control type="group">
                         <include>Search_Bar_Defs</include>
@@ -24,7 +26,7 @@
                     <include condition="!Skin.HasSetting(HomeSwitcher.Vertical)">Home_Switcher_Right_Buttons</include>
                 </control>
 
-                <include content="Furniture_Header" condition="!Skin.HasSetting(HomeSwitcher.DisableHeader) + !Skin.HasSetting(HomeSwitcher.Vertical)">
+                <include content="Furniture_Header" condition="!$EXP[Exp_MultiSearch_Header_IsHidden]">
                     <param name="label">$VAR[Home_Header_Label]</param>
                 </include>
                 <nested />
@@ -96,12 +98,12 @@
                 <width>80</width>
                 <control type="image">
                     <include>Home_Grouplist_Icon_Definition</include>
-                    <texture background="true" colordiffuse="main_fg_30">special://skin/extras/icons/search.png</texture>
+                    <texture colordiffuse="main_fg_30">special://skin/extras/icons/search.png</texture>
                     <visible>!Control.HasFocus(100)</visible>
                 </control>
                 <control type="image">
                     <include>Home_Grouplist_Icon_Definition</include>
-                    <texture background="true" colordiffuse="$VAR[ColorSelected]">special://skin/extras/icons/search.png</texture>
+                    <texture colordiffuse="$VAR[ColorSelected]">special://skin/extras/icons/search.png</texture>
                     <visible>Control.HasFocus(100)</visible>
                 </control>
             </control>
@@ -228,17 +230,10 @@
 
     <!-- Item count of the shown all results container in the combined layout, like the footer of a combined hub -->
     <include name="MultiSearch_Footer_Left">
-        <control type="group">
-            <visible>!$EXP[Exp_InfoDialogs]</visible>
-            <control type="group">
-                <include>Dimension_Bottombar</include>
-                <include content="View_Furniture_Footer_ViewLine">
-                    <param name="visible">true</param>
-                    <param name="label">$VAR[MultiSearch_Combined_NumItems]</param>
-                    <param name="label_fallback">$INFO[System.AddonVersion(skin.nxe),arctic.fuse v,]</param>
-                </include>
-            </control>
-        </control>
+        <include content="Furniture_Footer_Left_Label">
+            <param name="label">$VAR[MultiSearch_Combined_NumItems]</param>
+            <param name="label_fallback">$INFO[System.AddonVersion(skin.nxe),arctic.fuse v,]</param>
+        </include>
     </include>
 
     <!-- Only the all results container the script chose is visible, and none while there are no results -->
@@ -296,6 +291,9 @@
         <control type="grouplist">
             <left>view_pad</left>
             <right>view_pad</right>
+            <include content="Object_Top" condition="$EXP[Exp_MultiSearch_Header_IsHidden]">
+                <param name="top">$PARAM[top_raised]</param>
+            </include>
             <top>$PARAM[top]</top>
             <height>57</height>
             <itemgap>40</itemgap>
@@ -330,6 +328,7 @@
     <include name="MultiSearch_Buttons">
         <include content="MultiSearch_Button_Row">
             <param name="top">350</param>
+            <param name="top_raised">280</param>
             <param name="onup">101</param>
             <param name="ondown">103</param>
             <include content="MultiSearch_Button">
@@ -347,6 +346,7 @@
         </include>
         <include content="MultiSearch_Button_Row">
             <param name="top">410</param>
+            <param name="top_raised">340</param>
             <param name="onup">102</param>
             <param name="ondown">$VAR[MultiSearch_Action_Reset]</param>
             <include content="MultiSearch_Button">

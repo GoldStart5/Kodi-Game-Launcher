@@ -4,6 +4,7 @@
     <onload condition="!String.IsEqual(Window(Home).Property(NxeColorMode),box) + !String.IsEqual(Window(Home).Property(NxeColorMode),floor)">SetProperty(ColorPicker_Type,Highlight,Home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(NxeColorMode),box)">SetProperty(ColorPicker_Type,NxeBox,Home)</onload>
     <onload condition="String.IsEqual(Window(Home).Property(NxeColorMode),floor)">SetProperty(ColorPicker_Type,NxeFloor,Home)</onload>
+    <onunload condition="$EXP[Exp_GradientEnabled] | $EXP[Exp_Gradient]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-gradient.json,use_rules=True)</onunload>
     <onunload>ClearProperty(NxeColorMode,Home)</onunload>
     <controls>
         <include>DialogCustomColorPicker</include>

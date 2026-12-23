@@ -3,9 +3,50 @@
     "output": "script-skinvariables-generator-includes-{skinuser}.xml",
     "header": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<includes>",
     "footer": "</includes>",
-    "buildv": "0.3.27",
+    "buildv": "0.3.30",
     "skinid": "skin.nxe",
     "getnfo": {},
+    "lookup": {
+        "hub_label_0": "$LOOKUP[label?menu=hubs&index=0]",
+        "hub_label_1": "$LOOKUP[label?menu=hubs&index=1]",
+        "hub_label_2": "$LOOKUP[label?menu=hubs&index=2]",
+        "hub_label_3": "$LOOKUP[label?menu=hubs&index=3]",
+        "hub_disabled_0": "$LOOKUP[disabled?menu=hubs&index=0]",
+        "hub_disabled_1": "$LOOKUP[disabled?menu=hubs&index=1]",
+        "hub_disabled_2": "$LOOKUP[disabled?menu=hubs&index=2]",
+        "hub_disabled_3": "$LOOKUP[disabled?menu=hubs&index=3]"
+    },
+    "consts": {
+        "home_menu_item_w_home": [
+            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "$INFO[Skin.String(HomeSwitcher.Home.Name)]", "font": "font_main_bold", "pad": "30"}},
+            "100"
+        ],
+        "home_menu_item_w_0": [
+            {"rules": ["{hub_disabled_0}==True"], "value": "0"},
+            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_0}", "font": "font_main_bold", "pad": "30"}},
+            "100"
+        ],
+        "home_menu_item_w_1": [
+            {"rules": ["{hub_disabled_1}==True"], "value": "0"},
+            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_1}", "font": "font_main_bold", "pad": "30"}},
+            "100"
+        ],
+        "home_menu_item_w_2": [
+            {"rules": ["{hub_disabled_2}==True"], "value": "0"},
+            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_2}", "font": "font_main_bold", "pad": "30"}},
+            "100"
+        ],
+        "home_menu_item_w_3": [
+            {"rules": ["{hub_disabled_3}==True"], "value": "0"},
+            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_3}", "font": "font_main_bold", "pad": "30"}},
+            "100"
+        ],
+        "home_submenu_left_home": "$MATH[{home_menu_item_w_home} / 2 - 140]",
+        "home_submenu_left_0": "$MATH[{home_menu_item_w_0} / 2 - 140]",
+        "home_submenu_left_1": "$MATH[{home_menu_item_w_1} / 2 - 140]",
+        "home_submenu_left_2": "$MATH[{home_menu_item_w_2} / 2 - 140]",
+        "home_submenu_left_3": "$MATH[{home_menu_item_w_3} / 2 - 140]"
+    },
     "global": {
         "parts_visible": {
             "template": "True"
@@ -29,6 +70,9 @@
         },
         {
             "datafile": "generator/data/base/home_hubs_variables.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_submenu_arrows.xml"
         },
         {
             "datafile": "generator/data/base/power_main.xml"

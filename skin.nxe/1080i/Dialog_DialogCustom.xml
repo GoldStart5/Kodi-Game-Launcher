@@ -124,6 +124,7 @@
     </include>
 
     <include name="DialogCustom_WatchedOn_Content">
+        <onclick condition="!String.IsEqual(Container(450).ListItem.Property(specialsort),bottom)">AlarmClock(close1129,Dialog.Close(1129),00:00,silent)</onclick>
         <onclick condition="!String.IsEqual(Container(450).ListItem.Property(specialsort),bottom)">Action(Info)</onclick>
         <onclick condition="String.IsEqual(Container(450).ListItem.Property(specialsort),bottom)">SetProperty(path,$INFO[Container(450).ListItem.FolderPath])</onclick>
         <content>$INFO[Window.Property(path)]</content>
@@ -214,9 +215,6 @@
 
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSettingsItems),DialogCustom_MusicVis_Items)">DialogCustom_MusicVis_Items</include>
 
-
-        <include condition="String.IsEqual(Window(Home).Property(CustomDialogSettingsItems),DialogCustom_Settings_Items_Indicators)">DialogCustom_Settings_Items_Indicators</include>
-
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSettingsItems),DialogCustom_Autoscroll_Items)">DialogCustom_Autoscroll_Items</include>
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSettingsItems),DialogCustom_VideoOSD_Items)">DialogCustom_VideoOSD_Items</include>
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSettingsItems),DialogCustom_VideoInfo_Items)">DialogCustom_VideoInfo_Items</include>
@@ -230,6 +228,7 @@
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_SearchStyles_Select)">DialogCustom_SearchStyles_Select</include>
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_FlixArtSize_Select)">DialogCustom_FlixArtSize_Select</include>
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_FlixArtVisibility_Select)">DialogCustom_FlixArtVisibility_Select</include>
+        <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_ChannelFilter_Select)">DialogCustom_ChannelFilter_Select</include>
     </include>
 
     <include name="DialogCustom_FlixArtSize_Select">
@@ -510,9 +509,6 @@
                 <property name="value">$PARAM[style]</property>
                 <property name="current">$VAR[Label_Setting_GenericStyle]</property>
                 <onclick>Skin.SetString(Generic.Style,$PARAM[style])</onclick>
-                <include content="DialogCustom_Reload_1118">
-                    <param name="window">1138</param>
-                </include>
             </item>
         </definition>
     </include>
@@ -561,7 +557,7 @@
             </include>
             <include content="DialogCustom_Cards_GenericStyle_Item">
                 <param name="label">$LOCALIZE[31900]</param>
-                <param name="style">cornerarc</param>
+                <param name="style">quarter</param>
                 <param name="genre">Fantasy</param>
             </include>
             <include content="DialogCustom_Cards_GenericStyle_Item">
@@ -578,6 +574,26 @@
                 <param name="label">$LOCALIZE[31903]</param>
                 <param name="style">wallpaper</param>
                 <param name="genre">Family</param>
+            </include>
+            <include content="DialogCustom_Cards_GenericStyle_Item">
+                <param name="label">$LOCALIZE[31970]</param>
+                <param name="style">divided</param>
+                <param name="genre">History</param>
+            </include>
+            <include content="DialogCustom_Cards_GenericStyle_Item">
+                <param name="label">$LOCALIZE[31971]</param>
+                <param name="style">tilt</param>
+                <param name="genre">Music</param>
+            </include>
+            <include content="DialogCustom_Cards_GenericStyle_Item">
+                <param name="label">$LOCALIZE[31972]</param>
+                <param name="style">plinth</param>
+                <param name="genre">Documentary</param>
+            </include>
+            <include content="DialogCustom_Cards_GenericStyle_Item">
+                <param name="label">$LOCALIZE[31973]</param>
+                <param name="style">plain</param>
+                <param name="genre">Romance</param>
             </include>
         </content>
     </include>
@@ -644,8 +660,8 @@
                 <param name="style">sunburst</param>
             </include>
             <control type="group">
-                <visible>String.IsEqual(ListItem.Property(value),cornerarc)</visible>
-                <include content="Object_Generic_Cornerarc">
+                <visible>String.IsEqual(ListItem.Property(value),quarter)</visible>
+                <include content="Object_Generic_Quarter">
                     <param name="selected">$PARAM[selected]</param>
                     <param name="fg">dialog_fg</param>
                     <param name="diffuse">diffuse/landscape_w356_h200.png</param>
@@ -668,6 +684,35 @@
             <control type="group">
                 <visible>String.IsEqual(ListItem.Property(value),wallpaper)</visible>
                 <include content="Object_Generic_Wallpaper">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="fg">dialog_fg</param>
+                </include>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),divided)</visible>
+                <include content="Object_Generic_Divided">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="fg">dialog_fg</param>
+                </include>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),tilt)</visible>
+                <include content="Object_Generic_Tilt">
+                    <param name="diffuse">diffuse/landscape_w356_h200.png</param>
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="fg">dialog_fg</param>
+                </include>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),plinth)</visible>
+                <include content="Object_Generic_Plinth">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="fg">dialog_fg</param>
+                </include>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),plain)</visible>
+                <include content="Object_Generic_Icon">
                     <param name="selected">$PARAM[selected]</param>
                     <param name="fg">dialog_fg</param>
                 </include>
@@ -705,57 +750,117 @@
 
     <include name="DialogCustom_Cards_WidgetStyle">
         <content>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[20021]</param>
                 <param name="style">Poster</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31045]</param>
                 <param name="style">Landscape</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31320]</param>
                 <param name="style">Square</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31431]</param>
                 <param name="style">Circle</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31424]</param>
                 <param name="style">Board</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31161]</param>
                 <param name="style">Flyer</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31423]</param>
                 <param name="style">Card</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31827]</param>
                 <param name="style">Ranked</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31828]</param>
                 <param name="style">Stack</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31829]</param>
                 <param name="style">Disc</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31830]</param>
                 <param name="style">Shelf</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31831]</param>
                 <param name="style">Timeline</param>
             </include>
-            <include content="DialogCustom_Cards_WidgetStyle_Item">
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsWallHubWidgets_Expression] + !$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
                 <param name="label">$LOCALIZE[31832]</param>
                 <param name="style">Gatefold</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="!$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
+                <param name="label">$LOCALIZE[31079]</param>
+                <param name="style">Cover</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31098] (L)</param>
+                <param name="style">Gallery</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31078] (L)</param>
+                <param name="style">Editorial</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31079] (L)</param>
+                <param name="style">CoverLarge</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31280] (L)</param>
+                <param name="style">Triptych</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31082] (L)</param>
+                <param name="style">Diptych</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31093] (L)</param>
+                <param name="style">Tetraptych</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31164] (L)</param>
+                <param name="style">Pentaptych</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression] + !$EXP[DialogShortcuts_IsWallHubWidgets_Expression]">
+                <param name="label">$LOCALIZE[31101] (L)</param>
+                <param name="style">Showcase</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31116] (L)</param>
+                <param name="style">Accordion</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_AllowLargeStyles_Expression]">
+                <param name="label">$LOCALIZE[31159] (L)</param>
+                <param name="style">Almanac</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
+                <param name="label">$LOCALIZE[31172]</param>
+                <param name="style">TallPortrait</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
+                <param name="label">$LOCALIZE[31186]</param>
+                <param name="style">TallCanvas</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
+                <param name="label">$LOCALIZE[31313]</param>
+                <param name="style">TallQuad</param>
+            </include>
+            <include content="DialogCustom_Cards_WidgetStyle_Item" condition="$EXP[DialogShortcuts_IsTallHubWidgets_Expression]">
+                <param name="label">$LOCALIZE[31312]</param>
+                <param name="style">TallPanorama</param>
             </include>
         </content>
     </include>
@@ -816,6 +921,51 @@
                     <param name="selected">$PARAM[selected]</param>
                 </include>
                 <include content="DialogCustom_WidgetStyle_Gatefold">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_CoverLarge">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Gallery">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Editorial">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Diptych">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tetraptych">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Pentaptych">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Showcase">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Accordion">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_TallPortrait">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_TallCanvas">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_TallQuad">
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_TallPanorama">
                     <param name="selected">$PARAM[selected]</param>
                 </include>
             </control>
@@ -1160,10 +1310,18 @@
                 <include content="DialogCustom_WidgetStyle_Bar">
                     <param name="opaque">$PARAM[selected]</param>
                     <param name="colour">dialog_fg_50</param>
-                    <left>46.66%</left>
+                    <left>25.13%</left>
                     <top>65.85%</top>
-                    <width>21.19%</width>
-                    <height>12.02%</height>
+                    <width>26.48%</width>
+                    <height>7.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>30.1%</left>
+                    <top>76.65%</top>
+                    <width>16.55%</width>
+                    <height>4.36%</height>
                 </include>
                 <include content="DialogSetupWizard_Shape">
                     <param name="opaque">$PARAM[selected]</param>
@@ -1171,6 +1329,22 @@
                     <top>12.44%</top>
                     <width>19.65%</width>
                     <height>75.11%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>79.02%</left>
+                    <top>65.85%</top>
+                    <width>11.79%</width>
+                    <height>7.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>81.48%</left>
+                    <top>76.65%</top>
+                    <width>6.88%</width>
+                    <height>4.36%</height>
                 </include>
             </control>
         </definition>
@@ -1575,6 +1749,741 @@
         </definition>
     </include>
 
+    <!-- Cover: square artwork beside a spine, then two rows of four for the large style -->
+    <include name="DialogCustom_WidgetStyle_Cover">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Cover)</visible>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>11.08%</left>
+                    <top>12.44%</top>
+                    <width>37.11%</width>
+                    <height>75.11%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>51.81%</left>
+                    <top>12.44%</top>
+                    <width>37.11%</width>
+                    <height>75.11%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogCustom_WidgetStyle_CoverLarge">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),CoverLarge)</visible>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>25.57%</left>
+                    <top>0%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>51.14%</left>
+                    <top>0%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>76.7%</left>
+                    <top>0%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>0%</left>
+                    <top>52.67%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>25.57%</left>
+                    <top>52.67%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>51.14%</left>
+                    <top>52.67%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Cover_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>76.7%</left>
+                    <top>52.67%</top>
+                    <width>23.3%</width>
+                    <height>47.33%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogCustom_WidgetStyle_Cover_Card">
+        <definition>
+            <control type="group">
+                <nested />
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>76%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>79%</left>
+                    <top>0%</top>
+                    <width>21%</width>
+                    <height>100%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Gallery: one double height card filling the row with the labels over its lower left -->
+    <include name="DialogCustom_WidgetStyle_Gallery">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Gallery)</visible>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>100%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>3.5%</left>
+                    <top>74.56%</top>
+                    <width>28%</width>
+                    <height>7.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>3.5%</left>
+                    <top>85.09%</top>
+                    <width>18%</width>
+                    <height>5%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Editorial: the double height card split into a text column and the fanart, with the poster standing on the seam -->
+    <include name="DialogCustom_WidgetStyle_Editorial">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Editorial)</visible>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>100%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>39.77%</left>
+                    <top>0%</top>
+                    <width>60.23%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>33.6%</left>
+                    <top>53.33%</top>
+                    <width>12.34%</width>
+                    <height>41.33%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>2.27%</left>
+                    <top>5.33%</top>
+                    <width>10%</width>
+                    <height>3%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>2.27%</left>
+                    <top>12%</top>
+                    <width>26%</width>
+                    <height>7.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>2.27%</left>
+                    <top>26.67%</top>
+                    <width>22%</width>
+                    <height>5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>2.27%</left>
+                    <top>42.67%</top>
+                    <width>28%</width>
+                    <height>3%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>2.27%</left>
+                    <top>49.33%</top>
+                    <width>24%</width>
+                    <height>3%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Triptych: three tall panels, each with the logo and lower label centred over its foot -->
+    <include name="DialogCustom_WidgetStyle_Triptych">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Triptych)</visible>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>0%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>34.09%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>68.18%</left>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Diptych: the Triptych panels two across -->
+    <include name="DialogCustom_WidgetStyle_Diptych">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Diptych)</visible>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">48.86%</param>
+                    <left>0%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">48.86%</param>
+                    <left>51.14%</left>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Tetraptych: the Triptych panels four across -->
+    <include name="DialogCustom_WidgetStyle_Tetraptych">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Tetraptych)</visible>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">23.3%</param>
+                    <left>0%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">23.3%</param>
+                    <left>25.57%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">23.3%</param>
+                    <left>51.14%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">23.3%</param>
+                    <left>76.7%</left>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Pentaptych: the Triptych panels five across -->
+    <include name="DialogCustom_WidgetStyle_Pentaptych">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Pentaptych)</visible>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">18.18%</param>
+                    <left>0%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">18.18%</param>
+                    <left>20.45%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">18.18%</param>
+                    <left>40.91%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">18.18%</param>
+                    <left>61.36%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Triptych_Panel">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="width">18.18%</param>
+                    <left>81.82%</left>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Accordion: the focused 16:9 card with its labels at the lower left, then three full height spines -->
+    <include name="DialogCustom_WidgetStyle_Accordion">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Accordion)</visible>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>75.76%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>3.5%</left>
+                    <top>74.56%</top>
+                    <width>28%</width>
+                    <height>7.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>3.5%</left>
+                    <top>85.09%</top>
+                    <width>18%</width>
+                    <height>5%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>78.03%</left>
+                    <top>0%</top>
+                    <width>5.7%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>86%</left>
+                    <top>0%</top>
+                    <width>5.7%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>93.97%</left>
+                    <top>0%</top>
+                    <width>5.7%</width>
+                    <height>100%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Almanac: seven columns, each with its art at the top and the date, title and lower label below -->
+    <include name="DialogCustom_WidgetStyle_Almanac">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Almanac)</visible>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>0%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>14.61%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>29.22%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>43.83%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>58.44%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>73.05%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Almanac_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>87.66%</left>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One column, 12.34% wide (217.14 of 1760): the genre and year bars, the art across the column, then the title and date bars -->
+    <include name="DialogCustom_WidgetStyle_Almanac_Column">
+        <definition>
+            <control type="group">
+                <nested />
+                <width>12.34%</width>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>100%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>9.2%</left>
+                    <top>5.33%</top>
+                    <width>50%</width>
+                    <height>3%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>9.2%</left>
+                    <top>9.33%</top>
+                    <width>40%</width>
+                    <height>5%</height>
+                </include>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>16%</top>
+                    <width>100%</width>
+                    <height>58.67%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>9.2%</left>
+                    <top>77.33%</top>
+                    <width>80%</width>
+                    <height>5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>9.2%</left>
+                    <top>88%</top>
+                    <width>50%</width>
+                    <height>3%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Showcase: two large landscapes with the title, details and plot below each -->
+    <include name="DialogCustom_WidgetStyle_Showcase">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),Showcase)</visible>
+                <include content="DialogCustom_WidgetStyle_Showcase_Item">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>0%</left>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Showcase_Item">
+                    <param name="selected">$PARAM[selected]</param>
+                    <left>51.14%</left>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One Showcase item, 48.86% wide (860 of 1760): the landscape over its top 64.5% (483.75 of 750) -->
+    <include name="DialogCustom_WidgetStyle_Showcase_Item">
+        <definition>
+            <control type="group">
+                <nested />
+                <width>48.86%</width>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>100%</width>
+                    <height>64.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>0%</left>
+                    <top>68%</top>
+                    <width>40%</width>
+                    <height>4%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>74.67%</top>
+                    <width>28%</width>
+                    <height>2.67%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>81.33%</top>
+                    <width>96%</width>
+                    <height>2.67%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>86.67%</top>
+                    <width>92%</width>
+                    <height>2.67%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>92%</top>
+                    <width>60%</width>
+                    <height>2.67%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- One tall panel, 31.82% wide for Triptych (560 of 1760) -->
+    <include name="DialogCustom_WidgetStyle_Triptych_Panel">
+        <param name="width">31.82%</param>
+        <definition>
+            <control type="group">
+                <nested />
+                <width>$PARAM[width]</width>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>0%</left>
+                    <top>0%</top>
+                    <width>100%</width>
+                    <height>100%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>20%</left>
+                    <top>74.67%</top>
+                    <width>60%</width>
+                    <height>7.5%</height>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                    <left>32.5%</left>
+                    <top>85.33%</top>
+                    <width>35%</width>
+                    <height>4%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Tall walls: columns of two cards, or three shorter ones, filling the Gallery height -->
+    <include name="DialogCustom_WidgetStyle_Tall_Card">
+        <definition>
+            <control type="group">
+                <top>$PARAM[top]</top>
+                <height>$PARAM[height]</height>
+                <include content="DialogSetupWizard_Shape">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_30</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Bar">
+                    <param name="opaque">$PARAM[selected]</param>
+                    <param name="colour">dialog_fg_50</param>
+                    <left>20%</left>
+                    <right>20%</right>
+                    <bottom>20%</bottom>
+                    <height>12%</height>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="DialogCustom_WidgetStyle_Tall_Column">
+        <param name="height">47.33%</param>
+        <param name="row_2">52.67%</param>
+        <param name="third_row">false</param>
+        <definition>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <width>$PARAM[width]</width>
+                <include content="DialogCustom_WidgetStyle_Tall_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="top">0%</param>
+                    <param name="height">$PARAM[height]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Card">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="top">$PARAM[row_2]</param>
+                    <param name="height">$PARAM[height]</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Card" condition="$PARAM[third_row]">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="top">70.27%</param>
+                    <param name="height">$PARAM[height]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="DialogCustom_WidgetStyle_TallPortrait">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),TallPortrait)</visible>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">0%</param>
+                    <param name="width">14.77%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">17.05%</param>
+                    <param name="width">14.77%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">34.09%</param>
+                    <param name="width">14.77%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">51.14%</param>
+                    <param name="width">14.77%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">68.18%</param>
+                    <param name="width">14.77%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">85.23%</param>
+                    <param name="width">14.77%</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="DialogCustom_WidgetStyle_TallCanvas">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),TallCanvas)</visible>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">0%</param>
+                    <param name="width">31.82%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">34.09%</param>
+                    <param name="width">31.82%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">68.18%</param>
+                    <param name="width">31.82%</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="DialogCustom_WidgetStyle_TallQuad">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),TallQuad)</visible>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">0%</param>
+                    <param name="width">48.86%</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">51.14%</param>
+                    <param name="width">48.86%</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+    <include name="DialogCustom_WidgetStyle_TallPanorama">
+        <definition>
+            <control type="group">
+                <visible>String.IsEqual(ListItem.Property(value),TallPanorama)</visible>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">0%</param>
+                    <param name="width">31.82%</param>
+                    <param name="height">29.73%</param>
+                    <param name="row_2">35.07%</param>
+                    <param name="third_row">true</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">34.09%</param>
+                    <param name="width">31.82%</param>
+                    <param name="height">29.73%</param>
+                    <param name="row_2">35.07%</param>
+                    <param name="third_row">true</param>
+                </include>
+                <include content="DialogCustom_WidgetStyle_Tall_Column">
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="left">68.18%</param>
+                    <param name="width">31.82%</param>
+                    <param name="height">29.73%</param>
+                    <param name="row_2">35.07%</param>
+                    <param name="third_row">true</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
     <!-- Dialog background tile. Adaptive and static backgrounds are different includes, so switching between them reloads the skin. -->
     <include name="DialogCustom_Tiles_BackgroundDialogImage_Item">
         <definition>
@@ -1598,8 +2507,6 @@
                 <icon>special://skin/extras/icons/wand-magic-sparkles.png</icon>
                 <property name="isicon">true</property>
                 <property name="current">$VAR[Label_Setting_ColourDialog]</property>
-                <onclick>Skin.SetBool(TMDbHelper.EnableBlur)</onclick>
-                <onclick>Skin.SetBool(TMDbHelper.EnableCrop)</onclick>
                 <onclick>Skin.SetString(Background.DialogImage,Adaptive)</onclick>
                 <include content="DialogCustom_Reopen">
                     <param name="condition">!$EXP[Exp_DialogTheme_IsAdaptive]</param>
@@ -1704,124 +2611,6 @@
             <onclick>Skin.Reset(Startup.VideoPath)</onclick>
             <onclick>Skin.SetString(Startup.ImageFolder,special://skin/extras/backgrounds/launch/)</onclick>
         </include>
-    </include>
-
-    <include name="DialogCustom_Settings_Items_Indicators">
-        <include content="Settings_Button">
-            <param name="id">8001</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisableWatched)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisableWatched)</selected>
-            <label>$LOCALIZE[16102]</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8002</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisableLatest)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisableLatest)</selected>
-            <label>$LOCALIZE[20382]</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8003</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisableLibrary)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisableLibrary)</selected>
-            <label>$LOCALIZE[14022]</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8004</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisableCollection)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisableCollection)</selected>
-            <label>$LOCALIZE[31236]</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8005</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisableProgress)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisableProgress)</selected>
-            <label>$LOCALIZE[31237]</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8006</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisableEpisodes)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisableEpisodes)</selected>
-            <label>$LOCALIZE[20360] ($LOCALIZE[31090])</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8007</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.EnableUnwatchedCount)</onclick>
-            <selected>Skin.HasSetting(Indicator.EnableUnwatchedCount)</selected>
-            <visible>!Skin.HasSetting(Indicator.DisableEpisodes)</visible>
-            <label>$LOCALIZE[20360] ($LOCALIZE[16101])</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8008</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.DisablePVRGuideCatchUp)</onclick>
-            <selected>!Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)</selected>
-            <label>$LOCALIZE[31252] ($LOCALIZE[31000])</label>
-        </include>
-
-        <include content="Settings_Label">
-            <param name="id">8091</param>
-            <param name="dialog">true</param>
-            <label>$LOCALIZE[31357]</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8013</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.TraktWatchlist)</onclick>
-            <selected>Skin.HasSetting(Indicator.TraktWatchlist)</selected>
-            <label>Trakt $LOCALIZE[31122] (TMDbHelper $LOCALIZE[31022])</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8014</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.TraktFavourites)</onclick>
-            <selected>Skin.HasSetting(Indicator.TraktFavourites)</selected>
-            <label>Trakt $LOCALIZE[1036] (TMDbHelper $LOCALIZE[31022])</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8011</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.EpisodeTypeBanner)</onclick>
-            <selected>Skin.HasSetting(Indicator.EpisodeTypeBanner)</selected>
-            <label>$LOCALIZE[31227] / $LOCALIZE[849] ($LOCALIZE[31230])</label>
-        </include>
-
-        <include content="Settings_Button">
-            <param name="id">8012</param>
-            <param name="control">radiobutton</param>
-            <param name="dialog">true</param>
-            <onclick>Skin.ToggleSetting(Indicator.MovieVersionBanner)</onclick>
-            <selected>Skin.HasSetting(Indicator.MovieVersionBanner)</selected>
-            <label>$LOCALIZE[40012]</label>
-        </include>
-
     </include>
 
     <include name="DialogCustom_VideoOSD_Items">
@@ -2099,7 +2888,7 @@
         <include content="DialogCustom_Buttons_Items_Template">
             <param name="id">8003</param>
             <param name="groupid">8103</param>
-            <param name="label">Trakt</param>
+            <param name="label">$LOCALIZE[31995]</param>
             <param name="type">Trakt</param>
             <param name="item">$PARAM[item]</param>
             <param name="content">$PARAM[content]</param>
@@ -2437,6 +3226,19 @@
             <description>Video rotation button</description>
             <label>$LOCALIZE[35227]</label>
             <onclick>ActivateWindow(GameVideoRotation)</onclick>
+        </include>
+        <include content="Settings_ButtonImage">
+            <param name="id">8008</param>
+            <param name="groupid">8108</param>
+            <param name="dialog">true</param>
+            <param name="icon">special://skin/extras/icons/display.png</param>
+            <param name="control">radiobutton</param>
+            <param name="label">$LOCALIZE[35255]</param>
+            <param name="getlabel">false</param>
+            <description>Bezel button</description>
+            <onclick>PlayerControl(Bezel)</onclick>
+            <selected>RetroPlayer.BezelEnabled</selected>
+            <visible>RetroPlayer.HasBezel</visible>
         </include>
         <include content="Settings_ButtonImage">
             <param name="id">8004</param>

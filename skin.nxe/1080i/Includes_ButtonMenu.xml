@@ -207,6 +207,7 @@
             <param name="sublabel">$INFO[System.FriendlyName]</param>
             <param name="toplabel">$VAR[Label_ProfileName]</param>
             <param name="icon">$VAR[Image_ProfileThumb]</param>
+            <param name="background">true</param>
             <param name="icon_colordiffuse">white</param>
             <param name="icon_colordiffuse_fo">white</param>
             <nested />
@@ -229,6 +230,7 @@
         <param name="font">font_hint_bold</param>
         <param name="textcolor">dialog_fg_70</param>
         <param name="icon_colordiffuse">dialog_fg_70</param>
+        <param name="selected">false</param>
         <param name="progress_colordiffuse">$VAR[ColorHighlight]</param>
         <definition>
             <control type="group">
@@ -264,13 +266,17 @@
                         <control type="group">
                             <height>12</height>
                             <bottom>0</bottom>
-                            <control type="progress" id="9202">
-                                <info>System.CPUUsage</info>
-                                <texturebg colordiffuse="dialog_fg_06" border="6">progress/back-small.png</texturebg>
-                                <include content="Texture_Progress_Segmented">
-                                    <param name="colordiffuse">$PARAM[progress_colordiffuse]</param>
-                                </include>
-                            </control>
+                            <include content="Object_ProgressBar">
+                                <param name="id">9202</param>
+                                <param name="info">System.CPUUsage</param>
+                                <param name="percent">Control.GetLabel(9202)</param>
+                                <param name="segmented">true</param>
+                                <param name="selected">$PARAM[selected]</param>
+                                <param name="color">$PARAM[progress_colordiffuse]</param>
+                                <param name="background">progress/back-small.png</param>
+                                <param name="border">6</param>
+                                <param name="backcolor">dialog_fg_06</param>
+                            </include>
                         </control>
                     </control>
 
@@ -286,13 +292,17 @@
                         <control type="group">
                             <height>12</height>
                             <bottom>0</bottom>
-                            <control type="progress" id="9202">
-                                <info>system.memory(used)</info>
-                                <texturebg colordiffuse="dialog_fg_06" border="6">progress/back-small.png</texturebg>
-                                <include content="Texture_Progress_Segmented">
-                                    <param name="colordiffuse">$PARAM[progress_colordiffuse]</param>
-                                </include>
-                            </control>
+                            <include content="Object_ProgressBar">
+                                <param name="id">9201</param>
+                                <param name="info">system.memory(used)</param>
+                                <param name="percent">Control.GetLabel(9201)</param>
+                                <param name="segmented">true</param>
+                                <param name="selected">$PARAM[selected]</param>
+                                <param name="color">$PARAM[progress_colordiffuse]</param>
+                                <param name="background">progress/back-small.png</param>
+                                <param name="border">6</param>
+                                <param name="backcolor">dialog_fg_06</param>
+                            </include>
                         </control>
                     </control>
                 </control>
@@ -326,6 +336,7 @@
             <include content="_ButtonMenu_SystemInfo">
                 <param name="textcolor">$VAR[ColorSelected]</param>
                 <param name="icon_colordiffuse">$VAR[ColorSelected]</param>
+                <param name="selected">true</param>
                 <param name="progress_colordiffuse">$VAR[ColorSelected]</param>
                 <visible>Control.HasFocus($PARAM[id])</visible>
             </include>
@@ -742,7 +753,7 @@
                         <include content="Object_Control" condition="!$PARAM[icon_buttonstyle]">
                             <param name="control">image</param>
                             <bordersize>$PARAM[icon_bordersize]</bordersize>
-                            <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="diffuse/circle/circle_120.png">$PARAM[icon]</texture>
+                            <texture background="$PARAM[background]" colordiffuse="$PARAM[icon_colordiffuse]" diffuse="diffuse/circle/circle_120.png">$PARAM[icon]</texture>
                         </include>
 
                         <include content="Object_Control" condition="$PARAM[icon_buttonstyle]">
@@ -772,12 +783,14 @@
         </definition>
     </include>
 
+    <!-- background: true when icon is artwork instead of an icon shipped with the skin -->
     <include name="ButtonMenu_Special_Button">
         <param name="icon_withtext">false</param>
         <param name="textcolor">dialog_fg_70</param>
         <param name="icon_colordiffuse">dialog_fg_70</param>
         <param name="icon_colordiffuse_fo">$VAR[ColorSelected]</param>
         <param name="icon_buttonstyle">false</param>
+        <param name="background">false</param>
         <definition>
             <control type="group">
 
@@ -793,6 +806,7 @@
                     <param name="icon_bordersize">$PARAM[icon_bordersize]</param>
                     <param name="icon_withtext">$PARAM[icon_withtext]</param>
                     <param name="icon_buttonstyle">$PARAM[icon_buttonstyle]</param>
+                    <param name="background">$PARAM[background]</param>
                     <param name="visible">!Control.HasFocus($PARAM[id])</param>
                 </include>
 
@@ -805,6 +819,7 @@
                     <param name="icon_bordersize">$PARAM[icon_bordersize]</param>
                     <param name="icon_withtext">$PARAM[icon_withtext]</param>
                     <param name="icon_buttonstyle">$PARAM[icon_buttonstyle]</param>
+                    <param name="background">$PARAM[background]</param>
                     <param name="visible">Control.HasFocus($PARAM[id])</param>
                 </include>
 

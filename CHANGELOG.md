@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Theme & Trailer Grabber 1.1.0:** "Preview" is now called "Play". The resolution settings show plain numbers (pixels). New setting Play resolution lets you play a trailer at one quality and download it at another.
 - **NXE Companion 1.0.5 (new add-on):** small background service for NXE Reborn. It picks an adaptive colour for the raindrop ripples from the focused artwork or the wallpaper, tells the skin when Kodi is not the foreground window so the raindrops stop drawing, and remembers the floor setting of each library page. It does nothing when another skin is active. The Pillow add-on is a required dependency, so it is installed automatically.
 - **New icons for all add-ons:** Cinema Themes 1.3.1, Game Launcher 2.0.7, Video Background 1.0.8, Theme & Trailer Grabber 1.0.8, Games Importer 1.3.3, IGDB + SteamGridDB Game Scraper 1.3.2, NXE Reborn 2.8.1, NXE Icons 1.0.2, NXE UI Sounds 1.0.2 and NXE Companion 1.0.6. These versions only change the icon.
 - **NXE Reborn 2.8.0:** brought up to date with the newer Arctic Fuse 3 base: new tall widgets, arrows for the home sub-menu, gradient options, regional date and time layouts, new and updated dialogs, optimised textures, and new Polish and Ukrainian translations. Needs Skin Variables 2.3.23 and Arctic Splash 1.2.0 (installed automatically). NXE Icons 1.0.1 stays a required dependency. Keeps all 2.7.0 changes.

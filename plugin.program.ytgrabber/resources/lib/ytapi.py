@@ -125,13 +125,19 @@ def _py_playlist_tracks(url):
 
 
 _PREVIEW_FMT_AUDIO = 'bestaudio[ext=m4a]/bestaudio/b'
-_PREVIEW_FMT_VIDEO = 'b[ext=mp4]/b'
+
+
+def _play_fmt_video(h):
+    """The best one-file stream (video and sound together) up to height h. HLS counts too, so
+    1080 can be played when YouTube offers it; at the same height plain mp4 is preferred."""
+    return 'b[height<=%d]/b[ext=mp4]/b' % h
+
 
 
 def _py_stream_url(url, audio=False):
-    """Direct progressive URL for in-Kodi preview."""
-    info = _extract(url, {'noplaylist': True,
-                          'format': _PREVIEW_FMT_AUDIO if audio else _PREVIEW_FMT_VIDEO})
+    """Direct URL for playing in Kodi (video up to the "Play resolution" setting)."""
+    fmt = _PREVIEW_FMT_AUDIO if audio else _play_fmt_video(util.get_int('play_height', 720))
+    info = _extract(url, {'noplaylist': True, 'format': fmt})
     if not info.get('url'):
         for f in info.get('requested_formats') or []:
             if f.get('url'):
@@ -141,7 +147,8 @@ def _py_stream_url(url, audio=False):
         raise RuntimeError('No playable stream found')
     headers = info.get('http_headers') or {}
     return {'url': info['url'], 'ext': info.get('ext') or '',
-            'ua': headers.get('User-Agent', '')}
+            'ua': headers.get('User-Agent', ''),
+            'hls': str(info.get('protocol') or '').startswith('m3u8')}
 
 
 def _plan(kind, ffmpeg):
@@ -313,13 +320,15 @@ def _cli_playlist_tracks(url):
 
 
 def _cli_stream_url(url, audio=False):
-    out = _cli_run(['--no-playlist', '-f', _PREVIEW_FMT_AUDIO if audio else _PREVIEW_FMT_VIDEO,
-                    '--print', '%(url)s\t%(ext)s\t%(http_headers.User-Agent)s', url])
+    fmt = _PREVIEW_FMT_AUDIO if audio else _play_fmt_video(util.get_int('play_height', 720))
+    out = _cli_run(['--no-playlist', '-f', fmt,
+                    '--print', '%(url)s\t%(ext)s\t%(http_headers.User-Agent)s\t%(protocol)s', url])
     for line in out.splitlines():
         parts = line.split('\t')
         if parts[0].startswith('http'):
             return {'url': parts[0], 'ext': parts[1] if len(parts) > 1 else '',
-                    'ua': parts[2] if len(parts) > 2 and parts[2] != 'NA' else ''}
+                    'ua': parts[2] if len(parts) > 2 and parts[2] != 'NA' else '',
+                    'hls': len(parts) > 3 and parts[3].startswith('m3u8')}
     raise RuntimeError('No playable stream found')
 
 

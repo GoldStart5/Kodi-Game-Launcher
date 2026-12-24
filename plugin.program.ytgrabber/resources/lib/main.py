@@ -75,23 +75,23 @@ _MIME = {'m4a': 'audio/mp4', 'mp4': 'video/mp4', 'webm': 'audio/webm', 'opus': '
          'mp3': 'audio/mpeg', 'ogg': 'audio/ogg'}
 
 
-def _preview(url, audio=False, title=''):
-    """Play a preview. audio=True plays the soundtrack as music (no video)."""
+def _play(url, audio=False, title=''):
+    """Play it in Kodi. audio=True plays the soundtrack as music (no video)."""
     try:
         info = _busy(ytapi.stream_url, url, audio)
     except Exception as e:
-        _error('Cannot preview this:\n%s' % e)
+        _error('Cannot play this:\n%s' % e)
         return
     path = info['url']
     if info.get('ua'):
         path += '|' + urllib.parse.urlencode({'User-Agent': info['ua']})
-    li = xbmcgui.ListItem(title or 'Preview', path=path)
+    li = xbmcgui.ListItem(title or 'Play', path=path)
     li.setContentLookup(False)
-    mime = _MIME.get(info.get('ext', ''))
+    mime = None if info.get('hls') else _MIME.get(info.get('ext', ''))
     if mime:
         li.setMimeType(mime if not (audio and mime.startswith('video')) else 'audio/mp4')
     if audio:
-        li.getMusicInfoTag().setTitle(title or 'Preview')
+        li.getMusicInfoTag().setTitle(title or 'Play')
         li.setProperty('IsPlayable', 'true')
     player = xbmc.Player()
     player.play(path, li)
@@ -353,9 +353,9 @@ def _pick(vid, title, kind, ident):
     video = {'title': title or vid, 'url': _video_url(vid)}
     try:
         while True:
-            act = dialog.select(video['title'], ['Download', 'Preview', 'Back'])
+            act = dialog.select(video['title'], ['Download', 'Play', 'Back'])
             if act == 1:
-                _preview(video['url'], audio=(kind == 'theme'), title=video['title'])
+                _play(video['url'], audio=(kind == 'theme'), title=video['title'])
                 continue
             break
         if act == 0 and item:

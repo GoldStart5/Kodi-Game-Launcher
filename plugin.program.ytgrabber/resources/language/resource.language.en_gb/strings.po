@@ -61,7 +61,7 @@ msgid "Quality"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Maximum trailer resolution"
+msgid "Download resolution (pixels)"
 msgstr ""
 
 msgctxt "#30032"
@@ -114,4 +114,44 @@ msgstr ""
 
 msgctxt "#30051"
 msgid "Download trailer (Grabber)"
+msgstr ""
+
+msgctxt "#30033"
+msgid "The highest video height, in pixels, used when a trailer is downloaded. The best available quality up to this height is saved, for example 1080 means 1920x1080 at most."
+msgstr ""
+
+msgctxt "#30034"
+msgid "Audio quality of the theme.mp3 that is created from the downloaded soundtrack."
+msgstr ""
+
+msgctxt "#30035"
+msgid "Play resolution (pixels)"
+msgstr ""
+
+msgctxt "#30036"
+msgid "The highest video height, in pixels, used when you press Play on a trailer, so you can play at 720 and still download at 1080. YouTube only offers one-file streams (video and sound together) up to 720 for most videos; when nothing at the chosen height is available, the best lower quality is played. Themes always play as audio."
+msgstr ""
+
+msgctxt "#30050"
+msgid "360"
+msgstr ""
+
+msgctxt "#30051"
+msgid "480"
+msgstr ""
+
+msgctxt "#30052"
+msgid "720"
+msgstr ""
+
+msgctxt "#30053"
+msgid "1080"
+msgstr ""
+
+msgctxt "#30054"
+msgid "1440"
+msgstr ""
+
+msgctxt "#30055"
+msgid "2160"
 msgstr ""

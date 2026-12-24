@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE UI Sounds 1.1.1:** new sounds for returning to the home screen and for entering Settings, plus updated select and context menu sounds.
 - **NXE Reborn 2.8.2:** reflection and edge-shadow fixes on the library and home views (new `NxeNoReflLib` rule and updated reflection images).
 - **NXE UI Sounds 1.1.0:** new sounds for the info dialog (open/close) and the library (open), plus updated back, context menu and startup sounds.
 - **Theme & Trailer Grabber 1.1.0:** "Preview" is now called "Play". The resolution settings show plain numbers (pixels). New setting Play resolution lets you play a trailer at one quality and download it at another.

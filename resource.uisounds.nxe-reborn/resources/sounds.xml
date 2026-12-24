@@ -28,6 +28,10 @@
     <!-- Libraries: movies and TV shows (videos), music -->
     <window><name>videos</name><activate>win_library_open.wav</activate><deactivate></deactivate></window>
     <window><name>music</name><activate>win_library_open.wav</activate><deactivate></deactivate></window>
+    <!-- Returning to the home screen (played at -5 dB) -->
+    <window><name>home</name><activate>win_home_open.wav</activate><deactivate></deactivate></window>
+    <!-- Entering Settings -->
+    <window><name>settings</name><activate>win_settings_open.wav</activate><deactivate></deactivate></window>
     <window><name>startup</name><activate>win_startup_open.wav</activate><deactivate></deactivate></window>
   </windows>
 </sounds>

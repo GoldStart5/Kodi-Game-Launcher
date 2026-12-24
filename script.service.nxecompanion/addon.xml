@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.service.nxecompanion" name="NXE Companion" version="1.0.5" provider-name="NXE">
+<addon id="script.service.nxecompanion" name="NXE Companion" version="1.0.6" provider-name="NXE">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil"/>
@@ -10,5 +10,8 @@
         <description lang="en_GB">Small background service for NXE Reborn. It (1) works out an adaptive colour for the raindrop ripples from the focused item's artwork, or from the wallpaper when no artwork is showing (needs the Pillow add-on, otherwise the raindrops stay warm white), (2) tells the skin when Kodi is not the foreground window so the raindrops stop drawing, and (3) remembers the floor setting of each library page. It does nothing when another skin is active, and it never touches playback or input.</description>
         <platform>all</platform>
         <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
     </extension>
 </addon>

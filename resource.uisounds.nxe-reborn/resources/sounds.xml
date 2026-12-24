@@ -21,6 +21,13 @@
   <windows>
     <window><name>contextmenu</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
     <window><name>notification</name><activate>win_notification_open.wav</activate><deactivate>win_notification_close.wav</deactivate></window>
+    <!-- Info pages: movies, TV shows, seasons, episodes, music videos (movieinformation), albums/artists, songs -->
+    <window><name>movieinformation</name><activate>win_info_open.wav</activate><deactivate>win_info_close.wav</deactivate></window>
+    <window><name>musicinformation</name><activate>win_info_open.wav</activate><deactivate>win_info_close.wav</deactivate></window>
+    <window><name>songinformation</name><activate>win_info_open.wav</activate><deactivate>win_info_close.wav</deactivate></window>
+    <!-- Libraries: movies and TV shows (videos), music -->
+    <window><name>videos</name><activate>win_library_open.wav</activate><deactivate></deactivate></window>
+    <window><name>music</name><activate>win_library_open.wav</activate><deactivate></deactivate></window>
     <window><name>startup</name><activate>win_startup_open.wav</activate><deactivate></deactivate></window>
   </windows>
 </sounds>

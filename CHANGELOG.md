@@ -2,6 +2,8 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn 2.8.2:** reflection and edge-shadow fixes on the library and home views (new `NxeNoReflLib` rule and updated reflection images).
+- **NXE UI Sounds 1.1.0:** new sounds for the info dialog (open/close) and the library (open), plus updated back, context menu and startup sounds.
 - **Theme & Trailer Grabber 1.1.0:** "Preview" is now called "Play". The resolution settings show plain numbers (pixels). New setting Play resolution lets you play a trailer at one quality and download it at another.
 - **NXE Companion 1.0.5 (new add-on):** small background service for NXE Reborn. It picks an adaptive colour for the raindrop ripples from the focused artwork or the wallpaper, tells the skin when Kodi is not the foreground window so the raindrops stop drawing, and remembers the floor setting of each library page. It does nothing when another skin is active. The Pillow add-on is a required dependency, so it is installed automatically.
 - **New icons for all add-ons:** Cinema Themes 1.3.1, Game Launcher 2.0.7, Video Background 1.0.8, Theme & Trailer Grabber 1.0.8, Games Importer 1.3.3, IGDB + SteamGridDB Game Scraper 1.3.2, NXE Reborn 2.8.1, NXE Icons 1.0.2, NXE UI Sounds 1.0.2 and NXE Companion 1.0.6. These versions only change the icon.

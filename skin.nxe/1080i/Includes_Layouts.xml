@@ -2320,7 +2320,7 @@
         <definition>
             <include content="NxeReflectRow"><param name="item_w">$PARAM[item_w]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$PARAM[icon]</param><param name="info_extra">[$EXP[Exp_View_545] | $EXP[Exp_View_546]]</param></include>
             <control type="image">
-                <texture background="true" diffuse="$PARAM[diffuse]" fallback="special://skin/fanart.jpg">$PARAM[icon]</texture>
+                <texture background="true" diffuse="$PARAM[diffuse]" fallback="special://skin/media/nxe/noart.jpg">$PARAM[icon]</texture>
                 <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="image">
@@ -2371,7 +2371,7 @@
             <include content="NxeReflectBelow" condition="$PARAM[reflect]"><param name="item_w">$PARAM[item_h]</param><param name="item_h">$PARAM[item_h]</param><param name="icon">$VAR[Image_Cover]</param></include>
             <control type="image">
                 <width>$PARAM[item_h]</width>
-                <texture background="true" diffuse="$PARAM[diffuse]" fallback="special://skin/fanart.jpg">$VAR[Image_Cover]</texture>
+                <texture background="true" diffuse="$PARAM[diffuse]" fallback="special://skin/media/nxe/noart.jpg">$VAR[Image_Cover]</texture>
                 <aspectratio scalediffuse="false">scale</aspectratio>
             </control>
             <control type="group">
@@ -2425,7 +2425,7 @@
             <control type="image">
                 <left>0</left>
                 <width>2000</width>
-                <texture background="true" flipx="true" diffuse="$PARAM[diffuse]" fallback="special://skin/fanart.jpg">$VAR[Image_Cover]</texture>
+                <texture background="true" flipx="true" diffuse="$PARAM[diffuse]" fallback="special://skin/media/nxe/noart.jpg">$VAR[Image_Cover]</texture>
                 <aspectratio>stretch</aspectratio>
             </control>
             <control type="image">

@@ -239,7 +239,7 @@
     <include name="Object_Image_Pixel">
         <param name="align">left</param>
         <param name="diffuse" />
-        <param name="fallback">special://skin/fanart.jpg</param>
+        <param name="fallback">special://skin/media/nxe/noart.jpg</param>
         <param name="fadetime">0</param>
         <definition>
             <control type="image">

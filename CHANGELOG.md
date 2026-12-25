@@ -2,6 +2,8 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn 2.8.3** and **Theme & Trailer Grabber 1.1.1:** add-on fanart removed.
+- **PS2 Overlays** is no longer offered by the repository.
 - **Game Launcher 2.1.0:** the screen turns black as soon as Play is pressed, so the library no longer shows before the splash. Kodi's external player is now stopped behind the splash, which hides the freeze while Kodi reopens audio.
 - **Cinema Themes 1.3.3:** shorter setting and option names; the explanations stay in each setting's info text.
 - **Cinema Themes 1.3.2:** separate volume sliders for movie (and TV show), root and global themes, each starting at your previous volume. Settings are reorganised into General, Movie themes, Root themes, Global theme, and Fades and pausing.

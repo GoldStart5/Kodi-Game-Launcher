@@ -2,6 +2,7 @@ import os, re, zipfile, hashlib, shutil
 
 OUT = "zips"
 SKIP_DIRS = {".git", "__pycache__", OUT}
+HIDDEN = {"script.service.ps2overlays"}  # kept in the source tree, not offered in Kodi
 os.makedirs(OUT, exist_ok=True)
 
 
@@ -48,7 +49,7 @@ for d in sorted(os.listdir(".")):
 entries = []
 for d in sorted(os.listdir(OUT)):
     folder = os.path.join(OUT, d)
-    if not os.path.isdir(folder):
+    if d in HIDDEN or not os.path.isdir(folder):
         continue
     found = []
     for zname in os.listdir(folder):

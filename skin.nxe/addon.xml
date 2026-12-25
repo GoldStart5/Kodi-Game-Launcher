@@ -1,4 +1,4 @@
-<addon id="skin.nxe" name="NXE Reborn" provider-name="GoldStart5" version="2.8.2">
+<addon id="skin.nxe" name="NXE Reborn" provider-name="GoldStart5" version="2.8.3">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
 
@@ -45,7 +45,6 @@ Credits: NXE Reborn is a fork of Arctic Fuse 3, a skin created by jurialmunkey (
         <source />
         <assets>
             <icon>icon.png</icon>
-            <fanart>fanart.jpg</fanart>
             <screenshot>resources/screenshot-01.jpg</screenshot>
             <screenshot>resources/screenshot-02.jpg</screenshot>
             <screenshot>resources/screenshot-03.jpg</screenshot>

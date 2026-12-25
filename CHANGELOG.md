@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE UI Sounds 1.1.2:** new sounds for notifications and for entering Settings.
 - **Game Launcher 2.0.9:** games now start without the 4.5-second wait: Kodi's external player is stopped as soon as it hands over `Play.avi`. The **Keep Kodi playing** setting and process tracking are removed. Settings have short names, with the explanation in each setting's info text.
 - **NXE Companion 1.0.7:** fixes Kodi freezing on exit. The background thread that picks the raindrop ripple colour is now stopped when Kodi closes.
 - **NXE UI Sounds 1.1.1:** new sounds for returning to the home screen and for entering Settings, plus updated select and context menu sounds.

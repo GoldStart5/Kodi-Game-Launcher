@@ -13,23 +13,23 @@ msgid "Accounts"
 msgstr ""
 
 msgctxt "#30001"
-msgid "IGDB (free Twitch developer app: dev.twitch.tv/console)"
+msgid "IGDB"
 msgstr ""
 
 msgctxt "#30002"
-msgid "Twitch Client ID"
+msgid "Client ID"
 msgstr ""
 
 msgctxt "#30003"
-msgid "Twitch Client Secret"
+msgid "Client Secret"
 msgstr ""
 
 msgctxt "#30004"
-msgid "SteamGridDB (free key: steamgriddb.com/profile/preferences/api)"
+msgid "SteamGridDB"
 msgstr ""
 
 msgctxt "#30005"
-msgid "SteamGridDB API key"
+msgid "API key"
 msgstr ""
 
 msgctxt "#30010"
@@ -37,19 +37,19 @@ msgid "Metadata"
 msgstr ""
 
 msgctxt "#30011"
-msgid "Append storyline to the plot"
+msgid "Storyline"
 msgstr ""
 
 msgctxt "#30012"
-msgid "Add publishers to studios (developers always included)"
+msgid "Publishers"
 msgstr ""
 
 msgctxt "#30013"
-msgid "Add themes, game modes and perspectives as tags"
+msgid "Tags"
 msgstr ""
 
 msgctxt "#30014"
-msgid "Link the YouTube trailer (needs the YouTube add-on)"
+msgid "Trailers"
 msgstr ""
 
 msgctxt "#30020"
@@ -57,71 +57,71 @@ msgid "Artwork"
 msgstr ""
 
 msgctxt "#30025"
-msgid "Use IGDB poster/landscape only when SteamGridDB has none"
+msgid "IGDB fallback"
 msgstr ""
 
 msgctxt "#30026"
-msgid "Max fanart images"
+msgid "Max fanart"
 msgstr ""
 
 msgctxt "#30027"
-msgid "Max images per art type"
+msgid "Max per type"
 msgstr ""
 
 msgctxt "#30030"
-msgid "Kodi image quality"
+msgid "Full-resolution images"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Apply image settings"
+msgid "Apply"
 msgstr ""
 
 msgctxt "#30032"
-msgid "Adds avoidtruefalse, imageres and fanartres (9999) to your advancedsettings.xml. Restart Kodi afterwards."
+msgid "Stops Kodi shrinking artwork when it saves it, so posters and fanart stay full resolution. Adds the lines to advancedsettings.xml. Uses more storage. Restart Kodi afterwards."
 msgstr ""
 
 msgctxt "#30033"
-msgid "SteamGridDB fanart size"
+msgid "Fanart size"
 msgstr ""
 
 msgctxt "#30034"
-msgid "3840x1240 only"
+msgid "3840x1240"
 msgstr ""
 
 msgctxt "#30035"
-msgid "1920x620 only"
+msgid "1920x620"
 msgstr ""
 
 msgctxt "#30036"
-msgid "Both sizes"
+msgid "Both"
 msgstr ""
 
 msgctxt "#30037"
-msgid "IGDB images in the fanart list"
+msgid "IGDB fanart"
 msgstr ""
 
 msgctxt "#30038"
-msgid "SteamGridDB only"
+msgid "Off"
 msgstr ""
 
 msgctxt "#30039"
-msgid "Add IGDB artworks"
+msgid "Artworks"
 msgstr ""
 
 msgctxt "#30040"
-msgid "Add IGDB artworks and screenshots"
+msgid "Artworks and screenshots"
 msgstr ""
 
 msgctxt "#30041"
-msgid "Fanart slots reserved for IGDB images"
+msgid "IGDB slots"
 msgstr ""
 
 msgctxt "#30042"
-msgid "Remove image settings"
+msgid "Remove"
 msgstr ""
 
 msgctxt "#30043"
-msgid "Removes avoidtruefalse, imageres and fanartres from your advancedsettings.xml. Restart Kodi afterwards."
+msgid "Takes those lines out of advancedsettings.xml, so Kodi shrinks artwork as normal again. Restart Kodi afterwards."
 msgstr ""
 
 msgctxt "#30044"
@@ -129,5 +129,57 @@ msgid "Fanart"
 msgstr ""
 
 msgctxt "#30045"
-msgid "Posters and other art"
+msgid "Other art"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Needed for game information from IGDB. Create a free Twitch developer app at dev.twitch.tv/console and copy its Client ID here."
+msgstr ""
+
+msgctxt "#30101"
+msgid "The Client Secret of the same Twitch developer app."
+msgstr ""
+
+msgctxt "#30102"
+msgid "Needed for artwork. Get a free key at steamgriddb.com/profile/preferences/api"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Adds the game's storyline to the end of the description."
+msgstr ""
+
+msgctxt "#30104"
+msgid "Lists publishers under studios. Developers are always listed."
+msgstr ""
+
+msgctxt "#30105"
+msgid "Adds themes, game modes and perspectives as tags."
+msgstr ""
+
+msgctxt "#30106"
+msgid "Links the YouTube trailer. Needs the YouTube add-on."
+msgstr ""
+
+msgctxt "#30107"
+msgid "Which SteamGridDB fanart sizes to use. If none match, IGDB images are used instead."
+msgstr ""
+
+msgctxt "#30108"
+msgid "Which IGDB images are mixed into the fanart list after the SteamGridDB ones."
+msgstr ""
+
+msgctxt "#30109"
+msgid "How many places in the fanart list are kept for IGDB images."
+msgstr ""
+
+msgctxt "#30110"
+msgid "The most fanart images listed for each game."
+msgstr ""
+
+msgctxt "#30111"
+msgid "Uses an IGDB poster or landscape when SteamGridDB has none."
+msgstr ""
+
+msgctxt "#30112"
+msgid "The most images listed for each other art type, such as posters and logos."
 msgstr ""

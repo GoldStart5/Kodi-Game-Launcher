@@ -2,8 +2,7 @@
 
 ## Addon updates since 3.0.0
 
-- **IGDB + SteamGridDB Game Scraper 1.3.4:** the artwork settings are grouped into **Fanart**, **Posters and other art** and **Kodi image quality**.
-- **IGDB + SteamGridDB Game Scraper 1.3.3:** the **Full-resolution art** switch is replaced by two buttons, **Apply image settings** and **Remove image settings**. Nothing runs in the background any more.
+- **IGDB + SteamGridDB Game Scraper 1.3.5:** **Apply** and **Remove** buttons under **Full-resolution images** replace the **Full-resolution art** switch, so nothing runs in the background. Settings are grouped and have short names, with the explanation in each setting's info text.
 - **NXE Reborn 2.8.3** and **Theme & Trailer Grabber 1.1.1:** add-on fanart removed.
 - **PS2 Overlays** is no longer offered by the repository.
 - **Game Launcher 2.1.0:** the screen turns black as soon as Play is pressed, so the library no longer shows before the splash. Kodi's external player is now stopped behind the splash, which hides the freeze while Kodi reopens audio.

@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **IGDB + SteamGridDB Game Scraper 1.3.4:** the artwork settings are grouped into **Fanart**, **Posters and other art** and **Kodi image quality**.
 - **IGDB + SteamGridDB Game Scraper 1.3.3:** the **Full-resolution art** switch is replaced by two buttons, **Apply image settings** and **Remove image settings**. Nothing runs in the background any more.
 - **NXE Reborn 2.8.3** and **Theme & Trailer Grabber 1.1.1:** add-on fanart removed.
 - **PS2 Overlays** is no longer offered by the repository.

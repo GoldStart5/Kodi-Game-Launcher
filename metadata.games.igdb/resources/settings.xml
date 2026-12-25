@@ -62,7 +62,7 @@
 			</group>
 		</category>
 		<category id="artwork" label="30020" help="">
-			<group id="1">
+			<group id="1" label="30044">
 				<setting id="hero_size" type="string" label="30033" help="">
 					<level>0</level>
 					<default>3840x1240</default>
@@ -95,12 +95,10 @@
 						<step>1</step>
 						<maximum>50</maximum>
 					</constraints>
+					<dependencies>
+						<dependency type="enable" setting="fanart_igdb" operator="!is">none</dependency>
+					</dependencies>
 					<control type="slider" format="integer"/>
-				</setting>
-				<setting id="igdb_art_fallback" type="boolean" label="30025" help="">
-					<level>0</level>
-					<default>true</default>
-					<control type="toggle"/>
 				</setting>
 				<setting id="max_fanart" type="integer" label="30026" help="">
 					<level>0</level>
@@ -111,6 +109,13 @@
 						<maximum>100</maximum>
 					</constraints>
 					<control type="slider" format="integer"/>
+				</setting>
+			</group>
+			<group id="2" label="30045">
+				<setting id="igdb_art_fallback" type="boolean" label="30025" help="">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
 				</setting>
 				<setting id="max_art" type="integer" label="30027" help="">
 					<level>0</level>
@@ -123,7 +128,7 @@
 					<control type="slider" format="integer"/>
 				</setting>
 			</group>
-			<group id="2" label="30030">
+			<group id="3" label="30030">
 				<setting id="image_settings_apply" type="action" label="30031" help="30032">
 					<level>0</level>
 					<data>RunScript($CWD/python/image_settings.py,apply)</data>

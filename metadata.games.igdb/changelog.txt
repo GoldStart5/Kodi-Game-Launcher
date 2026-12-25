@@ -1,3 +1,6 @@
+v1.3.4
+- Artwork settings organised into groups
+
 v1.3.3
 - "Full-resolution art" switch replaced by Apply and Remove buttons; background service removed
 

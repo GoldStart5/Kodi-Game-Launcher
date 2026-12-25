@@ -123,3 +123,11 @@ msgstr ""
 msgctxt "#30043"
 msgid "Removes avoidtruefalse, imageres and fanartres from your advancedsettings.xml. Restart Kodi afterwards."
 msgstr ""
+
+msgctxt "#30044"
+msgid "Fanart"
+msgstr ""
+
+msgctxt "#30045"
+msgid "Posters and other art"
+msgstr ""

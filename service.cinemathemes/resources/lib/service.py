@@ -8,7 +8,7 @@ import xbmc
 import xbmcgui
 
 from . import paths
-from .common import ADDON_ID, Config, debug, log, set_debug
+from .common import ADDON_ID, Config, debug, log, set_debug, split_volume
 from .focus import FocusWatcher
 from .library import Library
 from .mpv_player import MpvThemePlayer
@@ -59,6 +59,7 @@ class _Monitor(xbmc.Monitor):
 class ThemeService(object):
     def __init__(self):
         self.settings_dirty = False
+        split_volume()
         self.cfg = Config()
         set_debug(self.cfg.debug)
         self.monitor = _Monitor(self)

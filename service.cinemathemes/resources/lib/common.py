@@ -25,6 +25,17 @@ def debug(msg):
         log(msg)
 
 
+def split_volume():
+    """Once: start the root and global sliders at the level of the old single volume."""
+    addon = xbmcaddon.Addon()
+    if addon.getSettingBool('volumes_split'):
+        return
+    level = addon.getSettingInt('volume')
+    addon.setSettingInt('root_volume', level)
+    addon.setSettingInt('global_volume', level)
+    addon.setSettingBool('volumes_split', True)
+
+
 class Config(object):
     """Snapshot of the add-on settings."""
 
@@ -36,7 +47,9 @@ class Config(object):
         self.extra_args = gs('mpv_extra_args').strip()
         self.keyword = gs('theme_keyword').strip() or 'theme'
 
-        self.volume = max(0, min(100, gi('volume')))
+        self.volume = max(0, min(100, gi('volume')))   # movie and TV show themes
+        self.root_volume = max(0, min(100, gi('root_volume')))
+        self.global_volume = max(0, min(100, gi('global_volume')))
         self.fade_in_ms = max(0, gi('fade_in_ms'))
         self.fade_out_ms = max(0, gi('fade_out_ms'))
         self.switch_fade_in_ms = max(200, min(5000, gi('switch_fade_in_ms')))

@@ -294,7 +294,7 @@ class MpvThemePlayer(threading.Thread):
             self._ok(self.command('set_property', 'pause', False))
             self._paused = False
 
-        target = float(cfg.volume) if (active and playable) else 0.0
+        target = float(self._level(cfg)) if (active and playable) else 0.0
         moved = self._fade_to(target, cfg, dt)
         if abs(target - self._vol) < 0.01:
             self._switch_in = False
@@ -306,6 +306,12 @@ class MpvThemePlayer(threading.Thread):
             self._apply_loop(cfg)
         self._poll_end(now)
         return moved or abs(target - self._vol) > 0.01
+
+    def _level(self, cfg):
+        """The volume slider of the loaded theme: global, root or movie/show."""
+        if self._cur_global:
+            return cfg.global_volume
+        return cfg.root_volume if self._cur_root else cfg.volume
 
     def _loop_wanted(self, cfg):
         if self._cur_global:
@@ -412,7 +418,8 @@ class MpvThemePlayer(threading.Thread):
         if ms <= 0:
             new = target
         else:
-            step = max(float(cfg.volume), 1.0) * dt / (ms / 1000.0)
+            # a slider at 0 still has to fade a playing theme out in the set time
+            step = float(self._level(cfg) or 100) * dt / (ms / 1000.0)
             new = min(cur + step, target) if target > cur else max(cur - step, target)
         self._set_volume(new)
         return True

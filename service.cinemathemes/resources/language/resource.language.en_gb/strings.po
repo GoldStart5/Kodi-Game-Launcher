@@ -7,15 +7,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgctxt "#30000"
-msgid "Player and fades"
+msgid "General"
 msgstr ""
 
 msgctxt "#30001"
-msgid "Behaviour"
+msgid "Movie themes"
 msgstr ""
 
 msgctxt "#30002"
-msgid "Advanced"
+msgid "Root themes"
 msgstr ""
 
 msgctxt "#30003"
@@ -23,7 +23,7 @@ msgid "Global theme"
 msgstr ""
 
 msgctxt "#30010"
-msgid "mpv"
+msgid "Player"
 msgstr ""
 
 msgctxt "#30011"
@@ -31,11 +31,11 @@ msgid "Theme files"
 msgstr ""
 
 msgctxt "#30012"
-msgid "Volume and fades"
+msgid "Movies and TV shows"
 msgstr ""
 
 msgctxt "#30013"
-msgid "When to play"
+msgid "Fades"
 msgstr ""
 
 msgctxt "#30014"
@@ -43,7 +43,7 @@ msgid "Logging"
 msgstr ""
 
 msgctxt "#30015"
-msgid "Global theme"
+msgid "Folder"
 msgstr ""
 
 msgctxt "#30016"
@@ -51,11 +51,11 @@ msgid "Playback"
 msgstr ""
 
 msgctxt "#30017"
-msgid "Library themes"
+msgid "Pausing"
 msgstr ""
 
 msgctxt "#30018"
-msgid "Root themes"
+msgid "Root folder themes"
 msgstr ""
 
 msgctxt "#30100"
@@ -71,7 +71,7 @@ msgid "Theme file keyword"
 msgstr ""
 
 msgctxt "#30106"
-msgid "Volume"
+msgid "Movie volume"
 msgstr ""
 
 msgctxt "#30107"
@@ -223,7 +223,7 @@ msgid "Root themes: start the first track at a random point (between 5% and 70% 
 msgstr ""
 
 msgctxt "#30210"
-msgid "Playback volume of all themes, from 0 to 100. Fade times are measured from silence to this level."
+msgid "Volume of a movie's own theme, and of TV show, season and episode themes, from 0 to 100."
 msgstr ""
 
 msgctxt "#30211"
@@ -296,4 +296,24 @@ msgstr ""
 
 msgctxt "#30228"
 msgid "Write detailed lines to kodi.log, starting with [service.cinemathemes]. Turn this on when reporting a problem."
+msgstr ""
+
+msgctxt "#30130"
+msgid "Root volume"
+msgstr ""
+
+msgctxt "#30131"
+msgid "Global volume"
+msgstr ""
+
+msgctxt "#30229"
+msgid "Volume of the theme in a library source's root folder, from 0 to 100. A movie sitting in that folder uses it too."
+msgstr ""
+
+msgctxt "#30230"
+msgid "Volume of themes from the global folder, from 0 to 100, also when they replace a missing root theme."
+msgstr ""
+
+msgctxt "#30004"
+msgid "Fades and pausing"
 msgstr ""

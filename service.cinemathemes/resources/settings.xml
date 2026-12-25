@@ -2,7 +2,7 @@
 <settings version="1">
   <section id="service.cinemathemes">
 
-    <category id="player" label="30000">
+    <category id="general" label="30000">
       <group id="mpv" label="30010">
         <setting id="mpv_path" type="path" label="30100" help="30201">
           <level>0</level>
@@ -37,6 +37,36 @@
             <heading>30104</heading>
           </control>
         </setting>
+      </group>
+      <group id="logging" label="30014">
+        <setting id="debug_logging" type="boolean" label="30120" help="30228">
+          <level>1</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="volumes_split" type="boolean" label="30106">
+          <level>0</level>
+          <default>false</default>
+          <visible>false</visible>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+
+    <category id="movie" label="30001">
+      <group id="movie_themes" label="30012">
+        <setting id="volume" type="integer" label="30106" help="30210">
+          <level>0</level>
+          <default>60</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>1</step>
+            <maximum>100</maximum>
+          </constraints>
+          <control type="slider" format="percentage">
+            <popup>false</popup>
+          </control>
+        </setting>
         <setting id="selection_mode" type="integer" label="30109" help="30204">
           <level>0</level>
           <default>0</default>
@@ -58,8 +88,33 @@
           <default>false</default>
           <control type="toggle"/>
         </setting>
+        <setting id="hover_own_theme" type="boolean" label="30162" help="30217">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
+    </category>
+
+    <category id="root" label="30002">
       <group id="root_themes" label="30018">
+        <setting id="use_root_theme" type="boolean" label="30160" help="30215">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="root_volume" type="integer" label="30130" help="30229">
+          <level>0</level>
+          <default>60</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>1</step>
+            <maximum>100</maximum>
+          </constraints>
+          <control type="slider" format="percentage">
+            <popup>false</popup>
+          </control>
+        </setting>
         <setting id="root_selection_mode" type="integer" label="30170" help="30207">
           <level>0</level>
           <default>0</default>
@@ -80,117 +135,6 @@
           <level>0</level>
           <default>false</default>
           <control type="toggle"/>
-        </setting>
-      </group>
-      <group id="volume" label="30012">
-        <setting id="volume" type="integer" label="30106" help="30210">
-          <level>0</level>
-          <default>60</default>
-          <constraints>
-            <minimum>0</minimum>
-            <step>1</step>
-            <maximum>100</maximum>
-          </constraints>
-          <control type="slider" format="percentage">
-            <popup>false</popup>
-          </control>
-        </setting>
-        <setting id="fade_in_ms" type="integer" label="30107" help="30211">
-          <level>0</level>
-          <default>1500</default>
-          <constraints>
-            <minimum>0</minimum>
-            <step>100</step>
-            <maximum>10000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-        </setting>
-        <setting id="fade_out_ms" type="integer" label="30108" help="30212">
-          <level>0</level>
-          <default>1000</default>
-          <constraints>
-            <minimum>0</minimum>
-            <step>100</step>
-            <maximum>10000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-        </setting>
-        <setting id="switch_fade_out_ms" type="integer" label="30128" help="30213">
-          <level>0</level>
-          <default>1000</default>
-          <constraints>
-            <minimum>200</minimum>
-            <step>100</step>
-            <maximum>5000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-        </setting>
-        <setting id="switch_fade_in_ms" type="integer" label="30129" help="30214">
-          <level>0</level>
-          <default>1000</default>
-          <constraints>
-            <minimum>200</minimum>
-            <step>100</step>
-            <maximum>5000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
-        </setting>
-      </group>
-    </category>
-
-    <category id="behaviour" label="30001">
-      <group id="library_themes" label="30017">
-        <setting id="use_root_theme" type="boolean" label="30160" help="30215">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
-        <setting id="global_replaces_root" type="boolean" label="30161" help="30216">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
-        <setting id="hover_own_theme" type="boolean" label="30162" help="30217">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
-      </group>
-      <group id="focus" label="30013">
-        <setting id="pause_on_focus_loss" type="boolean" label="30114" help="30218">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
-        <setting id="fade_on_playback" type="boolean" label="30115" help="30219">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
-        <setting id="fade_outside_library" type="boolean" label="30116" help="30220">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
-        <setting id="switch_delay_ms" type="integer" label="30117" help="30221">
-          <level>1</level>
-          <default>400</default>
-          <constraints>
-            <minimum>0</minimum>
-            <step>50</step>
-            <maximum>2000</maximum>
-          </constraints>
-          <control type="slider" format="integer">
-            <popup>false</popup>
-          </control>
         </setting>
       </group>
     </category>
@@ -216,8 +160,28 @@
             <heading>30140</heading>
           </control>
         </setting>
+        <setting id="global_replaces_root" type="boolean" label="30161" help="30216">
+          <level>0</level>
+          <default>true</default>
+          <dependencies>
+            <dependency type="enable" setting="global_enabled">true</dependency>
+          </dependencies>
+          <control type="toggle"/>
+        </setting>
       </group>
       <group id="global_playback" label="30016">
+        <setting id="global_volume" type="integer" label="30131" help="30230">
+          <level>0</level>
+          <default>60</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>1</step>
+            <maximum>100</maximum>
+          </constraints>
+          <control type="slider" format="percentage">
+            <popup>false</popup>
+          </control>
+        </setting>
         <setting id="global_selection_mode" type="integer" label="30142" help="30224">
           <level>0</level>
           <default>0</default>
@@ -265,11 +229,83 @@
       </group>
     </category>
 
-    <category id="advanced" label="30002">
-      <group id="logging" label="30014">
-        <setting id="debug_logging" type="boolean" label="30120" help="30228">
+    <category id="fades" label="30004">
+      <group id="fade_times" label="30013">
+        <setting id="fade_in_ms" type="integer" label="30107" help="30211">
+          <level>0</level>
+          <default>1500</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>100</step>
+            <maximum>10000</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="fade_out_ms" type="integer" label="30108" help="30212">
+          <level>0</level>
+          <default>1000</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>100</step>
+            <maximum>10000</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="switch_fade_in_ms" type="integer" label="30129" help="30214">
+          <level>0</level>
+          <default>1000</default>
+          <constraints>
+            <minimum>200</minimum>
+            <step>100</step>
+            <maximum>5000</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="switch_fade_out_ms" type="integer" label="30128" help="30213">
+          <level>0</level>
+          <default>1000</default>
+          <constraints>
+            <minimum>200</minimum>
+            <step>100</step>
+            <maximum>5000</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+        <setting id="switch_delay_ms" type="integer" label="30117" help="30221">
           <level>1</level>
-          <default>false</default>
+          <default>400</default>
+          <constraints>
+            <minimum>0</minimum>
+            <step>50</step>
+            <maximum>2000</maximum>
+          </constraints>
+          <control type="slider" format="integer">
+            <popup>false</popup>
+          </control>
+        </setting>
+      </group>
+      <group id="pausing" label="30017">
+        <setting id="pause_on_focus_loss" type="boolean" label="30114" help="30218">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="fade_on_playback" type="boolean" label="30115" help="30219">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="fade_outside_library" type="boolean" label="30116" help="30220">
+          <level>0</level>
+          <default>true</default>
           <control type="toggle"/>
         </setting>
       </group>

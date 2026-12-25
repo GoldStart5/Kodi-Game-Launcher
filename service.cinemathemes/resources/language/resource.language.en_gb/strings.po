@@ -59,131 +59,131 @@ msgid "Root folder themes"
 msgstr ""
 
 msgctxt "#30100"
-msgid "Location of mpv.exe"
+msgid "mpv location"
 msgstr ""
 
 msgctxt "#30102"
-msgid "Extra mpv arguments"
+msgid "mpv arguments"
 msgstr ""
 
 msgctxt "#30104"
-msgid "Theme file keyword"
+msgid "Keyword"
 msgstr ""
 
 msgctxt "#30106"
-msgid "Movie volume"
+msgid "Volume"
 msgstr ""
 
 msgctxt "#30107"
-msgid "Normal fade-in (ms)"
+msgid "Fade in (ms)"
 msgstr ""
 
 msgctxt "#30108"
-msgid "Normal fade-out (ms)"
+msgid "Fade out (ms)"
 msgstr ""
 
 msgctxt "#30109"
-msgid "Movie and show themes: order"
+msgid "Order"
 msgstr ""
 
 msgctxt "#30110"
-msgid "Random order"
+msgid "Random"
 msgstr ""
 
 msgctxt "#30111"
-msgid "In order (by file name)"
+msgid "By name"
 msgstr ""
 
 msgctxt "#30112"
-msgid "Loop movie and show themes"
+msgid "Loop"
 msgstr ""
 
 msgctxt "#30113"
-msgid "Start movie and show themes at a random position"
+msgid "Random start"
 msgstr ""
 
 msgctxt "#30114"
-msgid "Fade out and pause when Kodi loses focus"
+msgid "Focus lost"
 msgstr ""
 
 msgctxt "#30115"
-msgid "Fade out and pause while Kodi is playing media"
+msgid "During playback"
 msgstr ""
 
 msgctxt "#30116"
-msgid "Fade out and pause outside the video library (when there is no global theme)"
+msgid "Outside library"
 msgstr ""
 
 msgctxt "#30117"
-msgid "Delay before switching themes (ms)"
+msgid "Switch delay (ms)"
 msgstr ""
 
 msgctxt "#30120"
-msgid "Enable debug logging"
+msgid "Debug log"
 msgstr ""
 
 msgctxt "#30128"
-msgid "Switch fade-out (ms)"
+msgid "Switch fade out (ms)"
 msgstr ""
 
 msgctxt "#30129"
-msgid "Switch fade-in (ms)"
+msgid "Switch fade in (ms)"
 msgstr ""
 
 msgctxt "#30140"
-msgid "Global theme folder"
+msgid "Folder"
 msgstr ""
 
 msgctxt "#30142"
-msgid "Global theme order"
+msgid "Order"
 msgstr ""
 
 msgctxt "#30143"
-msgid "Loop global theme"
+msgid "Loop"
 msgstr ""
 
 msgctxt "#30144"
-msgid "Start global theme at a random position"
+msgid "Random start"
 msgstr ""
 
 msgctxt "#30145"
-msgid "When returning to the global theme"
+msgid "On return"
 msgstr ""
 
 msgctxt "#30146"
-msgid "Resume where it left off"
+msgid "Resume"
 msgstr ""
 
 msgctxt "#30147"
-msgid "Start a new track"
+msgid "New track"
 msgstr ""
 
 msgctxt "#30151"
-msgid "Enable global theme"
+msgid "Global theme"
 msgstr ""
 
 msgctxt "#30160"
-msgid "Use the root theme"
+msgid "Root theme"
 msgstr ""
 
 msgctxt "#30161"
-msgid "Global theme replaces the root theme"
+msgid "Replace root theme"
 msgstr ""
 
 msgctxt "#30162"
-msgid "Hovering plays each movie or show's own theme"
+msgid "Play on hover"
 msgstr ""
 
 msgctxt "#30170"
-msgid "Root themes: order"
+msgid "Order"
 msgstr ""
 
 msgctxt "#30171"
-msgid "Loop root themes"
+msgid "Loop"
 msgstr ""
 
 msgctxt "#30172"
-msgid "Start root themes at a random position"
+msgid "Random start"
 msgstr ""
 
 msgctxt "#30201"
@@ -275,7 +275,7 @@ msgid "Master switch for the global theme. Off: it is ignored, as if no folder w
 msgstr ""
 
 msgctxt "#30223"
-msgid "A folder of audio files, for example theme 1, theme 2, theme 3. Every audio file in it belongs to the global theme. It plays outside the video library, and in the library when 'Global theme replaces the root theme' applies."
+msgid "A folder of audio files, for example theme 1, theme 2, theme 3. Every audio file in it belongs to the global theme. It plays outside the video library, and in the library when 'Replace root theme' applies."
 msgstr ""
 
 msgctxt "#30224"
@@ -299,11 +299,11 @@ msgid "Write detailed lines to kodi.log, starting with [service.cinemathemes]. T
 msgstr ""
 
 msgctxt "#30130"
-msgid "Root volume"
+msgid "Volume"
 msgstr ""
 
 msgctxt "#30131"
-msgid "Global volume"
+msgid "Volume"
 msgstr ""
 
 msgctxt "#30229"

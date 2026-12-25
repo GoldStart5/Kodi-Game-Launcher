@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Cinema Themes 1.3.3:** shorter setting and option names; the explanations stay in each setting's info text.
 - **Cinema Themes 1.3.2:** separate volume sliders for movie (and TV show), root and global themes, each starting at your previous volume. Settings are reorganised into General, Movie themes, Root themes, Global theme, and Fades and pausing.
 - **NXE UI Sounds 1.1.2:** new sounds for notifications and for entering Settings.
 - **Game Launcher 2.0.9:** games now start without the 4.5-second wait: Kodi's external player is stopped as soon as it hands over `Play.avi`. The **Keep Kodi playing** setting and process tracking are removed. Settings have short names, with the explanation in each setting's info text.

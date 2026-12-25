@@ -13,39 +13,39 @@ msgid "Launch the game"
 msgstr ""
 
 msgctxt "#30003"
-msgid "Show fanart splash while the game loads"
+msgid "Splash"
 msgstr ""
 
 msgctxt "#30004"
-msgid "Longest wait for the game to open (seconds)"
+msgid "Longest wait"
 msgstr ""
 
 msgctxt "#30005"
-msgid "Animate the splash (fade and slow zoom)"
+msgid "Animation"
 msgstr ""
 
 msgctxt "#30006"
-msgid "Artwork source"
+msgid "Artwork"
 msgstr ""
 
 msgctxt "#30021"
-msgid "Kodi library first, then local files"
+msgid "Library first"
 msgstr ""
 
 msgctxt "#30022"
-msgid "Local files first, then Kodi library"
+msgid "Local first"
 msgstr ""
 
 msgctxt "#30023"
-msgid "Local files only"
+msgid "Local only"
 msgstr ""
 
 msgctxt "#30008"
-msgid "Update Last played when a game launches (keeps it unwatched)"
+msgid "Last played"
 msgstr ""
 
 msgctxt "#30009"
-msgid "Splash time before the game starts (seconds)"
+msgid "Splash time"
 msgstr ""
 
 msgctxt "#30011"
@@ -57,15 +57,15 @@ msgid "After the intro video finishes"
 msgstr ""
 
 msgctxt "#30030"
-msgid "Splash zoom style"
+msgid "Zoom style"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Zoom in, then out"
+msgid "In then out"
 msgstr ""
 
 msgctxt "#30032"
-msgid "Zoom out, then in"
+msgid "Out then in"
 msgstr ""
 
 msgctxt "#30033"
@@ -81,23 +81,23 @@ msgid "No .lnk shortcut found in the game folder"
 msgstr ""
 
 msgctxt "#30040"
-msgid "Minimise Kodi when it loses focus (saves GPU)"
+msgid "Minimise Kodi"
 msgstr ""
 
 msgctxt "#30041"
-msgid "Minimise after Kodi has been out of focus for (seconds)"
+msgid "Minimise delay"
 msgstr ""
 
 msgctxt "#30042"
-msgid "Bring Kodi back when the game closes"
+msgid "Restore Kodi"
 msgstr ""
 
 msgctxt "#30060"
-msgid "Play button (Kodi patch)"
+msgid "Play button"
 msgstr ""
 
 msgctxt "#30061"
-msgid "Patch playercorefactory.xml: Play.avi is never played, the splash is shown and the game starts (restart Kodi after changing)"
+msgid "Kodi patch"
 msgstr ""
 
 msgctxt "#30062"
@@ -106,10 +106,6 @@ msgstr ""
 
 msgctxt "#30063"
 msgid "Could not change playercorefactory.xml - see the Kodi log"
-msgstr ""
-
-msgctxt "#30064"
-msgid "Keep Kodi playing while the game runs (off: Kodi stops playing as soon as the game starts)"
 msgstr ""
 
 msgctxt "#30071"
@@ -121,5 +117,49 @@ msgid "Splash screen"
 msgstr ""
 
 msgctxt "#30073"
-msgid "Focus and GPU saving"
+msgid "Focus"
+msgstr ""
+
+msgctxt "#30200"
+msgid "Edits playercorefactory.xml so Play.avi is never played: the splash is shown and the game starts. Restart Kodi after changing this."
+msgstr ""
+
+msgctxt "#30201"
+msgid "Updates the game's Last played date when it launches. The game stays unwatched."
+msgstr ""
+
+msgctxt "#30202"
+msgid "The longest time, in seconds, the splash waits for the game to open before it closes."
+msgstr ""
+
+msgctxt "#30203"
+msgid "Shows the game's fanart and logo while the game loads."
+msgstr ""
+
+msgctxt "#30204"
+msgid "How many seconds the splash is shown before the game starts."
+msgstr ""
+
+msgctxt "#30205"
+msgid "Where the splash looks first for the fanart and logo: the Kodi library or the files in the game folder."
+msgstr ""
+
+msgctxt "#30206"
+msgid "Fades the splash in and out and slowly zooms the fanart."
+msgstr ""
+
+msgctxt "#30207"
+msgid "The direction of the slow zoom on the fanart."
+msgstr ""
+
+msgctxt "#30208"
+msgid "Minimises Kodi when it loses focus, to save GPU."
+msgstr ""
+
+msgctxt "#30209"
+msgid "How many seconds Kodi must be out of focus before it is minimised."
+msgstr ""
+
+msgctxt "#30210"
+msgid "Brings Kodi back when the game closes."
 msgstr ""

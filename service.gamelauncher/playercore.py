@@ -25,10 +25,8 @@ REQUEST_NAME = 'launch.request'
 STUB_NAME = 'launch_stub.cmd'
 DONE_NAME = 'launch.done'
 STUB_WAIT = 90   # seconds the stub waits for the service before it gives up
-KEEP_WAIT = 43200  # 12 h: the helper waits this long while it follows a running game
 STUB_MIN = 5     # the stub always lives at least ~4 s: Kodi treats a player that exits within
                  # about 2 s as a launcher and shows "external player active, click OK"
-MIN_HOLD = 4.5   # seconds after the request before the service launches the game
 MAX_AGE = 10.0   # a request older than this (seconds) is stale and ignored
 
 _STRIP = re.compile(r'[ \t]*' + re.escape(MARK_B) + r'.*?' + re.escape(MARK_E) + r'[ \t]*(\r?\n)?', re.S)
@@ -69,7 +67,7 @@ def signal_done(profile):
         pass
 
 
-def write_stub(profile, wait=None):
+def write_stub(profile):
     """The external 'player': writes the path Kodi passes to the request file, then stays alive
     until the service says the launch is finished (or STUB_WAIT seconds pass). Staying alive
     keeps Kodi from tearing the player down while the splash is being set up."""
@@ -89,7 +87,7 @@ def write_stub(profile, wait=None):
             'goto wait\r\n'
             ':end\r\n'
             'del "%(done)s" 2>nul\r\n') % {'done': done_path(profile), 'req': request_path(profile),
-                                            'max': wait or STUB_WAIT, 'min': STUB_MIN}
+                                            'max': STUB_WAIT, 'min': STUB_MIN}
     with open(path, 'w', encoding='utf-8', newline='') as f:
         f.write(text)
     return path
@@ -152,14 +150,14 @@ def is_patched(text):
     return MARK_B in (text or '')
 
 
-def apply(config_path, profile, enable, wait=None):
+def apply(config_path, profile, enable):
     """Switch the patch on or off in the file at config_path. Returns 'on', 'off' or 'unchanged'."""
     current = None
     if os.path.isfile(config_path):
         with open(config_path, 'r', encoding='utf-8', newline='') as f:
             current = f.read()
     if enable:
-        write_stub(profile, wait)
+        write_stub(profile)
         new = patched_text(current, profile)
         if current == new:
             return 'unchanged'

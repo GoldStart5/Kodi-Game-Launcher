@@ -23,7 +23,6 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-import gametrack
 import playercore
 
 ADDON = xbmcaddon.Addon()
@@ -438,28 +437,7 @@ class GamePlayer(xbmc.Player):
         self.external_started = 0.0
         self.external_active = False   # a launch started by the playercorefactory patch is running
         self.last_launch = (None, 0.0)   # (normalised path, wall-clock time) of the latest launch
-        self.tracker = gametrack.GameTracker(
-            foreground_app, gametrack.process_alive, gametrack.process_created,
-            os.getpid(), _now, self._game_finished, log,
-            processes=gametrack.list_processes)
         self.deferred_marks = []  # (due_time, movie_id, original_playcount): written by service_tick
-
-    def _game_finished(self, reason, mark):
-        """The tracked game closed: let Kodi's external player end (Kodi stops "playing" and
-        shows its window) and put the play count back, because Kodi counts the long
-        playback as a watch."""
-        playercore.signal_done(playercore.profile_dir())
-        gametrack.end_helpers(os.getpid())      # Kodi stops "playing" at once
-        try:
-            a = xbmcaddon.Addon()
-            if (reason == "game closed" and a.getSetting("minimize_unfocused") == "true"
-                    and a.getSetting("restore_on_exit") != "false"):
-                restore_kodi_window()           # Kodi comes back in front, as the setting says
-        except Exception:
-            pass
-        if mark and mark[0] is not None:
-            self.deferred_marks = [m for m in self.deferred_marks if m[1] != mark[0]]
-            self.deferred_marks.append((_now() + 3.0, mark[0], mark[1]))
 
     @staticmethod
     def _settings():
@@ -474,8 +452,6 @@ class GamePlayer(xbmc.Player):
             "art_source": int(a.getSetting("art_source") or 0),
             "track": a.getSetting("track_lastplayed") != "false",
             "splash_time": min(7, max(1, int(a.getSetting("splash_time") or 3))),
-            # Kodi shows "playing" while the game runs (needs the playercorefactory patch)
-            "keep_playing": a.getSetting("keep_playing") != "false",
         }
 
     def _current_trigger_path(self):
@@ -563,7 +539,6 @@ def launch(player, path, from_intro=False, external=False):
         if from_intro and player.isPlaying():
             player.stop()
 
-    keep = external and cfg["keep_playing"]   # Kodi keeps "playing" until the game closes
     player.last_launch = (os.path.normcase(os.path.normpath(path)), time.time())
     item = dict(player.item or {})
     if external:
@@ -619,11 +594,6 @@ def launch(player, path, from_intro=False, external=False):
         splash.show()
         shown_at = _now()
         log("Splash shown")
-        if external and not keep:
-            # Let Kodi finish closing its player now, hidden under the splash. If this waited
-            # until the game was in front, Kodi would bring its window up over the game
-            # and the library would flash.
-            playercore.signal_done(playercore.profile_dir())
         if triggered_at is not None:
             log("Launch timing: video stopped %.2f s after it started, splash shown %.2f s later"
                 % (stopped_at - triggered_at, shown_at - stopped_at))
@@ -643,23 +613,10 @@ def launch(player, path, from_intro=False, external=False):
 
     # Splash time, then the black layer fades in over the splash (Kodi animates it),
     # then the game starts from the black screen. Back skips the rest of the wait.
-    cover = None
     if splash:
         hold = 0.0 if from_intro else cfg["splash_time"]
         launch_at = shown_at + hold + FADE_SECONDS + 0.1
-        hold_until = 0.0
-        if external and not keep:
-            # Kodi's external player must have been alive for a few seconds, or Kodi shows
-            # an "external player active, click OK" dialog. When the player ends, Kodi brings
-            # its own window up, so the game must start AFTER that. Back skips the splash
-            # time but never this wait, or Kodi would jump back over the game.
-            hold_until = player.external_started + playercore.MIN_HOLD + 0.6
-            launch_at = max(launch_at, hold_until) if not splash.closed_by_user else launch_at
-        while ((_now() < launch_at and not splash.closed_by_user) or _now() < hold_until) \
-                and not monitor.abortRequested():
-            if splash.closed_by_user and cover is None and _now() < hold_until:
-                cover = FadeCover()   # keep the screen black instead of showing Kodi's library
-                cover.show()
+        while _now() < launch_at and not splash.closed_by_user and not monitor.abortRequested():
             if player.pending:
                 # Play.avi was started again while this launch is already under way:
                 # stop that stray video at once instead of letting it play.
@@ -671,27 +628,14 @@ def launch(player, path, from_intro=False, external=False):
         if monitor.abortRequested():
             release_video()
             splash.close()
-            if cover:
-                cover.close()
             return
 
-    if external and not splash and not keep:
-        playercore.signal_done(playercore.profile_dir())
-        # Without a splash nothing hides the wait: still let Kodi finish with its helper first,
-        # or it brings its own window up over the game a few seconds later.
-        end_hold = player.external_started + playercore.MIN_HOLD + 0.6
-        while _now() < end_hold and not monitor.abortRequested():
-            monitor.waitForAbort(0.05)
+    if external and not splash:
+        monitor.waitForAbort(0.3)   # let Kodi's window settle, or it can land on top of the game
     log("Launching %s" % lnk)
-    if keep:
-        # Note the running programs BEFORE the shortcut starts: a shortcut that points straight
-        # at the game's exe creates the game process before startfile() returns.
-        names = [os.path.splitext(os.path.basename(lnk))[0], os.path.basename(folder.rstrip('\\/'))]
-        player.tracker.start(names=names)
     try:
         os.startfile(lnk)  # Windows only
     except Exception as exc:
-        player.tracker.stop()
         log("Launch failed: %s" % exc, xbmc.LOGERROR)
         xbmcgui.Dialog().notification("Game Launcher", str(exc),
                                       xbmcgui.NOTIFICATION_ERROR, 5000)
@@ -700,14 +644,6 @@ def launch(player, path, from_intro=False, external=False):
             splash.close()
         return
     launched_at = _now()
-
-    if cover:
-        end = _now() + 4.0   # keep the black layer until the game has the foreground
-        while _now() < end and not monitor.abortRequested():
-            monitor.waitForAbort(0.1)
-            if _now() > launched_at + 1.0 and not foreground_is_kodi():
-                break
-        cover.close()
 
     if splash:
         waited = 0.0
@@ -718,7 +654,6 @@ def launch(player, path, from_intro=False, external=False):
                and not splash.closed_by_user and not player.pending):
             monitor.waitForAbort(0.05)     # short slices: a new Play.avi must be noticed fast
             waited += 0.05
-            player.tracker.tick()
             if waited >= next_check:
                 next_check += step
                 if waited > grace and not foreground_is_kodi():
@@ -734,15 +669,24 @@ def launch(player, path, from_intro=False, external=False):
     elif cfg["track"] and movie_id is None:
         movie_id, original_playcount = find_movie_late()
 
-    if keep:
-        player.tracker.mark = (movie_id, original_playcount)
-
     # Last: queue the library update. It must NOT be waited for here: this function blocks the
     # service loop, and a new Play.avi started meanwhile would keep playing until we return.
     # service_tick() writes it once Kodi's own save after the video stop is long finished.
     if cfg["track"] and movie_id is not None:
         player.deferred_marks = [m for m in player.deferred_marks if m[1] != movie_id]
         player.deferred_marks.append((launched_at + 2.5, movie_id, original_playcount))
+
+
+def end_external_player(player):
+    """Stop Kodi's external player as soon as it has handed Play.avi over.
+
+    A helper that ends by itself within 2 s makes Kodi show "external player active, click OK".
+    Kodi skips that dialog when Kodi itself stopped the player, so nothing has to be waited for.
+    stop() returns once Kodi has closed the player and brought its window back, so all of that
+    happens before the game starts."""
+    t0 = _now()
+    player.stop()
+    log("Kodi's external player stopped in %.2f s" % (_now() - t0))
 
 
 def check_request(player):
@@ -763,35 +707,32 @@ def check_request(player):
     player.external_active = True
     player.external_started = _now()
     try:
+        end_external_player(player)
         launch(player, game, False, external=True)
     finally:
         player.external_active = False
-        if not player.tracker.active:      # otherwise the tracker ends it when the game closes
-            playercore.signal_done(playercore.profile_dir())   # lets Kodi's external player end
+        playercore.signal_done(playercore.profile_dir())   # ends the helper if it is still there
 
 
 def sync_patch(state):
     """Keep playercorefactory.xml (and the helper) in line with the settings.
-    state is (patch on, keep playing) or None. Returns the new state."""
+    state is True / False (patch on) or None before the first check. Returns the new state."""
     a = xbmcaddon.Addon()
     use = a.getSetting("use_playercore") == "true"
-    want = (use, use and a.getSetting("keep_playing") != "false")
-    if state == want:
+    if state == use:
         return state
     try:
-        result = playercore.apply(playercore.config_file(), playercore.profile_dir(), use,
-                                  wait=playercore.KEEP_WAIT if want[1] else playercore.STUB_WAIT)
+        result = playercore.apply(playercore.config_file(), playercore.profile_dir(), use)
     except Exception:
         log("Kodi patch failed:\n%s" % traceback.format_exc(), xbmc.LOGERROR)
         xbmcgui.Dialog().notification("Game Launcher", ADDON.getLocalizedString(30063),
                                       xbmcgui.NOTIFICATION_ERROR, 6000)
-        return want
-    log("playercorefactory.xml patch %s -> %s (keep playing: %s)"
-        % ("on" if use else "off", result, want[1]))
-    if result in ("on", "off") and (state is None or state[0] != use):
+        return use
+    log("playercorefactory.xml patch %s -> %s" % ("on" if use else "off", result))
+    if result in ("on", "off") and state != use:
         xbmcgui.Dialog().notification("Game Launcher", ADDON.getLocalizedString(30062),
                                       xbmcgui.NOTIFICATION_INFO, 6000)
-    return want
+    return use
 
 
 def service_tick(player):
@@ -900,7 +841,6 @@ def main():
             next_sync = _now() + 2.0
             patch_state = sync_patch(patch_state)
         service_tick(player)
-        player.tracker.tick()
         minimizer.tick()
         # check often: the video must be stopped the moment the trigger file starts
         if monitor.waitForAbort(0.05):

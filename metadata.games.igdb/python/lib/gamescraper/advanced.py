@@ -1,12 +1,12 @@
 """Switch a few image-quality entries in Kodi's advancedsettings.xml on and off.
 
-When ON the file contains
+When applied the file contains
     <advancedsettings>
         <videolibrary><avoidtruefalse>true</avoidtruefalse></videolibrary>
         <imageres>9999</imageres>
         <fanartres>9999</fanartres>
     </advancedsettings>
-When OFF those three entries are removed (an empty <videolibrary> goes with them,
+When removed, those three entries are taken out (an empty <videolibrary> goes with them,
 and the file itself is deleted if nothing else is left in it).
 
 Safety rules:
@@ -17,7 +17,6 @@ Safety rules:
 
 Kodi reads advancedsettings.xml only at start-up, so a restart is needed afterwards.
 """
-import json
 import os
 import xml.etree.ElementTree as ET
 
@@ -159,55 +158,3 @@ def disable(path):
     else:
         _write(tree, path)
     return True
-
-
-# -- remembering what we last applied, so only real toggle changes act ---------------
-
-def load_state(state_path):
-    """The last toggle value we applied, or None if we never have."""
-    try:
-        with open(state_path, 'r', encoding='utf-8') as handle:
-            value = json.load(handle).get('applied')
-        return value if isinstance(value, bool) else None
-    except (OSError, ValueError, AttributeError):
-        return None
-
-
-def save_state(state_path, applied):
-    try:
-        os.makedirs(os.path.dirname(state_path) or '.', exist_ok=True)
-        with open(state_path, 'w', encoding='utf-8') as handle:
-            json.dump({'applied': bool(applied)}, handle)
-    except OSError:
-        pass
-
-
-def adopt(xml_path, state_path):
-    """First run: take the file's current state as the starting point; returns it.
-
-    This is how an existing hand-written entry set is recognised (the toggle then
-    starts ON) instead of being removed because the toggle defaults to OFF.
-    """
-    state = load_state(state_path)
-    if state is None:
-        state = is_enabled(xml_path)
-        save_state(state_path, state)
-    return state
-
-
-def sync(want, xml_path, state_path):
-    """Apply the toggle if (and only if) it differs from what was last applied.
-
-    Returns 'enabled', 'disabled', or None when nothing needed doing. Raises
-    AdvancedSettingsError if the file could not be changed; the remembered state
-    is then left as it was.
-    """
-    last = adopt(xml_path, state_path)
-    if bool(want) == last:
-        return None
-    if want:
-        enable(xml_path)
-    else:
-        disable(xml_path)
-    save_state(state_path, bool(want))
-    return 'enabled' if want else 'disabled'

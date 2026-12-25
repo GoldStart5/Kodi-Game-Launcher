@@ -73,11 +73,11 @@ msgid "Kodi image quality"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Full-resolution art (edits advancedsettings.xml)"
+msgid "Apply image settings"
 msgstr ""
 
 msgctxt "#30032"
-msgid "When on, adds avoidtruefalse, imageres and fanartres (9999) to your advancedsettings.xml; when off, removes them. Restart Kodi afterwards. Change this in the add-on's own Configure page (Add-ons > My add-ons > Metadata scrapers), not in the Set content dialog."
+msgid "Adds avoidtruefalse, imageres and fanartres (9999) to your advancedsettings.xml. Restart Kodi afterwards."
 msgstr ""
 
 msgctxt "#30033"
@@ -114,4 +114,12 @@ msgstr ""
 
 msgctxt "#30041"
 msgid "Fanart slots reserved for IGDB images"
+msgstr ""
+
+msgctxt "#30042"
+msgid "Remove image settings"
+msgstr ""
+
+msgctxt "#30043"
+msgid "Removes avoidtruefalse, imageres and fanartres from your advancedsettings.xml. Restart Kodi afterwards."
 msgstr ""

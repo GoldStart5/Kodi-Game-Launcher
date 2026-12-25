@@ -1,3 +1,6 @@
+v1.3.3
+- "Full-resolution art" switch replaced by Apply and Remove buttons; background service removed
+
 v1.3.1
 - New defaults: IGDB artworks and screenshots added to fanart, 25 reserved IGDB slots, max 50 fanart images
 

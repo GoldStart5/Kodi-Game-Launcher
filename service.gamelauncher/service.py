@@ -37,6 +37,8 @@ IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 
 INTRO_LEAD = 0.35      # pause the intro this many seconds before its end (holds the last frame)
 FADE_SECONDS = 0.7     # length of the black fade-in; Kodi runs it, frame by frame
+STOP_AFTER_SPLASH = 1.5  # the splash has finished fading in (logo: 0.5 s delay + 0.9 s)
+CURTAIN_TIMEOUT = 3.0    # drop the black screen if no launch followed the press
 _now = time.monotonic
 
 
@@ -312,6 +314,14 @@ def black_texture():
     return path
 
 
+class Curtain(xbmcgui.WindowDialog):
+    """Plain black screen put up the moment Play is pressed, until the splash covers it."""
+
+    def __init__(self):
+        super(Curtain, self).__init__()
+        self.addControl(xbmcgui.ControlImage(0, 0, self.getWidth(), self.getHeight(), black_texture()))
+
+
 class Splash(xbmcgui.WindowDialog):
     def __init__(self, fanart, logo, title, animate=True, black_delay_ms=3000, zoom_mode=0):
         super(Splash, self).__init__()
@@ -350,7 +360,8 @@ class Splash(xbmcgui.WindowDialog):
 
         art_anims, mark_anims, status_anims = [], [], []
         if animate:
-            bg.setAnimations([("WindowOpen", fade_in % 600), ("WindowClose", fade_out)])
+            # no fade-in on the black background: the library would show through it
+            bg.setAnimations([("WindowClose", fade_out)])
             # zoom_mode: 0 = zoom in then out, 1 = zoom out then in, 2 = random
             if zoom_mode == 2:
                 zoom_mode = random.choice((0, 1))
@@ -436,8 +447,27 @@ class GamePlayer(xbmc.Player):
         self._triggered_at = None  # when the trigger file started playing (for timing logs)
         self.external_started = 0.0
         self.external_active = False   # a launch started by the playercorefactory patch is running
+        self.external_running = False   # Kodi's external player still has to be stopped
         self.last_launch = (None, 0.0)   # (normalised path, wall-clock time) of the latest launch
         self.deferred_marks = []  # (due_time, movie_id, original_playcount): written by service_tick
+        self.curtain = None
+        self.curtain_at = 0.0
+
+    def onPlayBackStarted(self):
+        """The earliest Kodi tells an add-on about Play: cover the library at once."""
+        if self.external_active or self.curtain:
+            return
+        if not self._current_trigger_path() or not self._settings()["splash"]:
+            return
+        self.curtain = Curtain()
+        self.curtain.show()
+        self.curtain_at = _now()
+        log("Play pressed: black screen up")
+
+    def drop_curtain(self):
+        if self.curtain:
+            self.curtain.close()
+            self.curtain = None
 
     @staticmethod
     def _settings():
@@ -534,6 +564,8 @@ def launch(player, path, from_intro=False, external=False):
     cfg = player._settings()
     folder = os.path.dirname(path)
     triggered_at = player._triggered_at
+    if external and not cfg["splash"]:
+        end_external_player(player)   # nothing to hide it behind: stop at once
 
     def release_video():
         if from_intro and player.isPlaying():
@@ -624,14 +656,23 @@ def launch(player, path, from_intro=False, external=False):
                 if not external and player.isPlaying():
                     player.stop()
                 log("Play pressed again during launch - ignored")
+            # Kodi freezes briefly while it closes its external player and reopens audio:
+            # do that once the splash covers the screen.
+            if _now() >= shown_at + 0.3:
+                player.drop_curtain()   # the splash is on screen: the one underneath can go
+            if external and _now() >= shown_at + STOP_AFTER_SPLASH:
+                end_external_player(player)
             monitor.waitForAbort(0.05)
         if monitor.abortRequested():
             release_video()
             splash.close()
             return
 
-    if external and not splash:
-        monitor.waitForAbort(0.3)   # let Kodi's window settle, or it can land on top of the game
+    player.drop_curtain()
+    if external:
+        end_external_player(player)   # Back skipped the splash: must happen before the game
+        if not splash:
+            monitor.waitForAbort(0.3)   # let Kodi's window settle, or it can land on top of the game
     log("Launching %s" % lnk)
     try:
         os.startfile(lnk)  # Windows only
@@ -678,12 +719,15 @@ def launch(player, path, from_intro=False, external=False):
 
 
 def end_external_player(player):
-    """Stop Kodi's external player as soon as it has handed Play.avi over.
+    """Stop Kodi's external player, once per launch.
 
     A helper that ends by itself within 2 s makes Kodi show "external player active, click OK".
     Kodi skips that dialog when Kodi itself stopped the player, so nothing has to be waited for.
     stop() returns once Kodi has closed the player and brought its window back, so all of that
     happens before the game starts."""
+    if not player.external_running:
+        return
+    player.external_running = False
     t0 = _now()
     player.stop()
     log("Kodi's external player stopped in %.2f s" % (_now() - t0))
@@ -706,10 +750,13 @@ def check_request(player):
     player.pending, player.pending_intro = None, False
     player.external_active = True
     player.external_started = _now()
+    player.external_running = True
     try:
-        end_external_player(player)
         launch(player, game, False, external=True)
     finally:
+        if not xbmc.Monitor().abortRequested():
+            end_external_player(player)   # e.g. no shortcut found
+        player.drop_curtain()
         player.external_active = False
         playercore.signal_done(playercore.profile_dir())   # ends the helper if it is still there
 
@@ -748,6 +795,9 @@ def service_tick(player):
             launch(player, path, from_intro)
         except Exception:  # never let the service die
             log("Unexpected error:\n%s" % traceback.format_exc(), xbmc.LOGERROR)
+        player.drop_curtain()
+    if player.curtain and _now() - player.curtain_at > CURTAIN_TIMEOUT:
+        player.drop_curtain()
     player.poll_intro_end()
     # Library writes run only when no launch is waiting, so they never delay stopping a video.
     if player.deferred_marks and not player.pending:

@@ -145,6 +145,7 @@ class Adaptive(object):
         self._lock = threading.Lock()
         self._evt = threading.Event()
         self._thread = None
+        self._stopping = False
         self._warned = False
         self.fading = False
 
@@ -215,10 +216,19 @@ class Adaptive(object):
             self._thread.start()
         self._evt.set()
 
+    def stop(self):
+        """End the colour thread. Kodi waits for every thread of an add-on before it can exit."""
+        self._stopping = True
+        self._evt.set()
+        if self._thread is not None:
+            self._thread.join()
+
     def _run(self):
-        while True:
+        while not self._stopping:
             self._evt.wait()
             self._evt.clear()
+            if self._stopping:
+                break
             with self._lock:
                 path, self._job = self._job, None
             if not path:
@@ -375,6 +385,7 @@ def main():
         pages.step()
         if mon.waitForAbort(0.05 if adaptive.fading else 0.15):
             break
+    adaptive.stop()
     clear()
     log('stopped')
 

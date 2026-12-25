@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Companion 1.0.7:** fixes Kodi freezing on exit. The background thread that picks the raindrop ripple colour is now stopped when Kodi closes.
 - **NXE UI Sounds 1.1.1:** new sounds for returning to the home screen and for entering Settings, plus updated select and context menu sounds.
 - **NXE Reborn 2.8.2:** reflection and edge-shadow fixes on the library and home views (new `NxeNoReflLib` rule and updated reflection images).
 - **NXE UI Sounds 1.1.0:** new sounds for the info dialog (open/close) and the library (open), plus updated back, context menu and startup sounds.

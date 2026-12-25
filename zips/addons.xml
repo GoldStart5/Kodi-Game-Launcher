@@ -712,6 +712,22 @@ v1.0.0
         </assets>
     </extension>
 </addon>
+<addon id="script.service.nxecompanion" name="NXE Companion" version="1.0.7" provider-name="NXE">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.pil"/>
+    </requires>
+    <extension point="xbmc.service" library="service.py" start="login"/>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Companion service for the NXE Reborn skin</summary>
+        <description lang="en_GB">Small background service for NXE Reborn. It (1) works out an adaptive colour for the raindrop ripples from the focused item's artwork, or from the wallpaper when no artwork is showing (needs the Pillow add-on, otherwise the raindrops stay warm white), (2) tells the skin when Kodi is not the foreground window so the raindrops stop drawing, and (3) remembers the floor setting of each library page. It does nothing when another skin is active, and it never touches playback or input.</description>
+        <platform>all</platform>
+        <license>MIT</license>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
 <addon id="script.service.ps2overlays" name="PS2 Overlays" version="1.0.2" provider-name="GoldStart5">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>

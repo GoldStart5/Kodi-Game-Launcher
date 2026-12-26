@@ -35,31 +35,31 @@ msgid "Troubleshooting"
 msgstr ""
 
 msgctxt "#30100"
-msgid "Enable the video background"
+msgid "Enable"
 msgstr ""
 
 msgctxt "#30101"
-msgid "Background video"
+msgid "Video"
 msgstr ""
 
 msgctxt "#30102"
-msgid "Show behind the library"
+msgid "Library"
 msgstr ""
 
 msgctxt "#30103"
-msgid "Stop while Kodi is in the background"
+msgid "Stop when unfocused"
 msgstr ""
 
 msgctxt "#30104"
-msgid "Stop after idle (minutes, 0 = never)"
+msgid "Idle stop (minutes)"
 msgstr ""
 
 msgctxt "#30105"
-msgid "Wait before starting again (seconds)"
+msgid "Restart delay (seconds)"
 msgstr ""
 
 msgctxt "#30110"
-msgid "Prepare the video with ffmpeg"
+msgid "Prepare video"
 msgstr ""
 
 msgctxt "#30111"
@@ -67,7 +67,7 @@ msgid "ffmpeg.exe"
 msgstr ""
 
 msgctxt "#30112"
-msgid "Repeat short videos up to (minutes)"
+msgid "Loop length (minutes)"
 msgstr ""
 
 msgctxt "#30113"
@@ -95,7 +95,7 @@ msgid "CPU (libx264)"
 msgstr ""
 
 msgctxt "#30130"
-msgid "Enable debug logging"
+msgid "Debug log"
 msgstr ""
 
 msgctxt "#30200"
@@ -115,7 +115,7 @@ msgid "Stops the video while another app is in front (for example a game), so it
 msgstr ""
 
 msgctxt "#30204"
-msgid "Kodi does not start the screensaver while a video plays. The video stops after this many minutes without input, so the screensaver can start. It starts again when you press a key."
+msgid "Kodi does not start the screensaver while a video plays. The video stops after this many minutes without input, so the screensaver can start. It starts again when you press a key. 0 means never."
 msgstr ""
 
 msgctxt "#30205"
@@ -147,7 +147,7 @@ msgid "Cinema Themes"
 msgstr ""
 
 msgctxt "#30106"
-msgid "Keep Cinema Themes playing over the background"
+msgid "Keep themes playing"
 msgstr ""
 
 msgctxt "#30206"
@@ -155,7 +155,7 @@ msgid "Cinema Themes fades out whenever Kodi plays a video, and the background i
 msgstr ""
 
 msgctxt "#30107"
-msgid "Show behind movie and TV show information"
+msgid "Information screen"
 msgstr ""
 
 msgctxt "#30207"
@@ -163,7 +163,7 @@ msgid "On: the video also plays behind the information screen of movies, TV show
 msgstr ""
 
 msgctxt "#30109"
-msgid "Delay before the video stops (ms)"
+msgid "Stop delay (ms)"
 msgstr ""
 
 msgctxt "#30209"
@@ -171,9 +171,13 @@ msgid "When the video is set to stop in the library or on the movie and TV show 
 msgstr ""
 
 msgctxt "#30114"
-msgid "Delay before the video starts (ms)"
+msgid "Start delay (ms)"
 msgstr ""
 
 msgctxt "#30214"
 msgid "After you leave the library or the movie and TV show information screen, wait this long before the video starts again. 0 starts it at once."
+msgstr ""
+
+msgctxt "#30015"
+msgid "Show behind"
 msgstr ""

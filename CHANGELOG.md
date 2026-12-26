@@ -2,6 +2,8 @@
 
 ## Addon updates since 3.0.0
 
+- **Theme & Trailer Grabber 1.1.2:** settings are reorganised, with short names and info texts. Fixes the right-click menu and the resolution list sharing a text.
+- **Video Background 1.0.9:** settings are reorganised, with short names. Settings that have no effect are greyed out.
 - **Games importer 1.3.4:** new **Auto update** switch for the smart playlists. Settings are reorganised, with short names and the explanation in each setting's info text.
 - **Cinema Themes 1.3.4:** the root theme settings are greyed out when root themes are off, and the global volume is greyed out when the global theme is off.
 - **IGDB + SteamGridDB Game Scraper 1.3.5:** **Apply** and **Remove** buttons under **Full-resolution images** replace the **Full-resolution art** switch, so nothing runs in the background. Settings are grouped and have short names, with the explanation in each setting's info text.

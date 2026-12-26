@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
   <section id="service.videobackground">
-
-    <category id="general" label="30000">
+    <category id="general" label="30000" help="">
       <group id="video" label="30010">
         <setting id="enabled" type="boolean" label="30100" help="30200">
           <level>0</level>
@@ -17,18 +16,23 @@
             <writable>false</writable>
             <masking>video</masking>
           </constraints>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="button" format="file">
             <heading>30101</heading>
           </control>
         </setting>
+      </group>
+      <group id="show" label="30015">
         <setting id="show_in_library" type="boolean" label="30102" help="30202">
           <level>0</level>
           <default>true</default>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="toggle"/>
         </setting>
         <setting id="show_in_info" type="boolean" label="30107" help="30207">
           <level>0</level>
           <default>true</default>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="toggle"/>
         </setting>
         <setting id="stop_delay_ms" type="integer" label="30109" help="30209">
@@ -39,6 +43,7 @@
             <step>10</step>
             <maximum>3000</maximum>
           </constraints>
+          <dependencies><dependency type="enable"><and><condition setting="enabled">true</condition><or><condition setting="show_in_library">false</condition><condition setting="show_in_info">false</condition></or></and></dependency></dependencies>
           <control type="slider" format="integer">
             <popup>false</popup>
           </control>
@@ -51,6 +56,7 @@
             <step>10</step>
             <maximum>3000</maximum>
           </constraints>
+          <dependencies><dependency type="enable"><and><condition setting="enabled">true</condition><or><condition setting="show_in_library">false</condition><condition setting="show_in_info">false</condition></or></and></dependency></dependencies>
           <control type="slider" format="integer">
             <popup>false</popup>
           </control>
@@ -60,6 +66,7 @@
         <setting id="stop_unfocused" type="boolean" label="30103" help="30203">
           <level>0</level>
           <default>true</default>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="toggle"/>
         </setting>
         <setting id="idle_stop_minutes" type="integer" label="30104" help="30204">
@@ -70,6 +77,7 @@
             <step>1</step>
             <maximum>60</maximum>
           </constraints>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="slider" format="integer">
             <popup>false</popup>
           </control>
@@ -82,6 +90,7 @@
             <step>1</step>
             <maximum>30</maximum>
           </constraints>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="slider" format="integer">
             <popup>false</popup>
           </control>
@@ -91,12 +100,12 @@
         <setting id="keep_cinema_themes" type="boolean" label="30106" help="30206">
           <level>0</level>
           <default>true</default>
+          <dependencies><dependency type="enable" setting="enabled">true</dependency></dependencies>
           <control type="toggle"/>
         </setting>
       </group>
     </category>
-
-    <category id="ffmpeg" label="30001">
+    <category id="ffmpeg" label="30001" help="">
       <group id="prepare" label="30012">
         <setting id="prepare_video" type="boolean" label="30110" help="30210">
           <level>0</level>
@@ -151,8 +160,7 @@
         </setting>
       </group>
     </category>
-
-    <category id="advanced" label="30002">
+    <category id="advanced" label="30002" help="">
       <group id="debug" label="30013">
         <setting id="debug_logging" type="boolean" label="30130" help="30230">
           <level>0</level>
@@ -161,6 +169,5 @@
         </setting>
       </group>
     </category>
-
   </section>
 </settings>

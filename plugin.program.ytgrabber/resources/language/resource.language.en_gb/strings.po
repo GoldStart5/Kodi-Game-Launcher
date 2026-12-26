@@ -13,11 +13,11 @@ msgid "yt-dlp"
 msgstr ""
 
 msgctxt "#30002"
-msgid "Installed version"
+msgid "Version"
 msgstr ""
 
 msgctxt "#30003"
-msgid "Update channel"
+msgid "Channel"
 msgstr ""
 
 msgctxt "#30004"
@@ -29,23 +29,23 @@ msgid "Nightly"
 msgstr ""
 
 msgctxt "#30006"
-msgid "Install / update yt-dlp"
+msgid "Install or update"
 msgstr ""
 
 msgctxt "#30007"
-msgid "Re-download yt-dlp (force)"
+msgid "Re-download"
 msgstr ""
 
 msgctxt "#30010"
-msgid "ffmpeg (needed for mp3 and HD trailers)"
+msgid "ffmpeg"
 msgstr ""
 
 msgctxt "#30011"
-msgid "Download ffmpeg"
+msgid "Download"
 msgstr ""
 
 msgctxt "#30020"
-msgid "JavaScript runtime (needed by YouTube)"
+msgid "JavaScript runtime"
 msgstr ""
 
 msgctxt "#30021"
@@ -61,39 +61,39 @@ msgid "Quality"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Download resolution (pixels)"
+msgid "Download resolution"
 msgstr ""
 
 msgctxt "#30032"
-msgid "Theme audio bitrate"
+msgid "Audio bitrate"
 msgstr ""
 
 msgctxt "#30040"
-msgid "Advanced"
+msgid "Network"
 msgstr ""
 
 msgctxt "#30041"
-msgid "Custom ffmpeg path (optional)"
+msgid "Custom path"
 msgstr ""
 
 msgctxt "#30042"
-msgid "Custom JavaScript runtime path (optional)"
+msgid "Custom path"
 msgstr ""
 
 msgctxt "#30043"
-msgid "Cookies file (optional)"
+msgid "Cookies file"
 msgstr ""
 
 msgctxt "#30044"
-msgid "Proxy (optional)"
+msgid "Proxy"
 msgstr ""
 
 msgctxt "#30023"
-msgid "Show diagnostics"
+msgid "Diagnostics"
 msgstr ""
 
 msgctxt "#30008"
-msgid "Run yt-dlp with"
+msgid "Run with"
 msgstr ""
 
 msgctxt "#30009"
@@ -108,14 +108,6 @@ msgctxt "#30013"
 msgid "Standalone (yt-dlp brings its own Python)"
 msgstr ""
 
-msgctxt "#30050"
-msgid "Download theme / trailer"
-msgstr ""
-
-msgctxt "#30051"
-msgid "Download trailer (Grabber)"
-msgstr ""
-
 msgctxt "#30033"
 msgid "The highest video height, in pixels, used when a trailer is downloaded. The best available quality up to this height is saved, for example 1080 means 1920x1080 at most."
 msgstr ""
@@ -125,7 +117,7 @@ msgid "Audio quality of the theme.mp3 that is created from the downloaded soundt
 msgstr ""
 
 msgctxt "#30035"
-msgid "Play resolution (pixels)"
+msgid "Play resolution"
 msgstr ""
 
 msgctxt "#30036"
@@ -133,25 +125,93 @@ msgid "The highest video height, in pixels, used when you press Play on a traile
 msgstr ""
 
 msgctxt "#30050"
+msgid "Download theme / trailer"
+msgstr ""
+
+msgctxt "#30060"
 msgid "360"
 msgstr ""
 
-msgctxt "#30051"
+msgctxt "#30061"
 msgid "480"
 msgstr ""
 
-msgctxt "#30052"
+msgctxt "#30062"
 msgid "720"
 msgstr ""
 
-msgctxt "#30053"
+msgctxt "#30063"
 msgid "1080"
 msgstr ""
 
-msgctxt "#30054"
+msgctxt "#30064"
 msgid "1440"
 msgstr ""
 
-msgctxt "#30055"
+msgctxt "#30065"
 msgid "2160"
+msgstr ""
+
+msgctxt "#30300"
+msgid "Installed yt-dlp version."
+msgstr ""
+
+msgctxt "#30301"
+msgid "Installed ffmpeg version."
+msgstr ""
+
+msgctxt "#30302"
+msgid "Installed JavaScript runtime version."
+msgstr ""
+
+msgctxt "#30303"
+msgid "Stable is the tested yt-dlp release. Nightly gets YouTube fixes sooner."
+msgstr ""
+
+msgctxt "#30304"
+msgid "How yt-dlp runs. Automatic uses Kodi's Python if it can, otherwise the standalone program."
+msgstr ""
+
+msgctxt "#30305"
+msgid "Installs yt-dlp, or updates it if a newer version exists."
+msgstr ""
+
+msgctxt "#30306"
+msgid "Downloads yt-dlp again, even if it is up to date."
+msgstr ""
+
+msgctxt "#30307"
+msgid "Downloads ffmpeg, needed for mp3 themes and HD trailers."
+msgstr ""
+
+msgctxt "#30308"
+msgid "Downloads Deno, the JavaScript runtime YouTube needs."
+msgstr ""
+
+msgctxt "#30309"
+msgid "Shows details that help find a problem."
+msgstr ""
+
+msgctxt "#30310"
+msgid "Reads the installed versions again."
+msgstr ""
+
+msgctxt "#30311"
+msgid "Use your own ffmpeg program. Leave empty to use the downloaded one."
+msgstr ""
+
+msgctxt "#30312"
+msgid "Use your own JavaScript runtime. Leave empty to use the downloaded one."
+msgstr ""
+
+msgctxt "#30313"
+msgid "Optional cookies file, for when YouTube asks you to sign in."
+msgstr ""
+
+msgctxt "#30314"
+msgid "Optional proxy address for YouTube connections."
+msgstr ""
+
+msgctxt "#30024"
+msgid "Support"
 msgstr ""

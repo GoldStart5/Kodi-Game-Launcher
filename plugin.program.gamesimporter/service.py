@@ -31,5 +31,4 @@ if __name__ == '__main__':
         except Exception:
             util.log(traceback.format_exc(), xbmc.LOGERROR)
         run_sync(False)
-    while not monitor.waitForAbort(3600):
-        pass
+    monitor.waitForAbort()  # sleep until Kodi closes; settings changes still arrive

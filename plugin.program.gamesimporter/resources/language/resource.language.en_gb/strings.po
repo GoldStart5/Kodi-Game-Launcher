@@ -4,7 +4,7 @@ msgstr ""
 "Language: en_GB\n"
 
 msgctxt "#30000"
-msgid "General"
+msgid "Games"
 msgstr ""
 
 msgctxt "#30001"
@@ -12,19 +12,19 @@ msgid "Folders"
 msgstr ""
 
 msgctxt "#30002"
-msgid "Library folder (Play.avi and shortcuts go here, Kodi scans it)"
+msgid "Library folder"
 msgstr ""
 
 msgctxt "#30003"
-msgid "Also look for standalone games in the install folder"
+msgid "Standalone games"
 msgstr ""
 
 msgctxt "#30004"
-msgid "Install folder (where you install standalone games, only read)"
+msgid "Install folder"
 msgstr ""
 
 msgctxt "#30010"
-msgid "Launchers to look for"
+msgid "Stores"
 msgstr ""
 
 msgctxt "#30011"
@@ -40,11 +40,11 @@ msgid "GOG"
 msgstr ""
 
 msgctxt "#30014"
-msgid "Ubisoft Connect and EA (launcher links on the Desktop / Start Menu)"
+msgid "Ubisoft and EA"
 msgstr ""
 
 msgctxt "#30020"
-msgid "Folders"
+msgid "Importing"
 msgstr ""
 
 msgctxt "#30021"
@@ -52,73 +52,177 @@ msgid "Files"
 msgstr ""
 
 msgctxt "#30022"
-msgid "Copy local artwork (poster, fanart, logo) into game folders"
+msgid "Artwork"
 msgstr ""
 
 msgctxt "#30023"
-msgid "Write a movie.nfo with the store ID (advanced: may stop the scraper from fetching info)"
+msgid "NFO files"
 msgstr ""
 
 msgctxt "#30030"
-msgid "After importing"
+msgid "After import"
 msgstr ""
 
 msgctxt "#30031"
-msgid "Update the smart playlists"
-msgstr ""
-
-msgctxt "#30032"
-msgid "Scan the Kodi library for the new games"
-msgstr ""
-
-msgctxt "#30040"
-msgid "Smart playlists"
-msgstr ""
-
-msgctxt "#30041"
 msgid "Playlists"
 msgstr ""
 
+msgctxt "#30032"
+msgid "Library scan"
+msgstr ""
+
+msgctxt "#30040"
+msgid "Playlists"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Types"
+msgstr ""
+
 msgctxt "#30042"
-msgid "Genre playlists"
+msgid "Genres"
 msgstr ""
 
 msgctxt "#30043"
-msgid "Also create a \"Movies - Without games\" playlist"
+msgid "Movies without games"
 msgstr ""
 
 msgctxt "#30045"
-msgid "\"Recently Played\": number of games (the last N played)"
+msgid "Recently played"
 msgstr ""
 
 msgctxt "#30046"
-msgid "Series playlists (games with similar names, found automatically)"
+msgid "Series"
 msgstr ""
 
 msgctxt "#30047"
-msgid "Games needed to make a series playlist"
+msgid "Series minimum"
 msgstr ""
 
 msgctxt "#30048"
-msgid "Tag playlists (themes, game modes and perspectives from the scraper)"
+msgid "Tags"
 msgstr ""
 
 msgctxt "#30049"
-msgid "Studio playlists (developer and publisher from the scraper)"
+msgid "Studios"
 msgstr ""
 
 msgctxt "#30050"
-msgid "Games needed to make a studio playlist"
+msgid "Studio minimum"
 msgstr ""
 
 msgctxt "#30051"
-msgid "\"Top Rated\" playlist (best rated games first)"
+msgid "Top rated"
 msgstr ""
 
 msgctxt "#30052"
-msgid "\"Top Rated\" shows games rated at least (out of 10)"
+msgid "Minimum rating"
 msgstr ""
 
 msgctxt "#30053"
-msgid "\"Recently Added\": number of games (the last N added)"
+msgid "Recently added"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Where each game's Play.avi and shortcut are created. Kodi scans this folder."
+msgstr ""
+
+msgctxt "#30101"
+msgid "Where you install standalone games. It is only read, never changed."
+msgstr ""
+
+msgctxt "#30102"
+msgid "Looks for your installed Steam games."
+msgstr ""
+
+msgctxt "#30103"
+msgid "Looks for your installed Epic Games titles."
+msgstr ""
+
+msgctxt "#30104"
+msgid "Looks for your installed GOG games."
+msgstr ""
+
+msgctxt "#30105"
+msgid "Finds Ubisoft Connect and EA games from their links on the Desktop and Start Menu."
+msgstr ""
+
+msgctxt "#30106"
+msgid "Also looks for games in the install folder."
+msgstr ""
+
+msgctxt "#30107"
+msgid "Copies local posters, fanart and logos into the game folders."
+msgstr ""
+
+msgctxt "#30108"
+msgid "Writes a movie.nfo with the store ID. Advanced: it may stop the scraper from fetching information."
+msgstr ""
+
+msgctxt "#30109"
+msgid "Updates the smart playlists after importing or removing games."
+msgstr ""
+
+msgctxt "#30110"
+msgid "Scans the Kodi library for new games after importing."
+msgstr ""
+
+msgctxt "#30062"
+msgid "Auto update"
+msgstr ""
+
+msgctxt "#30111"
+msgid "Rewrites your existing playlists when the library folder or a playlist setting changes, and checks when Kodi starts. When off, use Update smart playlists in the add-on."
+msgstr ""
+
+msgctxt "#30112"
+msgid "Creates a playlist for each game genre."
+msgstr ""
+
+msgctxt "#30113"
+msgid "Creates a playlist of your movies that leaves the games out."
+msgstr ""
+
+msgctxt "#30114"
+msgid "Creates playlists for game series, found from similar names."
+msgstr ""
+
+msgctxt "#30115"
+msgid "How many games are needed to make a series playlist."
+msgstr ""
+
+msgctxt "#30116"
+msgid "Creates playlists for themes, game modes and perspectives from the scraper."
+msgstr ""
+
+msgctxt "#30117"
+msgid "Creates playlists for developers and publishers from the scraper."
+msgstr ""
+
+msgctxt "#30118"
+msgid "How many games are needed to make a studio playlist."
+msgstr ""
+
+msgctxt "#30119"
+msgid "Creates a playlist with the best rated games first."
+msgstr ""
+
+msgctxt "#30120"
+msgid "The lowest rating, out of 10, shown in Top Rated."
+msgstr ""
+
+msgctxt "#30121"
+msgid "How many games the Recently Played playlist shows."
+msgstr ""
+
+msgctxt "#30122"
+msgid "How many games the Recently Added playlist shows."
+msgstr ""
+
+msgctxt "#30060"
+msgid "Updating"
+msgstr ""
+
+msgctxt "#30061"
+msgid "Recent"
 msgstr ""

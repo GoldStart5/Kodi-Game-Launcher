@@ -3,41 +3,41 @@
   <section id="plugin.program.gamesimporter">
     <category id="general" label="30000" help="">
       <group id="folder" label="30001">
-        <setting id="games_root" type="path" label="30002" help="">
+        <setting id="games_root" type="path" label="30002" help="30100">
           <level>0</level>
           <default>C:\Game Library</default>
           <constraints><writable>true</writable><allowempty>false</allowempty></constraints>
           <control type="button" format="path"><heading>30002</heading></control>
         </setting>
-        <setting id="install_root" type="path" label="30004" help="">
+        <setting id="install_root" type="path" label="30004" help="30101">
           <level>0</level>
           <default>C:\Games</default>
           <constraints><writable>false</writable><allowempty>false</allowempty></constraints>
           <control type="button" format="path"><heading>30004</heading></control>
         </setting>
-        <setting id="scan_standalone" type="boolean" label="30003" help="">
-          <level>0</level>
-          <default>true</default>
-          <control type="toggle"/>
-        </setting>
       </group>
       <group id="stores" label="30010">
-        <setting id="use_steam" type="boolean" label="30011" help="">
+        <setting id="use_steam" type="boolean" label="30011" help="30102">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="use_epic" type="boolean" label="30012" help="">
+        <setting id="use_epic" type="boolean" label="30012" help="30103">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="use_gog" type="boolean" label="30013" help="">
+        <setting id="use_gog" type="boolean" label="30013" help="30104">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="use_url_shortcuts" type="boolean" label="30014" help="">
+        <setting id="use_url_shortcuts" type="boolean" label="30014" help="30105">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="scan_standalone" type="boolean" label="30003" help="30106">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
@@ -46,24 +46,24 @@
     </category>
     <category id="folders" label="30020" help="">
       <group id="files" label="30021">
-        <setting id="copy_artwork" type="boolean" label="30022" help="">
+        <setting id="copy_artwork" type="boolean" label="30022" help="30107">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="write_nfo" type="boolean" label="30023" help="">
+        <setting id="write_nfo" type="boolean" label="30023" help="30108">
           <level>0</level>
           <default>false</default>
           <control type="toggle"/>
         </setting>
       </group>
       <group id="after" label="30030">
-        <setting id="make_playlists" type="boolean" label="30031" help="">
+        <setting id="make_playlists" type="boolean" label="30031" help="30109">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="scan_after_import" type="boolean" label="30032" help="">
+        <setting id="scan_after_import" type="boolean" label="30032" help="30110">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
@@ -71,62 +71,74 @@
       </group>
     </category>
     <category id="playlists" label="30040" help="">
+      <group id="updating" label="30060">
+        <setting id="auto_playlists" type="boolean" label="30062" help="30111">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
       <group id="pl" label="30041">
-        <setting id="genre_playlists" type="boolean" label="30042" help="">
+        <setting id="genre_playlists" type="boolean" label="30042" help="30112">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="movies_playlist" type="boolean" label="30043" help="">
+        <setting id="movies_playlist" type="boolean" label="30043" help="30113">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="series_playlists" type="boolean" label="30046" help="">
+        <setting id="series_playlists" type="boolean" label="30046" help="30114">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="series_min_games" type="integer" label="30047" help="">
+        <setting id="series_min_games" type="integer" label="30047" help="30115">
           <level>0</level>
           <default>2</default>
           <constraints><minimum>2</minimum><step>1</step><maximum>10</maximum></constraints>
+          <dependencies><dependency type="enable" setting="series_playlists">true</dependency></dependencies>
           <control type="edit" format="integer"><heading>30047</heading></control>
         </setting>
-        <setting id="tag_playlists" type="boolean" label="30048" help="">
+        <setting id="tag_playlists" type="boolean" label="30048" help="30116">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="studio_playlists" type="boolean" label="30049" help="">
+        <setting id="studio_playlists" type="boolean" label="30049" help="30117">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="studio_min_games" type="integer" label="30050" help="">
+        <setting id="studio_min_games" type="integer" label="30050" help="30118">
           <level>0</level>
           <default>2</default>
           <constraints><minimum>1</minimum><step>1</step><maximum>20</maximum></constraints>
+          <dependencies><dependency type="enable" setting="studio_playlists">true</dependency></dependencies>
           <control type="edit" format="integer"><heading>30050</heading></control>
         </setting>
-        <setting id="top_rated_playlist" type="boolean" label="30051" help="">
+        <setting id="top_rated_playlist" type="boolean" label="30051" help="30119">
           <level>0</level>
           <default>true</default>
           <control type="toggle"/>
         </setting>
-        <setting id="top_rated_min" type="integer" label="30052" help="">
+        <setting id="top_rated_min" type="integer" label="30052" help="30120">
           <level>0</level>
           <default>8</default>
           <constraints><minimum>1</minimum><step>1</step><maximum>10</maximum></constraints>
+          <dependencies><dependency type="enable" setting="top_rated_playlist">true</dependency></dependencies>
           <control type="edit" format="integer"><heading>30052</heading></control>
         </setting>
-        <setting id="played_limit" type="integer" label="30045" help="">
+      </group>
+      <group id="recent" label="30061">
+        <setting id="played_limit" type="integer" label="30045" help="30121">
           <level>0</level>
           <default>25</default>
           <constraints><minimum>1</minimum><step>1</step><maximum>200</maximum></constraints>
           <control type="edit" format="integer"><heading>30045</heading></control>
         </setting>
-        <setting id="added_limit" type="integer" label="30053" help="">
+        <setting id="added_limit" type="integer" label="30053" help="30122">
           <level>0</level>
           <default>25</default>
           <constraints><minimum>1</minimum><step>1</step><maximum>200</maximum></constraints>

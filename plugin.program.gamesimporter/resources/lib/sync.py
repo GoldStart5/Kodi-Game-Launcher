@@ -26,7 +26,7 @@ def refresh_if_needed():
     """Rewrite our playlists if they point at a different folder than the library setting,
     or if a playlist setting changed since they were written.
     Returns True when they were rewritten."""
-    if not util.get_bool('make_playlists', True):
+    if not util.get_bool('auto_playlists', True):
         return False
     current = playlist_folder()
     wanted = playlists.root_value(util.games_root())

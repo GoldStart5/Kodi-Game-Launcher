@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **Games importer 1.3.4:** new **Auto update** switch for the smart playlists. Settings are reorganised, with short names and the explanation in each setting's info text.
 - **Cinema Themes 1.3.4:** the root theme settings are greyed out when root themes are off, and the global volume is greyed out when the global theme is off.
 - **IGDB + SteamGridDB Game Scraper 1.3.5:** **Apply** and **Remove** buttons under **Full-resolution images** replace the **Full-resolution art** switch, so nothing runs in the background. Settings are grouped and have short names, with the explanation in each setting's info text.
 - **NXE Reborn 2.8.3** and **Theme & Trailer Grabber 1.1.1:** add-on fanart removed.

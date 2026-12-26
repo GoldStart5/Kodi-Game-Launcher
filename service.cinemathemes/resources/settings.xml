@@ -111,6 +111,9 @@
             <step>1</step>
             <maximum>100</maximum>
           </constraints>
+          <dependencies>
+            <dependency type="enable" setting="use_root_theme">true</dependency>
+          </dependencies>
           <control type="slider" format="percentage">
             <popup>false</popup>
           </control>
@@ -124,16 +127,25 @@
               <option label="30111">1</option>
             </options>
           </constraints>
+          <dependencies>
+            <dependency type="enable" setting="use_root_theme">true</dependency>
+          </dependencies>
           <control type="spinner" format="string"/>
         </setting>
         <setting id="root_loop" type="boolean" label="30171" help="30208">
           <level>0</level>
           <default>false</default>
+          <dependencies>
+            <dependency type="enable" setting="use_root_theme">true</dependency>
+          </dependencies>
           <control type="toggle"/>
         </setting>
         <setting id="root_random_start" type="boolean" label="30172" help="30209">
           <level>0</level>
           <default>false</default>
+          <dependencies>
+            <dependency type="enable" setting="use_root_theme">true</dependency>
+          </dependencies>
           <control type="toggle"/>
         </setting>
       </group>
@@ -178,6 +190,9 @@
             <step>1</step>
             <maximum>100</maximum>
           </constraints>
+          <dependencies>
+            <dependency type="enable" setting="global_enabled">true</dependency>
+          </dependencies>
           <control type="slider" format="percentage">
             <popup>false</popup>
           </control>

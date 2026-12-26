@@ -28,10 +28,32 @@
     <!-- Libraries: movies and TV shows (videos), music -->
     <window><name>videos</name><activate>win_library_open.wav</activate><deactivate></deactivate></window>
     <window><name>music</name><activate>win_library_open.wav</activate><deactivate></deactivate></window>
+    <!-- Other main sections -->
+    <window><name>programs</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>pictures</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>filemanager</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>systeminfo</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>addonbrowser</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>eventlog</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>favouritesbrowser</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>weather</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>games</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>tvchannels</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>tvguide</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>tvrecordings</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <window><name>radiochannels</name><activate>win_mainsection_open.wav</activate><deactivate></deactivate></window>
+    <!-- Popup dialogs: same sound as the context menu -->
+    <window><name>yesnodialog</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>okdialog</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>selectdialog</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>sliderdialog</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>virtualkeyboard</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>numericinput</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>shutdownmenu</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>textviewer</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
+    <window><name>filebrowser</name><activate>win_contextmenu_open.wav</activate><deactivate></deactivate></window>
     <!-- Returning to the home screen (played at -5 dB) -->
-    <window><name>home</name><activate>win_home_open.wav</activate><deactivate></deactivate></window>
-    <!-- Entering Settings -->
-    <window><name>settings</name><activate>win_settings_open.wav</activate><deactivate></deactivate></window>
+    <window><name>home</name><activate>win_home_open.wav</activate><deactivate>win_home_close.wav</deactivate></window>
     <window><name>startup</name><activate>win_startup_open.wav</activate><deactivate></deactivate></window>
   </windows>
 </sounds>

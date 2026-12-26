@@ -2310,11 +2310,42 @@
             "label": "Glass icons",
             "control": "radiobutton",
             "group": "nxe_g_home",
-            "description": "Gives the icons on the boxes a glass look: a light-to-pale shading, a tint from the box colour in the lower half and a thin edge. The icon files are not changed, so every icon gets it. Off by default.",
+            "description": "Gives the icons on the boxes a glass look: a soft light-to-dark shading and a thin edge, without adding colour. The icon files are not changed, so every icon gets it. Off by default.",
             "selected": "Skin.HasSetting(nxe_glass_icons)",
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(nxe_glass_icons)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_icon_color": {
+            "label": "Icon colour",
+            "control": "radiobutton",
+            "group": "nxe_g_home",
+            "description": "Colours the whole icon with a bright shade of the box colour and keeps the icon's own shading. Set the strength with Icon colour intensity. Off by default.",
+            "selected": "Skin.HasSetting(nxe_icon_color)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(nxe_icon_color)"
+                }
+            ],
+            "tags": [
+                "NXE"
+            ]
+        },
+        "nxe_icon_color_level": {
+            "label": "$VAR[NxeDim_nxe_icon_color_level]",
+            "control": "button",
+            "group": "nxe_g_home",
+            "description": "10% is closest to the original icon and 100% is fully coloured. Each click adds 10% and wraps back to 10% after 100%. Applies when Icon colour is on.",
+            "label2": "$VAR[NxeIconLevelL2]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(nxe_icon_color_level,$VAR[NxeIconLevelNext])",
+                    "condition": "Skin.HasSetting(nxe_icon_color)"
                 }
             ],
             "tags": [

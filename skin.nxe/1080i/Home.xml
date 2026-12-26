@@ -4,6 +4,7 @@
     <onunload condition="!$EXP[NxeFloorHidden]">ClearProperty(nxefloor,home)</onunload>
     <defaultcontrol always="true">9011</defaultcontrol>
     <include>Action_BuildViews</include>
+    <onload condition="Skin.HasSetting(nxe_icon_color)">RunScript(special://skin/extras/nxe_icon_tint.py)</onload>
     <onload>SetProperty(nxerow,9010,home)</onload><onload>SetProperty(nxeh,,home)</onload><onload>SetProperty(nxev,,home)</onload><onload>SetFocus(9011)</onload>
     <include>Action_MigrateSettings</include>
     <onload>Skin.SetString(TMDbHelper.Corner.Radius,20)</onload>

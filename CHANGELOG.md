@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn 2.8.4:** new **Icon colour** option that tints the box icons with a bright shade of the box colour, with an **Icon colour intensity** setting. The glass icon look no longer adds colour.
 - **Theme & Trailer Grabber 1.1.2:** settings are reorganised, with short names and info texts. Fixes the right-click menu and the resolution list sharing a text.
 - **Video Background 1.0.9:** settings are reorganised, with short names. Settings that have no effect are greyed out.
 - **Games importer 1.3.4:** new **Auto update** switch for the smart playlists. Settings are reorganised, with short names and the explanation in each setting's info text.

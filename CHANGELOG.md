@@ -2,6 +2,7 @@
 
 ## Addon updates since 3.0.0
 
+- **NXE Reborn UI Sounds 1.1.4:** new volume levels across the sounds, with new left/right and select sounds.
 - **NXE Reborn UI Sounds 1.1.3:** new select sound, sounds for leaving the home screen, opening other main sections and opening popup dialogs. The separate Settings opening sound is removed.
 - **NXE Reborn 2.8.4:** new **Icon colour** option that tints the box icons with a bright shade of the box colour, with an **Icon colour intensity** setting. The glass icon look no longer adds colour.
 - **Theme & Trailer Grabber 1.1.2:** settings are reorganised, with short names and info texts. Fixes the right-click menu and the resolution list sharing a text.
